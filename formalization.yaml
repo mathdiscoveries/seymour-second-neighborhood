@@ -2,18 +2,21 @@
 version: "v0.4"
 
 project:
-  name: "Seymour's Second Neighborhood Problem: The Huang–Peng Constraint System, Dense Tight Converses, Small Blowups, and Two Seymour Vertices through Order Seven"
+  name: "Seymour's Second Neighborhood Problem: Huang–Peng above γ_HP, Small Blowups, and Two Seymour Vertices through Order Seven"
   description: >-
     Proves primal rational feasibility of the Huang-Peng constraint system above gammaHP, dense
-    regular tight converses, tournament matching lower bounds, exact order-36 strong-Seymour blowup
-    thresholds for 6-vertex oriented graphs (Q_15 and Q_14), m-free bounds for m = 3..6, circulant
-    blowup and tournament theorems, and two Seymour vertices for sink-free oriented graphs of order
-    at most 7. Pure-kernel Lean 4.35 + Mathlib formalization covering all 9 of 9 main results, all
-    10 of 10 abstract claims, and 37 of 38 total preprint claims completely, plus the universal
-    existential portion of the small-order census (616 audited declarations, 54 compared theorems,
-    zero sorry, zero native_decide, standard axioms only). Only the unlabeled isomorphism-class
-    census counts stay external. Unrefereed AI-assisted work directed by Tyler B. Hughes. Companion
-    paper and verification archive: https://mathdiscoveries.org/results/seymour-second-neighborhood.
+    regular tight converses, tournament matching lower bounds, the exact order-36 strong-Seymour
+    blowup threshold for six-vertex tournaments (Q_15 only) and classification of all 1-to-6-vertex
+    oriented quotients (Q_15 and Q_14, with Q_14 requiring >= 51 vertices), m-free bounds for
+    m = 3..6, circulant blowup and tournament theorems, and two Seymour vertices for nonempty
+    sink-free oriented graphs of order at most 7. Pure-kernel Lean 4.35 + Mathlib formalization
+    covering all 9 of 9 main results, all 10 of 10 abstract claims, and 37 of 38 total preprint
+    claims completely, plus all five universal existential clauses of the small-order census
+    (616 audited declarations, 54 compared theorems, zero sorry, zero native_decide, standard
+    axioms only). Only the exhaustive Table census isomorphism-class, slack-distribution, and
+    labeled counts stay external. Unrefereed AI-assisted work directed by Tyler B. Hughes.
+    Companion paper and verification archive:
+    https://mathdiscoveries.org/results/seymour-second-neighborhood.
   authors:
     - "Tyler B. Hughes"
   license: "Apache-2.0"
@@ -22,10 +25,10 @@ project:
 
 classification:
   arxiv: ["math.CO"]
-  msc2020: ["05C20", "05C35", "05C70", "68V20"]
+  msc2020: ["05C20", "05C69", "90C57", "68V20"]
 
 sources:
-  - title: "Seymour's Second Neighborhood Problem: The Huang–Peng Constraint System, Dense Tight Converses, Small Blowups, and Two Seymour Vertices through Order Seven"
+  - title: "Seymour's Second Neighborhood Problem: Huang–Peng above γ_HP, Small Blowups, and Two Seymour Vertices through Order Seven"
     authors:
       - "Tyler B. Hughes"
     id: "https://mathdiscoveries.org/results/seymour-second-neighborhood"
@@ -48,8 +51,8 @@ status:
     SeymourSNC.VerifyDraft2 compile cleanly under leanprover/lean4:v4.35.0 with Mathlib, zero
     sorry, zero native_decide, and only standard axioms [propext, Classical.choice, Quot.sound].
     sorry_count does not count the sorry bodies of the statements in Challenge.lean, which
-    Solution.lean proves. Only the unlabeled isomorphism-class counts of secondary Proposition
-    prop:census remain externally recomputed.
+    Solution.lean proves. Only the exhaustive Table census isomorphism-class, slack-distribution,
+    and labeled counts of secondary Proposition prop:census remain externally recomputed.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
@@ -59,7 +62,7 @@ automation:
     - method: agent
       models: []
       framework: "AI research agents built and directed by Tyler B. Hughes"
-      tool_setup: "AI research agents produced the proofs and Lean 4.35 formalization, and independent cross-family agents audited statement fidelity and the companion manuscript."
+      tool_setup: "AI research agents produced the proofs and Lean 4.35 formalization, and AI review agents audited statement fidelity and the companion manuscript."
       cost:
         wall_time: "not tracked"
         spend_usd: "not tracked"
@@ -69,16 +72,17 @@ automation:
   notes: "AI research agents built and directed by Tyler B. Hughes generated and checked this work. No human mathematician has yet refereed the proof."
 
 fidelity:
-  divergences: "None on the 9 main results or 10 abstract claims; on secondary Proposition prop:census, SeymourSNC.prop_census_universal proves all five universal existential properties in pure-kernel Lean 4, while the unlabeled isomorphism-class census counts remain externally recomputed."
+  divergences: "None on the 9 main results or 10 abstract claims; on secondary Proposition prop:census, SeymourSNC.prop_census_universal proves all five universal existential properties in pure-kernel Lean 4, while the exhaustive Table census isomorphism-class, slack-distribution, and labeled counts remain externally recomputed."
 
 review:
   status: agent-reviewed
   reviewers:
     - "AI review agents directed by Tyler B. Hughes"
   notes: >-
-    All 37 Lean-proved claims and universal census clauses passed independent cross-family
-    statement-fidelity audits and axiom verification in SeymourSNC/VerifyDraft2.lean (616/616
-    declarations). No human mathematician has yet refereed the proof.
+    All 37 Lean-proved claims passed statement-fidelity audits (10 Draft 2 backfill claims audited
+    cross-family by Anthropic against Google formalizer; 27 Draft 1 claims with unrecorded
+    formalizer family), plus all 616 declarations including prop_census_universal passed axiom
+    verification in SeymourSNC/VerifyDraft2.lean. No human mathematician has yet refereed the proof.
 
 alignment:
   namespace: "SeymourSNC"
