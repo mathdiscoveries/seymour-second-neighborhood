@@ -1,0 +1,304 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Seymour's Second Neighborhood Problem: The Huang–Peng Constraint System, Dense Tight Converses, Small Blowups, and Two Seymour Vertices through Order Seven"
+  description: >-
+    Proves primal rational feasibility of the Huang-Peng constraint system above gammaHP, dense
+    regular tight converses, tournament matching lower bounds, exact order-36 strong-Seymour blowup
+    thresholds for 6-vertex oriented graphs (Q_15 and Q_14), m-free bounds for m = 3..6, circulant
+    blowup and tournament theorems, and two Seymour vertices for sink-free oriented graphs of order
+    at most 7. Pure-kernel Lean 4.35 + Mathlib formalization covering all 9 of 9 main results, all
+    10 of 10 abstract claims, and 37 of 38 total preprint claims completely, plus the universal
+    existential portion of the small-order census (616 audited declarations, 54 compared theorems,
+    zero sorry, zero native_decide, standard axioms only). Only the unlabeled isomorphism-class
+    census counts stay external. Unrefereed AI-assisted work directed by Tyler B. Hughes. Companion
+    paper and verification archive: https://mathdiscoveries.org/results/seymour-second-neighborhood.
+  authors:
+    - "Tyler B. Hughes"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Tyler B. Hughes"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C20", "05C35", "05C70", "68V20"]
+
+sources:
+  - title: "Seymour's Second Neighborhood Problem: The Huang–Peng Constraint System, Dense Tight Converses, Small Blowups, and Two Seymour Vertices through Order Seven"
+    authors:
+      - "Tyler B. Hughes"
+    id: "https://mathdiscoveries.org/results/seymour-second-neighborhood"
+    type: paper
+    location: "https://mathdiscoveries.org/results/seymour-second-neighborhood"
+    relationship: formalizes
+    author_endorsement: participated
+    note: >-
+      Companion Draft 2 preprint. Covers 9/9 main results, 10/10 abstract claims, and 37/38 total
+      claims completely plus the universal strong-Seymour, Sullivan, and two-Seymour properties of
+      prop:census in pure-kernel Lean 4 (616 audited declarations in SeymourSNC.VerifyDraft2, 54
+      compared theorems). Generated and checked by AI research agents built and directed by
+      Tyler B. Hughes. No human mathematician has yet refereed the proof.
+
+related_formalizations: []
+
+status:
+  scope: >-
+    All 54 compared theorems in comparator.json and all 616 public declarations in
+    SeymourSNC.VerifyDraft2 compile cleanly under leanprover/lean4:v4.35.0 with Mathlib, zero
+    sorry, zero native_decide, and only standard axioms [propext, Classical.choice, Quot.sound].
+    sorry_count does not count the sorry bodies of the statements in Challenge.lean, which
+    Solution.lean proves. Only the unlabeled isomorphism-class counts of secondary Proposition
+    prop:census remain externally recomputed.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: agent
+      models: []
+      framework: "AI research agents built and directed by Tyler B. Hughes"
+      tool_setup: "AI research agents produced the proofs and Lean 4.35 formalization, and independent cross-family agents audited statement fidelity and the companion manuscript."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "local machine"
+      prompting_notes: "Statement-first pure-kernel formalization."
+  spend_usd: "not tracked"
+  notes: "AI research agents built and directed by Tyler B. Hughes generated and checked this work. No human mathematician has yet refereed the proof."
+
+fidelity:
+  divergences: "None on the 9 main results or 10 abstract claims; on secondary Proposition prop:census, SeymourSNC.prop_census_universal proves all five universal existential properties in pure-kernel Lean 4, while the unlabeled isomorphism-class census counts remain externally recomputed."
+
+review:
+  status: agent-reviewed
+  reviewers:
+    - "AI review agents directed by Tyler B. Hughes"
+  notes: >-
+    All 37 Lean-proved claims and universal census clauses passed independent cross-family
+    statement-fidelity audits and axiom verification in SeymourSNC/VerifyDraft2.lean (616/616
+    declarations). No human mathematician has yet refereed the proof.
+
+alignment:
+  namespace: "SeymourSNC"
+  statements:
+    - source: "P_HP_existsUnique_root"
+      lean: "SeymourSNC.P_HP_existsUnique_root"
+      module: "Solution"
+      status: proved
+    - source: "P3_star_existsUnique_root"
+      lean: "SeymourSNC.P3_star_existsUnique_root"
+      module: "Solution"
+      status: proved
+    - source: "P4_star_existsUnique_root"
+      lean: "SeymourSNC.P4_star_existsUnique_root"
+      module: "Solution"
+      status: proved
+    - source: "P5_star_existsUnique_root"
+      lean: "SeymourSNC.P5_star_existsUnique_root"
+      module: "Solution"
+      status: proved
+    - source: "hp_primal_barrier_rational"
+      lean: "SeymourSNC.hp_primal_barrier_rational"
+      module: "Solution"
+      status: proved
+    - source: "hp_sos_nonpos"
+      lean: "SeymourSNC.hp_sos_nonpos"
+      module: "Solution"
+      status: proved
+    - source: "internal_outDeg_concentration_X11"
+      lean: "SeymourSNC.internal_outDeg_concentration_X11"
+      module: "Solution"
+      status: proved
+    - source: "max_sq_ge_tangent"
+      lean: "SeymourSNC.max_sq_ge_tangent"
+      module: "Solution"
+      status: proved
+    - source: "m3_sos_nonpos"
+      lean: "SeymourSNC.m3_sos_nonpos"
+      module: "Solution"
+      status: proved
+    - source: "m4_sos_nonpos"
+      lean: "SeymourSNC.m4_sos_nonpos"
+      module: "Solution"
+      status: proved
+    - source: "m5_sos_nonpos"
+      lean: "SeymourSNC.m5_sos_nonpos"
+      module: "Solution"
+      status: proved
+    - source: "paper_thm_mfree"
+      lean: "SeymourSNC.paper_thm_mfree"
+      module: "Solution"
+      status: proved
+    - source: "sum_secondInDeg_eq_sum_secondOutDeg"
+      lean: "SeymourSNC.OrientedGraph.sum_secondInDeg_eq_sum_secondOutDeg"
+      module: "Solution"
+      status: proved
+    - source: "converse_seymourTight_iff_le"
+      lean: "SeymourSNC.OrientedGraph.converse_seymourTight_iff_le"
+      module: "Solution"
+      status: proved
+    - source: "dense_regular_converse_seymourTight"
+      lean: "SeymourSNC.OrientedGraph.dense_regular_converse_seymourTight"
+      module: "Solution"
+      status: proved
+    - source: "regular_three_order_nine_converse_seymourTight"
+      lean: "SeymourSNC.OrientedGraph.regular_three_order_nine_converse_seymourTight"
+      module: "Solution"
+      status: proved
+    - source: "regular_trap_bound_order_two_mul_add_three"
+      lean: "SeymourSNC.regular_trap_bound_order_two_mul_add_three"
+      module: "Solution"
+      status: proved
+    - source: "circulant_consec_blowup_period_gcd_iff"
+      lean: "SeymourSNC.circulant_consec_blowup_period_gcd_iff"
+      module: "Solution"
+      status: proved
+    - source: "lexProd_D6_period3_rigidity"
+      lean: "SeymourSNC.lexProd_D6_period3_rigidity"
+      module: "Solution"
+      status: proved
+    - source: "prop_convcensus"
+      lean: "SeymourSNC.prop_convcensus"
+      module: "Solution"
+      status: proved
+    - source: "emptyBlowup_exists_strong_iff"
+      lean: "SeymourSNC.emptyBlowup_exists_strong_iff"
+      module: "Solution"
+      status: proved
+    - source: "ttBlowup_exists_strong_iff"
+      lean: "SeymourSNC.ttBlowup_exists_strong_iff"
+      module: "Solution"
+      status: proved
+    - source: "regular_tournament_matching_lower_bound"
+      lean: "SeymourSNC.regular_tournament_matching_lower_bound"
+      module: "Solution"
+      status: proved
+    - source: "regular_tournament_all_strong_of_le_four"
+      lean: "SeymourSNC.regular_tournament_all_strong_of_le_four"
+      module: "Solution"
+      status: proved
+    - source: "R11Star_vertex0_exact_matching"
+      lean: "SeymourSNC.R11Star_vertex0_exact_matching"
+      module: "Solution"
+      status: proved
+    - source: "R11Star_other_vertices_strong"
+      lean: "SeymourSNC.R11Star_other_vertices_strong"
+      module: "Solution"
+      status: proved
+    - source: "theorem25_k_le_five_impossibility"
+      lean: "SeymourSNC.theorem25_k_le_five_impossibility"
+      module: "Solution"
+      status: proved
+    - source: "theorem25_k6_dzitsoev_uniqueness_and_min36"
+      lean: "SeymourSNC.theorem25_k6_dzitsoev_uniqueness_and_min36"
+      module: "Solution"
+      status: proved
+    - source: "dzitsoev_36_witness"
+      lean: "SeymourSNC.dzitsoev_36_witness"
+      module: "Solution"
+      status: proved
+    - source: "theorem25_dzitsoev_del1_rigidity"
+      lean: "SeymourSNC.theorem25_dzitsoev_del1_rigidity"
+      module: "Solution"
+      status: proved
+    - source: "dzitsoev_del05_51_witness"
+      lean: "SeymourSNC.dzitsoev_del05_51_witness"
+      module: "Solution"
+      status: proved
+    - source: "theorem25_dzitsoev_del2_rigidity"
+      lean: "SeymourSNC.theorem25_dzitsoev_del2_rigidity"
+      module: "Solution"
+      status: proved
+    - source: "thm_oriented6_classification"
+      lean: "SeymourSNC.thm_oriented6_classification"
+      module: "Solution"
+      status: proved
+    - source: "circulant_tournament_all_strong"
+      lean: "SeymourSNC.circulant_tournament_all_strong"
+      module: "Solution"
+      status: proved
+    - source: "paper_prop_circcensus"
+      lean: "SeymourSNC.paper_prop_circcensus"
+      module: "Solution"
+      status: proved
+    - source: "zero_slack_multiplicity_lemma"
+      lean: "SeymourSNC.zero_slack_multiplicity_lemma"
+      module: "Solution"
+      status: proved
+    - source: "unique_seymourVertex_sink_or_strict_slack"
+      lean: "SeymourSNC.unique_seymourVertex_sink_or_strict_slack"
+      module: "Solution"
+      status: proved
+    - source: "halkiewicz_pisa_ne_sc_seymourTight_at_six"
+      lean: "SeymourSNC.halkiewicz_pisa_ne_sc_seymourTight_at_six"
+      module: "Solution"
+      status: proved
+    - source: "forcing_outDeg_ge_three_of_unique_seymour"
+      lean: "SeymourSNC.forcing_outDeg_ge_three_of_unique_seymour"
+      module: "Solution"
+      status: proved
+    - source: "dual_perturbations_of_unique_seymour"
+      lean: "SeymourSNC.dual_perturbations_of_unique_seymour"
+      module: "Solution"
+      status: proved
+    - source: "two_seymour_vertices_card_le_seven"
+      lean: "SeymourSNC.two_seymour_vertices_card_le_seven"
+      module: "Solution"
+      status: proved
+    - source: "prop_census_universal"
+      lean: "SeymourSNC.prop_census_universal"
+      module: "Solution"
+      status: proved
+
+    - source: "Helper lemma (D6_loopless)"
+      lean: "SeymourSNC.D6_loopless"
+      module: "Solution"
+      status: proved
+    - source: "Helper lemma (D6_asymm)"
+      lean: "SeymourSNC.D6_asymm"
+      module: "Solution"
+      status: proved
+    - source: "Helper lemma (lexProd_asymm)"
+      lean: "SeymourSNC.lexProd_asymm"
+      module: "Solution"
+      status: proved
+    - source: "Helper lemma (R11Star_loopless)"
+      lean: "SeymourSNC.R11Star_loopless"
+      module: "Solution"
+      status: proved
+    - source: "Helper lemma (R11Star_asymm)"
+      lean: "SeymourSNC.R11Star_asymm"
+      module: "Solution"
+      status: proved
+    - source: "Helper lemma (PisaNonTight6_loopless)"
+      lean: "SeymourSNC.PisaNonTight6_loopless"
+      module: "Solution"
+      status: proved
+    - source: "Helper lemma (PisaNonTight6_asymm)"
+      lean: "SeymourSNC.PisaNonTight6_asymm"
+      module: "Solution"
+      status: proved
+    - source: "Helper lemma (ttBlowup_asymm)"
+      lean: "SeymourSNC.ttBlowup_asymm"
+      module: "Solution"
+      status: proved
+    - source: "Helper lemma (dzitsoevOutMask_loop)"
+      lean: "SeymourSNC.dzitsoevOutMask_loop"
+      module: "Solution"
+      status: proved
+    - source: "Helper lemma (dzitsoevOutMask_tour)"
+      lean: "SeymourSNC.dzitsoevOutMask_tour"
+      module: "Solution"
+      status: proved
+    - source: "Helper lemma (CirculantConsec_loopless)"
+      lean: "SeymourSNC.CirculantConsec_loopless"
+      module: "Solution"
+      status: proved
+    - source: "Helper lemma (CirculantConsec_asymm)"
+      lean: "SeymourSNC.CirculantConsec_asymm"
+      module: "Solution"
+      status: proved
+
+acknowledgements: "Built on Lean 4 and Mathlib."

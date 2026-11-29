@@ -1,0 +1,31 @@
+name = "seymour_second_neighborhood"
+version = "0.1.0"
+defaultTargets = ["SeymourSNC", "Challenge", "Solution"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.35.0"
+
+[[lean_lib]]
+name = "SeymourSNC"
+
+[[lean_lib]]
+name = "Challenge"
+roots = ["Challenge"]
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]
+
+[[lean_lib]]
+name = "DiagChallenge"
+roots = ["DiagChallenge"]
+
+[[lean_lib]]
+name = "DiagSolution"
+roots = ["DiagSolution"]

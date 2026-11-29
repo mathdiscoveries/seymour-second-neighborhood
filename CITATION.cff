@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+title: "Seymour's Second Neighborhood Problem: Huang-Peng above gammaHP, Small Blowups, and Two Seymour Vertices through Order Seven (Lean 4 Formalization)"
+message: "If you use this formalization, please cite it using these metadata."
+type: software
+authors:
+  - family-names: Hughes
+    given-names: Tyler B.
+    orcid: "https://orcid.org/0000-0001-6221-9014"
+repository-code: "https://github.com/mathdiscoveries/seymour-second-neighborhood"
+url: "https://mathdiscoveries.org/results/seymour-second-neighborhood"
+license: Apache-2.0
+version: "2.0.0"
+date-released: "2026-11-28"
+keywords:
+  - Lean 4
+  - Mathlib
+  - Seymour's second neighborhood conjecture
+  - oriented graphs
+  - tournaments
+  - formal verification
