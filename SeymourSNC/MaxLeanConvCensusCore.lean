@@ -87,11 +87,67 @@ def set (g : Masks8) (i v : Nat) : Masks8 :=
   | 7 => { g with m7 := v }
   | _ => g
 
-/-- Adjacency bit `(u, v)`. -/
-def adj (g : Masks8) (u v : Nat) : Bool := (g.get u).testBit v
+/-- Fast power of 2 for `k < 8` without `Nat.shiftLeft`/`brecOn`. -/
+def pow2_8 : Nat → Nat
+  | 0 => 1 | 1 => 2 | 2 => 4 | 3 => 8
+  | 4 => 16 | 5 => 32 | 6 => 64 | 7 => 128
+  | k => 2 ^ k
 
-/-- Set bit `v` in row `u`. -/
-def setBit (g : Masks8) (u v : Nat) : Masks8 := g.set u (g.get u ||| (1 <<< v))
+theorem pow2_8_eq (k : Nat) : pow2_8 k = 2 ^ k := by
+  match k with
+  | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 => rfl
+  | _ + 8 => rfl
+
+/-- Fast bit test via native `Nat.div`/`Nat.mod` (zero `Nat.bitwise`). -/
+def bit8 (x k : Nat) : Bool := (x / pow2_8 k) % 2 == 1
+
+theorem bit8_eq_testBit (x k : Nat) : bit8 x k = x.testBit k := by
+  unfold bit8
+  rw [pow2_8_eq, Nat.testBit_eq_decide_div_mod_eq]
+  cases h : (x / 2 ^ k) % 2 == 1 <;> simp_all
+
+@[simp]
+theorem bit8_zero (k : Nat) : bit8 0 k = false := by
+  rw [bit8_eq_testBit]; simp
+
+theorem testBit_add_pow2_of_false : ∀ (v r w : Nat), r.testBit v = false →
+    (r + 2 ^ v).testBit w = (r.testBit w || decide (w = v))
+  | 0, r, w, hv => by
+    have hr0 : r % 2 = 0 := by
+      rcases Nat.mod_two_eq_zero_or_one r with h | h
+      · exact h
+      · rw [Nat.testBit_zero, h] at hv; exact Bool.noConfusion hv
+    cases w with
+    | zero =>
+      rw [Nat.pow_zero, Nat.testBit_zero, Nat.testBit_zero]
+      simp only [decide_true, Bool.or_true]
+      rw [show (r + 1) % 2 = 1 by omega]; rfl
+    | succ w =>
+      rw [Nat.pow_zero, Nat.testBit_succ, Nat.testBit_succ]
+      simp only [Nat.succ_ne_zero, decide_false, Bool.or_false]
+      rw [show (r + 1) / 2 = r / 2 by omega]
+  | v + 1, r, w, hv => by
+    rw [Nat.testBit_succ] at hv
+    cases w with
+    | zero =>
+      rw [Nat.pow_succ, Nat.testBit_zero, Nat.testBit_zero]
+      simp only [Nat.zero_ne_add_one, decide_false, Bool.or_false]
+      rw [show (r + 2 ^ v * 2) % 2 = r % 2 by omega]
+    | succ w =>
+      rw [Nat.pow_succ, Nat.testBit_succ, Nat.testBit_succ]
+      rw [show (r + 2 ^ v * 2) / 2 = r / 2 + 2 ^ v by omega]
+      simpa [Nat.succ.injEq] using testBit_add_pow2_of_false v (r / 2) w hv
+
+/-- Adjacency bit `(u, v)` (pure `Nat.div`/`Nat.mod`, zero `Nat.bitwise`). -/
+def adj (g : Masks8) (u v : Nat) : Bool := bit8 (g.get u) v
+
+theorem adj_eq_testBit (g : Masks8) (u v : Nat) : g.adj u v = (g.get u).testBit v :=
+  bit8_eq_testBit (g.get u) v
+
+/-- Set bit `v` in row `u` (pure arithmetic, zero `Nat.bitwise`). -/
+def setBit (g : Masks8) (u v : Nat) : Masks8 :=
+  let r := g.get u
+  g.set u (if bit8 r v then r else r + pow2_8 v)
 
 /-- Decrement row `u` by `1` (used for remaining-degree tables). -/
 def dec (g : Masks8) (u : Nat) : Masks8 := g.set u (g.get u - 1)
@@ -139,35 +195,68 @@ theorem get_set (g : Masks8) {i j : Nat} (hi : i < 8) (v : Nat) :
 
 theorem adj_setBit (g : Masks8) {a b u v : Nat} (ha : a < 8) :
     (g.setBit a b).adj u v = (g.adj u v || (decide (u = a) && decide (v = b))) := by
-  unfold adj setBit
+  rw [adj_eq_testBit, adj_eq_testBit]
+  unfold setBit
   rw [get_set g ha]
   by_cases hua : u = a
   · subst hua
-    simp [Nat.testBit_or, Nat.shiftLeft_eq, Nat.testBit_two_pow, eq_comm]
+    simp only [↓reduceIte, decide_true, Bool.true_and, bit8_eq_testBit, pow2_8_eq]
+    cases hb : (g.get u).testBit b
+    · simp only [Bool.false_eq_true, ↓reduceIte]
+      exact testBit_add_pow2_of_false b (g.get u) v hb
+    · simp only [↓reduceIte]
+      by_cases hvb : v = b
+      · subst hvb; simp [hb]
+      · simp [hvb]
   · simp [hua]
 
-/-- Popcount of the low 8 bits of `x`. -/
-def pop8 (x : Nat) : Nat :=
-  (if x.testBit 0 then 1 else 0) + (if x.testBit 1 then 1 else 0) +
-  (if x.testBit 2 then 1 else 0) + (if x.testBit 3 then 1 else 0) +
-  (if x.testBit 4 then 1 else 0) + (if x.testBit 5 then 1 else 0) +
-  (if x.testBit 6 then 1 else 0) + (if x.testBit 7 then 1 else 0)
+private theorem mod2_div_pow2_eq_ite (x k : Nat) :
+    (x / 2 ^ k) % 2 = if x.testBit k = true then 1 else 0 := by
+  rw [Nat.testBit_eq_decide_div_mod_eq]
+  have hlt : (x / 2 ^ k) % 2 < 2 := Nat.mod_lt _ (by omega)
+  by_cases h1 : (x / 2 ^ k) % 2 = 1
+  · simp [h1]
+  · have h0 : (x / 2 ^ k) % 2 = 0 := by omega
+    simp [h0]
 
-/-- Popcount of the low 8 bits of `x &&& y` (pure `testBit` arithmetic, zero `Nat.bitwise`). -/
+/-- Popcount of the low 8 bits of `x` (pure `Nat.div`/`Nat.mod`, zero `Nat.bitwise`). -/
+def pop8 (x : Nat) : Nat :=
+  (x % 2) + ((x / 2) % 2) + ((x / 4) % 2) + ((x / 8) % 2) +
+  ((x / 16) % 2) + ((x / 32) % 2) + ((x / 64) % 2) + ((x / 128) % 2)
+
+/-- Popcount of the low 8 bits of `x &&& y` (pure `Nat.div`/`Nat.mod`, zero `Nat.bitwise`). -/
 def popAnd8 (x y : Nat) : Nat :=
-  (if x.testBit 0 && y.testBit 0 then 1 else 0) + (if x.testBit 1 && y.testBit 1 then 1 else 0) +
-  (if x.testBit 2 && y.testBit 2 then 1 else 0) + (if x.testBit 3 && y.testBit 3 then 1 else 0) +
-  (if x.testBit 4 && y.testBit 4 then 1 else 0) + (if x.testBit 5 && y.testBit 5 then 1 else 0) +
-  (if x.testBit 6 && y.testBit 6 then 1 else 0) + (if x.testBit 7 && y.testBit 7 then 1 else 0)
+  (x % 2) * (y % 2) + ((x / 2) % 2) * ((y / 2) % 2) +
+  ((x / 4) % 2) * ((y / 4) % 2) + ((x / 8) % 2) * ((y / 8) % 2) +
+  ((x / 16) % 2) * ((y / 16) % 2) + ((x / 32) % 2) * ((y / 32) % 2) +
+  ((x / 64) % 2) * ((y / 64) % 2) + ((x / 128) % 2) * ((y / 128) % 2)
 
 private theorem popAnd8_eq_pop8_and (x y : Nat) : popAnd8 x y = pop8 (x &&& y) := by
+  have step : ∀ k : Nat, ((x / 2 ^ k) % 2) * ((y / 2 ^ k) % 2) = (((x &&& y) / 2 ^ k) % 2) := by
+    intro k
+    rw [mod2_div_pow2_eq_ite x k, mod2_div_pow2_eq_ite y k, mod2_div_pow2_eq_ite (x &&& y) k, Nat.testBit_and]
+    cases x.testBit k <;> cases y.testBit k <;> rfl
+  have s0 := step 0; have s1 := step 1; have s2 := step 2; have s3 := step 3
+  have s4 := step 4; have s5 := step 5; have s6 := step 6; have s7 := step 7
+  simp only [Nat.pow_zero, Nat.div_one, show (2 : Nat) ^ 1 = 2 by rfl, show (2 : Nat) ^ 2 = 4 by rfl,
+    show (2 : Nat) ^ 3 = 8 by rfl, show (2 : Nat) ^ 4 = 16 by rfl, show (2 : Nat) ^ 5 = 32 by rfl,
+    show (2 : Nat) ^ 6 = 64 by rfl, show (2 : Nat) ^ 7 = 128 by rfl] at s0 s1 s2 s3 s4 s5 s6 s7
   unfold popAnd8 pop8
-  simp only [Nat.testBit_and]
+  omega
 
 theorem pop8_eq_sum_fin8 (x : Nat) :
     pop8 x = ∑ i : Fin 8, if x.testBit i.val then 1 else 0 := by
+  have s0 := mod2_div_pow2_eq_ite x 0; have s1 := mod2_div_pow2_eq_ite x 1
+  have s2 := mod2_div_pow2_eq_ite x 2; have s3 := mod2_div_pow2_eq_ite x 3
+  have s4 := mod2_div_pow2_eq_ite x 4; have s5 := mod2_div_pow2_eq_ite x 5
+  have s6 := mod2_div_pow2_eq_ite x 6; have s7 := mod2_div_pow2_eq_ite x 7
+  simp only [Nat.pow_zero, Nat.div_one, show (2 : Nat) ^ 1 = 2 by rfl, show (2 : Nat) ^ 2 = 4 by rfl,
+    show (2 : Nat) ^ 3 = 8 by rfl, show (2 : Nat) ^ 4 = 16 by rfl, show (2 : Nat) ^ 5 = 32 by rfl,
+    show (2 : Nat) ^ 6 = 64 by rfl, show (2 : Nat) ^ 7 = 128 by rfl] at s0 s1 s2 s3 s4 s5 s6 s7
   simp only [pop8, Fin.sum_univ_eight]
-  change _ = (if x.testBit 0 = true then 1 else 0) + (if x.testBit 1 = true then 1 else 0) +
+  change (x % 2) + ((x / 2) % 2) + ((x / 4) % 2) + ((x / 8) % 2) +
+    ((x / 16) % 2) + ((x / 32) % 2) + ((x / 64) % 2) + ((x / 128) % 2) =
+    (if x.testBit 0 = true then 1 else 0) + (if x.testBit 1 = true then 1 else 0) +
     (if x.testBit 2 = true then 1 else 0) + (if x.testBit 3 = true then 1 else 0) +
     (if x.testBit 4 = true then 1 else 0) + (if x.testBit 5 = true then 1 else 0) +
     (if x.testBit 6 = true then 1 else 0) + (if x.testBit 7 = true then 1 else 0)
@@ -195,6 +284,13 @@ theorem pop8_eq_card {n : ℕ} (hn : n ≤ 8) {x : Nat}
     have hyn : y.val < n := (Finset.mem_filter.mp hy).2
     exact ⟨⟨y.val, hyn⟩, Finset.mem_univ _, Fin.ext rfl⟩
   · intro _ _; rfl
+
+theorem pop8_get_eq_card {n : ℕ} (hn : n ≤ 8) {g : Masks8} {u : Nat}
+    (hg : ∀ j, n ≤ j → j < 8 → g.adj u j = false) :
+    pop8 (g.get u) = (Finset.univ.filter (fun i : Fin n => g.adj u i.val = true)).card := by
+  rw [pop8_eq_card hn (fun j hj hj8 => by rw [← adj_eq_testBit]; exact hg j hj hj8)]
+  apply congr_arg Finset.card; ext i
+  simp only [Finset.mem_filter, Finset.mem_univ, true_and, adj_eq_testBit]
 
 /-- Bounded universal quantifier over `0 ≤ i < n`. -/
 def allLt : Nat → (Nat → Bool) → Bool
@@ -225,68 +321,99 @@ theorem sumLt_eq_sum_fin (f : Nat → Nat) :
   | k + 1 => by
     rw [sumLt, sumLt_eq_sum_fin f k, Fin.sum_univ_castSucc]; rfl
 
-/-- Union of out-neighborhoods of all `u < 8` whose bit is set in `outM`. -/
-def twoHop8 (g : Masks8) (outM : Nat) : Nat :=
-  (if outM.testBit 0 then g.m0 else 0) |||
-  (if outM.testBit 1 then g.m1 else 0) |||
-  (if outM.testBit 2 then g.m2 else 0) |||
-  (if outM.testBit 3 then g.m3 else 0) |||
-  (if outM.testBit 4 then g.m4 else 0) |||
-  (if outM.testBit 5 then g.m5 else 0) |||
-  (if outM.testBit 6 then g.m6 else 0) |||
-  (if outM.testBit 7 then g.m7 else 0)
+/-- Direct two-hop reachability test `∃ u < 8, outM[u] ∧ g[u][w]` (zero `Nat.bitwise`). -/
+def hasTwoHop8 (g : Masks8) (outM w : Nat) : Bool :=
+  (bit8 outM 0 && bit8 g.m0 w) || (bit8 outM 1 && bit8 g.m1 w) ||
+  (bit8 outM 2 && bit8 g.m2 w) || (bit8 outM 3 && bit8 g.m3 w) ||
+  (bit8 outM 4 && bit8 g.m4 w) || (bit8 outM 5 && bit8 g.m5 w) ||
+  (bit8 outM 6 && bit8 g.m6 w) || (bit8 outM 7 && bit8 g.m7 w)
 
-theorem twoHop8_testBit (g : Masks8) (outM w : Nat) :
-    (twoHop8 g outM).testBit w = true ↔
+theorem hasTwoHop8_eq_true (g : Masks8) (outM w : Nat) :
+    hasTwoHop8 g outM w = true ↔
       ∃ u : Fin 8, outM.testBit u.val = true ∧ g.adj u.val w = true := by
-  unfold twoHop8 adj
-  simp only [Nat.testBit_or, Bool.or_eq_true]
+  unfold hasTwoHop8
+  simp only [Bool.or_eq_true, Bool.and_eq_true, bit8_eq_testBit, adj_eq_testBit]
   constructor
-  · intro h
-    have step : ∀ (k : Fin 8), (if outM.testBit k.val = true then g.get k.val else 0).testBit w = true →
-        ∃ u : Fin 8, outM.testBit u.val = true ∧ (g.get u.val).testBit w = true := by
-      intro k hk
-      by_cases hc : outM.testBit k.val = true
-      · simp only [hc, ↓reduceIte] at hk; exact ⟨k, hc, hk⟩
-      · simp [hc] at hk
-    rcases h with ((((((h0 | h1) | h2) | h3) | h4) | h5) | h6) | h7
-    · exact step 0 h0
-    · exact step 1 h1
-    · exact step 2 h2
-    · exact step 3 h3
-    · exact step 4 h4
-    · exact step 5 h5
-    · exact step 6 h6
-    · exact step 7 h7
+  · rintro (((((((h0 | h1) | h2) | h3) | h4) | h5) | h6) | h7)
+    · exact ⟨0, h0⟩
+    · exact ⟨1, h1⟩
+    · exact ⟨2, h2⟩
+    · exact ⟨3, h3⟩
+    · exact ⟨4, h4⟩
+    · exact ⟨5, h5⟩
+    · exact ⟨6, h6⟩
+    · exact ⟨7, h7⟩
   · rintro ⟨u, hu, hgw⟩
     fin_cases u
-    · left; left; left; left; left; left; left; simp [hu, get] at hgw ⊢; exact hgw
-    · left; left; left; left; left; left; right; simp [hu, get] at hgw ⊢; exact hgw
-    · left; left; left; left; left; right; simp [hu, get] at hgw ⊢; exact hgw
-    · left; left; left; left; right; simp [hu, get] at hgw ⊢; exact hgw
-    · left; left; left; right; simp [hu, get] at hgw ⊢; exact hgw
-    · left; left; right; simp [hu, get] at hgw ⊢; exact hgw
-    · left; right; simp [hu, get] at hgw ⊢; exact hgw
-    · right; simp [hu, get] at hgw ⊢; exact hgw
+    · left; left; left; left; left; left; left; exact ⟨hu, hgw⟩
+    · left; left; left; left; left; left; right; exact ⟨hu, hgw⟩
+    · left; left; left; left; left; right; exact ⟨hu, hgw⟩
+    · left; left; left; left; right; exact ⟨hu, hgw⟩
+    · left; left; left; right; exact ⟨hu, hgw⟩
+    · left; left; right; exact ⟨hu, hgw⟩
+    · left; right; exact ⟨hu, hgw⟩
+    · right; exact ⟨hu, hgw⟩
 
-/-- Second out-neighborhood bitmask of vertex `v` in `g`. -/
+/-- Whether `w` lies in the second out-neighborhood of `v` in `g` (zero `Nat.bitwise`). -/
+def secBit8 (g : Masks8) (v w : Nat) : Bool :=
+  let ov := g.get v
+  !(w == v) && !bit8 ov w && hasTwoHop8 g ov w
+
+/-- Second out-neighborhood bitmask of vertex `v` in `g` (Horner arithmetic, zero `Nat.bitwise`). -/
 def secMask8 (g : Masks8) (v : Nat) : Nat :=
-  twoHop8 g (g.get v) &&& (255 ^^^ ((g.get v) ||| (1 <<< v)))
+  (if secBit8 g v 0 then 1 else 0) + 2 * (
+  (if secBit8 g v 1 then 1 else 0) + 2 * (
+  (if secBit8 g v 2 then 1 else 0) + 2 * (
+  (if secBit8 g v 3 then 1 else 0) + 2 * (
+  (if secBit8 g v 4 then 1 else 0) + 2 * (
+  (if secBit8 g v 5 then 1 else 0) + 2 * (
+  (if secBit8 g v 6 then 1 else 0) + 2 * (
+  (if secBit8 g v 7 then 1 else 0) + 2 * 0)))))))
 
-theorem testBit_255 {w : Nat} (hw : w < 8) : (255 : Nat).testBit w = true := by
-  have hw' : w = 0 ∨ w = 1 ∨ w = 2 ∨ w = 3 ∨ w = 4 ∨ w = 5 ∨ w = 6 ∨ w = 7 := by omega
-  rcases hw' with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> rfl
+private theorem testBit_bit_add_two_mul_zero' (c : Bool) (r : Nat) :
+    ((if c = true then 1 else 0) + 2 * r).testBit 0 = c := by
+  rw [Nat.testBit_zero]
+  cases c
+  · simp only [Bool.false_eq_true, ↓reduceIte, zero_add]
+    rw [show (2 * r) % 2 = 0 by omega]; rfl
+  · simp only [↓reduceIte]
+    rw [show (1 + 2 * r) % 2 = 1 by omega]; rfl
+
+private theorem testBit_bit_add_two_mul_succ' (c : Bool) (r k : Nat) :
+    ((if c = true then 1 else 0) + 2 * r).testBit (k + 1) = r.testBit k := by
+  rw [Nat.testBit_succ]
+  cases c
+  · simp only [Bool.false_eq_true, ↓reduceIte, zero_add]
+    rw [show (2 * r) / 2 = r by omega]
+  · simp only [↓reduceIte]
+    rw [show (1 + 2 * r) / 2 = r by omega]
 
 theorem secMask8_testBit (g : Masks8) {v w : Nat} (hw : w < 8) :
     (secMask8 g v).testBit w = true ↔
       w ≠ v ∧ g.adj v w = false ∧ ∃ u : Fin 8, g.adj v u.val = true ∧ g.adj u.val w = true := by
-  unfold secMask8
-  rw [Nat.testBit_and, Bool.and_eq_true, twoHop8_testBit,
-      Nat.testBit_xor, testBit_255 hw, Nat.testBit_or, Nat.shiftLeft_eq, one_mul, Nat.testBit_two_pow]
-  simp only [adj, Bool.true_bne, Bool.not_eq_true', Bool.or_eq_false_iff, decide_eq_false_iff_not]
-  constructor
-  · rintro ⟨hex, hna, hne⟩; exact ⟨Ne.symm hne, hna, hex⟩
-  · rintro ⟨hne, hna, hex⟩; exact ⟨hex, hna, Ne.symm hne⟩
+  have hbit : (secMask8 g v).testBit w = secBit8 g v w := by
+    have hw' : w = 0 ∨ w = 1 ∨ w = 2 ∨ w = 3 ∨ w = 4 ∨ w = 5 ∨ w = 6 ∨ w = 7 := by omega
+    unfold secMask8
+    rcases hw' with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
+    · exact testBit_bit_add_two_mul_zero' _ _
+    · rw [testBit_bit_add_two_mul_succ', testBit_bit_add_two_mul_zero']
+    · rw [testBit_bit_add_two_mul_succ', testBit_bit_add_two_mul_succ', testBit_bit_add_two_mul_zero']
+    · rw [testBit_bit_add_two_mul_succ', testBit_bit_add_two_mul_succ', testBit_bit_add_two_mul_succ',
+          testBit_bit_add_two_mul_zero']
+    · rw [testBit_bit_add_two_mul_succ', testBit_bit_add_two_mul_succ', testBit_bit_add_two_mul_succ',
+          testBit_bit_add_two_mul_succ', testBit_bit_add_two_mul_zero']
+    · rw [testBit_bit_add_two_mul_succ', testBit_bit_add_two_mul_succ', testBit_bit_add_two_mul_succ',
+          testBit_bit_add_two_mul_succ', testBit_bit_add_two_mul_succ', testBit_bit_add_two_mul_zero']
+    · rw [testBit_bit_add_two_mul_succ', testBit_bit_add_two_mul_succ', testBit_bit_add_two_mul_succ',
+          testBit_bit_add_two_mul_succ', testBit_bit_add_two_mul_succ', testBit_bit_add_two_mul_succ',
+          testBit_bit_add_two_mul_zero']
+    · rw [testBit_bit_add_two_mul_succ', testBit_bit_add_two_mul_succ', testBit_bit_add_two_mul_succ',
+          testBit_bit_add_two_mul_succ', testBit_bit_add_two_mul_succ', testBit_bit_add_two_mul_succ',
+          testBit_bit_add_two_mul_succ', testBit_bit_add_two_mul_zero']
+  rw [hbit]
+  unfold secBit8
+  simp only [Bool.and_eq_true, Bool.not_eq_true', beq_eq_false_iff_ne, ne_eq,
+    hasTwoHop8_eq_true, adj_eq_testBit, bit8_eq_testBit, and_assoc]
 
 /-- Row `v` of the converse bitmask matrix on `n` vertices (Horner arithmetic, zero `Nat.bitwise`). -/
 def convRow8 (n : Nat) (g : Masks8) (v : Nat) : Nat :=
@@ -365,6 +492,7 @@ theorem convRow8_testBit (n : Nat) (g : Masks8) (v u : Nat) :
 
 theorem converse8_adj (n : Nat) (g : Masks8) {v u : Nat} (hv : v < 8) :
     (converse8 n g).adj v u = (decide (u < 8) && decide (u < n) && g.adj u v) := by
+  rw [adj_eq_testBit]
   have hv' : v = 0 ∨ v = 1 ∨ v = 2 ∨ v = 3 ∨ v = 4 ∨ v = 5 ∨ v = 6 ∨ v = 7 := by omega
   rcases hv' with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
     exact convRow8_testBit n g _ u
@@ -954,16 +1082,13 @@ theorem isValidEven8_spec {n : ℕ} (hn : n ≤ 8) {g : Masks8} (h : isValidEven
       · have := (hall u hu).1.1.1 v hv8; simp [Nat.not_lt.mpr hv] at this; exact this
       · have hlt256 : g.get u < 2 ^ 8 := by
           have := hcleanRows u (by omega); simp [hu] at this; exact this
+        rw [Masks8.adj_eq_testBit]
         exact Nat.testBit_lt_two_pow (lt_of_lt_of_le hlt256 (Nat.pow_le_pow_right (by omega) (by omega)))
     · unfold Masks8.adj; rw [hrow0 u (by omega)]; simp
   refine ⟨⟨hrow0, hadj0⟩, fun u => (hall u.val u.isLt).1.1.2,
     fun u v => (hall u.val u.isLt).1.2 v.val v.isLt, fun u => ?_⟩
-  have hpop := Masks8.pop8_eq_card hn (x := g.get u.val) (fun j hj _ => hadj0 u.val j hj)
-  have hcard : (Finset.univ.filter (fun v : Fin n => g.adj u.val v.val = true)).card =
-      (Finset.univ.filter (fun v : Fin n => (g.get u.val).testBit v.val = true)).card := by
-    apply congr_arg Finset.card; ext v
-    rw [Finset.mem_filter, Finset.mem_filter]; rfl
-  rw [hcard, ← hpop]; exact (hall u.val u.isLt).2
+  have hpop := Masks8.pop8_get_eq_card hn (g := g) (u := u.val) (fun j hj _ => hadj0 u.val j hj)
+  rw [← hpop]; exact (hall u.val u.isLt).2
 
 /-- Build an `EvenMatrix n` from a verified `Masks8`. -/
 def evenOfMasks8 {n : ℕ} (hn : n ≤ 8) (g : Masks8) (h : isValidEven8 n g = true) : EvenMatrix n :=
@@ -997,6 +1122,7 @@ theorem isValidOrient8_spec {n : ℕ} (hn : n ≤ 8) {g : Masks8} (h : isValidOr
       · have := (hall u hu).1.1 v hv8; simp [Nat.not_lt.mpr hv] at this; exact this
       · have hlt256 : g.get u < 2 ^ 8 := by
           have := hcleanRows u (by omega); simp [hu] at this; exact this
+        rw [Masks8.adj_eq_testBit]
         exact Nat.testBit_lt_two_pow (lt_of_lt_of_le hlt256 (Nat.pow_le_pow_right (by omega) (by omega)))
     · unfold Masks8.adj; rw [hrow0 u (by omega)]; simp
   refine ⟨⟨hrow0, hadj0⟩, fun u => (hall u.val u.isLt).1.2, fun u v huv => ?_⟩
@@ -1017,7 +1143,7 @@ theorem isTight8_iff {n : ℕ} (hn : n ≤ 8) {g : Masks8} (hg : Masks8.Clean n 
   simp only [beq_iff_eq]
   have hout : ∀ v : Fin n, Masks8.pop8 (g.get v.val) = M.toOrientedGraph.outDeg v := by
     intro v
-    rw [Masks8.pop8_eq_card hn (fun j hj _ => hg.2 v.val j hj)]
+    rw [Masks8.pop8_get_eq_card hn (fun j hj _ => hg.2 v.val j hj)]
     unfold OrientedGraph.outDeg
     apply congr_arg Finset.card; ext w
     simp only [Finset.mem_filter, Finset.mem_univ, true_and, OrientedGraph.mem_outNbr]
@@ -1068,8 +1194,7 @@ theorem isConverseTight8_iff {n : ℕ} (hn : n ≤ 8) {g : Masks8} (hg : Masks8.
     · intro u hu
       by_cases hu8 : u < 8
       · apply Nat.eq_of_testBit_eq; intro w
-        rw [Nat.zero_testBit]
-        change (Masks8.converse8 n g).adj u w = false
+        rw [Nat.zero_testBit, ← Masks8.adj_eq_testBit]
         rw [Masks8.converse8_adj n g hu8]
         simp [hg.2 w u hu]
       · exact Masks8.get_ge8 _ (by omega)
@@ -1098,7 +1223,7 @@ theorem isEuler8_iff {n : ℕ} (hn : n ≤ 8) {g : Masks8} (hg : Masks8.Clean n 
   simp only [beq_iff_eq]
   have hout : ∀ v : Fin n, Masks8.pop8 (g.get v.val) = M.toOrientedGraph.outDeg v := by
     intro v
-    rw [Masks8.pop8_eq_card hn (fun j hj _ => hg.2 v.val j hj)]
+    rw [Masks8.pop8_get_eq_card hn (fun j hj _ => hg.2 v.val j hj)]
     unfold OrientedGraph.outDeg
     apply congr_arg Finset.card; ext w
     simp only [Finset.mem_filter, Finset.mem_univ, true_and, OrientedGraph.mem_outNbr]
@@ -1106,7 +1231,7 @@ theorem isEuler8_iff {n : ℕ} (hn : n ≤ 8) {g : Masks8} (hg : Masks8.Clean n 
     rw [hM]
   have hin : ∀ v : Fin n, Masks8.pop8 ((Masks8.converse8 n g).get v.val) = M.toOrientedGraph.inDeg v := by
     intro v
-    rw [Masks8.pop8_eq_card hn]
+    rw [Masks8.pop8_get_eq_card hn]
     · unfold OrientedGraph.inDeg
       apply congr_arg Finset.card; ext w
       simp only [Finset.mem_filter, Finset.mem_univ, true_and, OrientedGraph.mem_inNbr]
@@ -1115,7 +1240,6 @@ theorem isEuler8_iff {n : ℕ} (hn : n ≤ 8) {g : Masks8} (hg : Masks8.Clean n 
       have hw8 : w.val < 8 := by omega
       simp [hw8, w.isLt]
     · intro j hj _
-      change (Masks8.converse8 n g).adj v.val j = false
       rw [Masks8.converse8_adj n g (by omega)]; simp [Nat.not_lt.mpr hj]
   constructor
   · intro hall v
@@ -1202,7 +1326,7 @@ theorem evenSig8_eq {n : ℕ} (hn : n ≤ 8) {g : Masks8} (hg : isValidEven8 n g
   have hclean := (isValidEven8_spec hn hg).1
   have hdeg : ∀ u : Fin n, (Masks8.degs8 g).get u.val = evenDeg (evenOfMasks8 hn g hg) u := by
     intro u
-    rw [Masks8.degs8_get g (by omega), Masks8.pop8_eq_card hn (fun j hj _ => hclean.2 u.val j hj)]
+    rw [Masks8.degs8_get g (by omega), Masks8.pop8_get_eq_card hn (fun j hj _ => hclean.2 u.val j hj)]
     rfl
   unfold evenSig8 evenSig
   rw [Masks8.sumLt_eq_sum_fin]
@@ -1227,12 +1351,11 @@ theorem evenSig8_eq {n : ℕ} (hn : n ≤ 8) {g : Masks8} (hg : isValidEven8 n g
       simp only [h, h', ↓reduceIte]
       rw [Masks8.popAnd8_eq_pop8_and, Masks8.pop8_eq_card hn]
       · apply congr_arg Finset.card; ext w
-        simp only [Finset.mem_filter, Finset.mem_univ, true_and, Nat.testBit_and, Bool.and_eq_true]
+        simp only [Finset.mem_filter, Finset.mem_univ, true_and, Nat.testBit_and, Bool.and_eq_true, ← Masks8.adj_eq_testBit]
         rfl
       · intro j hj _
-        rw [Nat.testBit_and]
-        have h0 : (g.get u.val).testBit j = false := hclean.2 u.val j hj
-        simp [h0]
+        rw [Nat.testBit_and, ← Masks8.adj_eq_testBit]
+        simp [hclean.2 u.val j hj]
     · have h' : ¬ (evenOfMasks8 hn g hg).1 u v = true := h
       simp only [h, h', Bool.false_eq_true, ↓reduceIte]
   rw [hs1, htr, hs2]
@@ -1326,7 +1449,7 @@ theorem dirSig8_eq {n : ℕ} (hn : n ≤ 8) {g : Masks8} (hg : isValidOrient8 n 
   have hclean := (isValidOrient8_spec hn hg).1
   have hod : ∀ u : Fin n, (Masks8.degs8 g).get u.val = (orientOfMasks8 hn g hg).toOrientedGraph.outDeg u := by
     intro u
-    rw [Masks8.degs8_get g (by omega), Masks8.pop8_eq_card hn (fun j hj _ => hclean.2 u.val j hj)]
+    rw [Masks8.degs8_get g (by omega), Masks8.pop8_get_eq_card hn (fun j hj _ => hclean.2 u.val j hj)]
     rfl
   unfold dirSig8 dirSig
   rw [Masks8.sumLt_eq_sum_fin]
@@ -1347,12 +1470,11 @@ theorem dirSig8_eq {n : ℕ} (hn : n ≤ 8) {g : Masks8} (hg : isValidOrient8 n 
       simp only [h, h', ↓reduceIte]
       rw [Masks8.popAnd8_eq_pop8_and, Masks8.pop8_eq_card hn]
       · apply congr_arg Finset.card; ext w
-        simp only [Finset.mem_filter, Finset.mem_univ, true_and, Nat.testBit_and, Bool.and_eq_true]
+        simp only [Finset.mem_filter, Finset.mem_univ, true_and, Nat.testBit_and, Bool.and_eq_true, ← Masks8.adj_eq_testBit]
         rfl
       · intro j hj _
-        rw [Nat.testBit_and]
-        have h0 : (g.get u.val).testBit j = false := hclean.2 u.val j hj
-        simp [h0]
+        rw [Nat.testBit_and, ← Masks8.adj_eq_testBit]
+        simp [hclean.2 u.val j hj]
     · have h' : ¬ (orientOfMasks8 hn g hg).1 u v = true := h
       simp only [h, h', Bool.false_eq_true, ↓reduceIte]
   have hc3 : Masks8.sumLt n (fun v => if g.adj u.val v then Masks8.popAnd8 (g.get v) ((Masks8.converse8 n g).get u.val) else 0) =
@@ -1365,16 +1487,15 @@ theorem dirSig8_eq {n : ℕ} (hn : n ≤ 8) {g : Masks8} (hg : isValidOrient8 n 
       simp only [h, h', ↓reduceIte]
       rw [Masks8.popAnd8_eq_pop8_and, Masks8.pop8_eq_card hn]
       · apply congr_arg Finset.card; ext w
-        simp only [Finset.mem_filter, Finset.mem_univ, true_and, Nat.testBit_and, Bool.and_eq_true]
+        simp only [Finset.mem_filter, Finset.mem_univ, true_and, Nat.testBit_and, Bool.and_eq_true, ← Masks8.adj_eq_testBit]
         change (g.adj v.val w.val = true ∧ (Masks8.converse8 n g).adj u.val w.val = true) ↔
           (g.adj v.val w.val = true ∧ g.adj w.val u.val = true)
         rw [Masks8.converse8_adj n g (by omega)]
         have hw8 : w.val < 8 := by omega
         simp [hw8, w.isLt]
       · intro j hj _
-        rw [Nat.testBit_and]
-        have h0 : (g.get v.val).testBit j = false := hclean.2 v.val j hj
-        simp [h0]
+        rw [Nat.testBit_and, ← Masks8.adj_eq_testBit]
+        simp [hclean.2 v.val j hj]
     · have h' : ¬ (orientOfMasks8 hn g hg).1 u v = true := h
       simp only [h, h', Bool.false_eq_true, ↓reduceIte]
   rw [hs1, htr, hc3]
@@ -1391,9 +1512,9 @@ def countSymAutLoop (n : Nat) (g dg : Masks8) : Nat → Nat → List Nat → Nat
   | 0, _, _, _, _ => 1
   | fuel + 1, i, p, used, m =>
       Masks8.sumLt m (fun v =>
-        if !used.testBit v && dg.get v == dg.get i &&
+        if !Masks8.bit8 used v && dg.get v == dg.get i &&
            checkPrevAut g i v (i - 1) p then
-          countSymAutLoop n g dg fuel (i + 1) (v :: p) (used ||| (1 <<< v)) n
+          countSymAutLoop n g dg fuel (i + 1) (v :: p) (used + Masks8.pow2_8 v) n
         else 0)
 
 private theorem countSymAutLoop_succ_zero (n : Nat) (g dg : Masks8) (fuel i : Nat) (p : List Nat) (used : Nat) :
@@ -1404,11 +1525,12 @@ private theorem countSymAutLoop_succ_succ (n : Nat) (g dg : Masks8) (fuel i : Na
       let rest := countSymAutLoop n g dg (fuel + 1) i p used v
       if !used.testBit v && dg.get v == dg.get i &&
          checkPrevAut g i v (i - 1) p then
-        rest + countSymAutLoop n g dg fuel (i + 1) (v :: p) (used ||| (1 <<< v)) n
+        rest + countSymAutLoop n g dg fuel (i + 1) (v :: p) (used + Masks8.pow2_8 v) n
       else rest := by
   change countSymAutLoop n g dg (fuel + 1) i p used v +
-    (if !used.testBit v && dg.get v == dg.get i && checkPrevAut g i v (i - 1) p then
-      countSymAutLoop n g dg fuel (i + 1) (v :: p) (used ||| (1 <<< v)) n else 0) = _
+    (if !Masks8.bit8 used v && dg.get v == dg.get i && checkPrevAut g i v (i - 1) p then
+      countSymAutLoop n g dg fuel (i + 1) (v :: p) (used + Masks8.pow2_8 v) n else 0) = _
+  rw [Masks8.bit8_eq_testBit]
   split_ifs <;> simp
 
 /-- Total number of automorphisms of symmetric `g` on `n ≤ 8` vertices. -/
@@ -1501,7 +1623,7 @@ private theorem countSymAutLoop_eq_card {n : ℕ} (hn : n ≤ 8) {g : Masks8} (h
   have hspec := isValidEven8_spec hn hg
   have hdeg : ∀ u : Fin n, (Masks8.degs8 g).get u.val = evenDeg (evenOfMasks8 hn g hg) u := by
     intro u
-    rw [Masks8.degs8_get g (by omega), Masks8.pop8_eq_card hn (fun j hj _ => hspec.1.2 u.val j hj)]
+    rw [Masks8.degs8_get g (by omega), Masks8.pop8_get_eq_card hn (fun j hj _ => hspec.1.2 u.val j hj)]
     rfl
   intro fuel
   induction fuel with
@@ -1583,7 +1705,7 @@ private theorem countSymAutLoop_eq_card {n : ℕ} (hn : n ≤ 8) {g : Masks8} (h
           intro k hk hEq
           have := (hused v hv).mpr ⟨k, hk, hEq⟩
           rw [hnotused] at this; exact Bool.noConfusion this
-        have hrec := ih (i + 1) (by omega) (v :: p) (used ||| (1 <<< v))
+        have hrec := ih (i + 1) (by omega) (v :: p) (used + Masks8.pow2_8 v)
           (by simpa using hplen)
           (fun k hk => by
             by_cases hki : k = i
@@ -1591,8 +1713,8 @@ private theorem countSymAutLoop_eq_card {n : ℕ} (hn : n ≤ 8) {g : Masks8} (h
             · have hsub : i - k = (i - 1 - k) + 1 := by omega
               rw [Nat.add_sub_cancel, hsub]; simpa using hplt k (by omega))
           (fun u hu => by
-            rw [Nat.testBit_or, Nat.shiftLeft_eq, one_mul, Nat.testBit_two_pow, Bool.or_eq_true,
-                decide_eq_true_eq, hused u hu]
+            rw [Masks8.pow2_8_eq, Masks8.testBit_add_pow2_of_false v used u hnotused,
+                Bool.or_eq_true, decide_eq_true_eq, hused u hu]
             constructor
             · rintro (⟨k, hk, heq⟩ | rfl)
               · refine ⟨k, by omega, ?_⟩
@@ -1601,7 +1723,7 @@ private theorem countSymAutLoop_eq_card {n : ℕ} (hn : n ≤ 8) {g : Masks8} (h
               · exact ⟨i, by omega, by simp⟩
             · rintro ⟨k, hk, heq⟩
               by_cases hki : k = i
-              · subst hki; right; simpa using heq
+              · subst hki; right; simpa using heq.symm
               · left; refine ⟨k, by omega, ?_⟩
                 have hsub : i - k = (i - 1 - k) + 1 := by omega
                 rw [Nat.add_sub_cancel, hsub] at heq; simpa using heq)
@@ -1750,8 +1872,8 @@ def findDirIsoLoop (n : Nat) (g1 g2 d1 d2 : Masks8) : Nat → Nat → List Nat �
   | 0, _, p, _, _ => some p.reverse
   | fuel + 1, i, p, used, m =>
       firstSomeLt (fun v =>
-        if !used.testBit v && d2.get v == d1.get i && checkPrevDir g1 g2 i v (i - 1) p then
-          findDirIsoLoop n g1 g2 d1 d2 fuel (i + 1) (v :: p) (used ||| (1 <<< v)) n
+        if !Masks8.bit8 used v && d2.get v == d1.get i && checkPrevDir g1 g2 i v (i - 1) p then
+          findDirIsoLoop n g1 g2 d1 d2 fuel (i + 1) (v :: p) (used + Masks8.pow2_8 v) n
         else none) m
 
 /-- Check whether `g` is isomorphic to some graph in `oreps` (sound via `checkDirIsoPerm`). -/
@@ -1933,72 +2055,63 @@ private theorem eulerStateInv_step {n : ℕ} (hn : n ≤ 8) {A : EvenMatrix n}
   · intro x
     unfold Masks8.dec
     rw [Masks8.get_set outRem (by omega)]
-    rw [Masks8.pop8_eq_card hn (fun j hj _ => hclean'.2 x.val j hj)]
-    have hpop_old := Masks8.pop8_eq_card hn (fun j hj _ => hclean.2 x.val j hj)
+    rw [Masks8.pop8_get_eq_card hn (fun j hj _ => hclean'.2 x.val j hj)]
+    have hpop_old := Masks8.pop8_get_eq_card hn (fun j hj _ => hclean.2 x.val j hj)
     have hx_eq := hout_eq x
     rw [hpop_old] at hx_eq
     by_cases hxa : x.val = a
     · simp only [hxa, ↓reduceIte]
-      have hfilt : Finset.univ.filter (fun i : Fin n => ((outM.setBit a b).get x.val).testBit i.val = true) =
-          insert ⟨b, hb_lt⟩ (Finset.univ.filter (fun i : Fin n => (outM.get x.val).testBit i.val = true)) := by
+      have hfilt : Finset.univ.filter (fun i : Fin n => (outM.setBit a b).adj x.val i.val = true) =
+          insert ⟨b, hb_lt⟩ (Finset.univ.filter (fun i : Fin n => outM.adj x.val i.val = true)) := by
         ext i
         simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_insert]
-        change (outM.setBit a b).adj x.val i.val = true ↔ i = ⟨b, hb_lt⟩ ∨ outM.adj x.val i.val = true
         rw [Masks8.adj_setBit outM (by omega), hxa]
         simp [Fin.ext_iff, or_comm]
-      have hnot : (⟨b, hb_lt⟩ : Fin n) ∉ Finset.univ.filter (fun i : Fin n => (outM.get x.val).testBit i.val = true) := by
+      have hnot : (⟨b, hb_lt⟩ : Fin n) ∉ Finset.univ.filter (fun i : Fin n => outM.adj x.val i.val = true) := by
         simp only [Finset.mem_filter, Finset.mem_univ, true_and]
-        change outM.adj x.val b ≠ true
         rw [hxa, hab_false]; exact Bool.false_ne_true
       rw [hxa] at hfilt hnot hx_eq
       rw [hfilt, Finset.card_insert_of_notMem hnot]
       omega
     · simp only [hxa, ↓reduceIte]
-      have hfilt : Finset.univ.filter (fun i : Fin n => ((outM.setBit a b).get x.val).testBit i.val = true) =
-          Finset.univ.filter (fun i : Fin n => (outM.get x.val).testBit i.val = true) := by
+      have hfilt : Finset.univ.filter (fun i : Fin n => (outM.setBit a b).adj x.val i.val = true) =
+          Finset.univ.filter (fun i : Fin n => outM.adj x.val i.val = true) := by
         ext i
         simp only [Finset.mem_filter, Finset.mem_univ, true_and]
-        change (outM.setBit a b).adj x.val i.val = true ↔ outM.adj x.val i.val = true
         rw [Masks8.adj_setBit outM (by omega)]; simp [hxa]
       rw [hfilt]; exact hx_eq
   · intro x
     unfold Masks8.dec
     rw [Masks8.get_set inRem (by omega)]
     have hcleanC : ∀ (g : Masks8), Masks8.Clean n g →
-        ∀ j, n ≤ j → j < 8 → ((Masks8.converse8 n g).get x.val).testBit j = false := by
+        ∀ j, n ≤ j → j < 8 → (Masks8.converse8 n g).adj x.val j = false := by
       intro g _ j hj _
-      change (Masks8.converse8 n g).adj x.val j = false
       rw [Masks8.converse8_adj n g (by omega)]; simp [Nat.not_lt.mpr hj]
-    rw [Masks8.pop8_eq_card hn (hcleanC _ hclean')]
-    have hpop_old := Masks8.pop8_eq_card hn (hcleanC _ hclean)
+    rw [Masks8.pop8_get_eq_card hn (hcleanC _ hclean')]
+    have hpop_old := Masks8.pop8_get_eq_card hn (hcleanC _ hclean)
     have hx_eq := hin_eq x
     rw [hpop_old] at hx_eq
     by_cases hxb : x.val = b
     · simp only [hxb, ↓reduceIte]
-      have hfilt : Finset.univ.filter (fun i : Fin n => ((Masks8.converse8 n (outM.setBit a b)).get x.val).testBit i.val = true) =
-          insert ⟨a, ha_lt⟩ (Finset.univ.filter (fun i : Fin n => ((Masks8.converse8 n outM).get x.val).testBit i.val = true)) := by
+      have hfilt : Finset.univ.filter (fun i : Fin n => (Masks8.converse8 n (outM.setBit a b)).adj x.val i.val = true) =
+          insert ⟨a, ha_lt⟩ (Finset.univ.filter (fun i : Fin n => (Masks8.converse8 n outM).adj x.val i.val = true)) := by
         ext i
         simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_insert]
-        change (Masks8.converse8 n (outM.setBit a b)).adj x.val i.val = true ↔
-          i = ⟨a, ha_lt⟩ ∨ (Masks8.converse8 n outM).adj x.val i.val = true
         rw [Masks8.converse8_adj n _ (by omega), Masks8.converse8_adj n _ (by omega),
             Masks8.adj_setBit outM (by omega), hxb]
         have hi8 : i.val < 8 := by omega
         simp [hi8, i.isLt, Fin.ext_iff, or_comm]
-      have hnot : (⟨a, ha_lt⟩ : Fin n) ∉ Finset.univ.filter (fun i : Fin n => ((Masks8.converse8 n outM).get x.val).testBit i.val = true) := by
+      have hnot : (⟨a, ha_lt⟩ : Fin n) ∉ Finset.univ.filter (fun i : Fin n => (Masks8.converse8 n outM).adj x.val i.val = true) := by
         simp only [Finset.mem_filter, Finset.mem_univ, true_and]
-        change (Masks8.converse8 n outM).adj x.val a ≠ true
         rw [Masks8.converse8_adj n outM (by omega), hxb, hab_false]; simp
       rw [hxb] at hfilt hnot hx_eq
       rw [hfilt, Finset.card_insert_of_notMem hnot]
       omega
     · simp only [hxb, ↓reduceIte]
-      have hfilt : Finset.univ.filter (fun i : Fin n => ((Masks8.converse8 n (outM.setBit a b)).get x.val).testBit i.val = true) =
-          Finset.univ.filter (fun i : Fin n => ((Masks8.converse8 n outM).get x.val).testBit i.val = true) := by
+      have hfilt : Finset.univ.filter (fun i : Fin n => (Masks8.converse8 n (outM.setBit a b)).adj x.val i.val = true) =
+          Finset.univ.filter (fun i : Fin n => (Masks8.converse8 n outM).adj x.val i.val = true) := by
         ext i
         simp only [Finset.mem_filter, Finset.mem_univ, true_and]
-        change (Masks8.converse8 n (outM.setBit a b)).adj x.val i.val = true ↔
-          (Masks8.converse8 n outM).adj x.val i.val = true
         rw [Masks8.converse8_adj n _ (by omega), Masks8.converse8_adj n _ (by omega),
             Masks8.adj_setBit outM (by omega)]
         simp [hxb]
@@ -2072,11 +2185,11 @@ private theorem eulerCheck8_spec_aux {n : ℕ} (hn : n ≤ 8) (A : EvenMatrix n)
         rw [hunion, Finset.card_union_of_disjoint hdisj]
       have hout_le : M₀.toOrientedGraph.outDeg u ≤ evenDeg A u / 2 := by
         have hpop : Masks8.pop8 (outM.get u.val) = M₀.toOrientedGraph.outDeg u := by
-          rw [Masks8.pop8_eq_card hn (fun j hj _ => hclean.2 u.val j hj)]; rfl
+          rw [Masks8.pop8_get_eq_card hn (fun j hj _ => hclean.2 u.val j hj)]; rfl
         have := hout_eq u; omega
       have hin_le : M₀.toOrientedGraph.inDeg u ≤ evenDeg A u / 2 := by
         have hpop : Masks8.pop8 ((Masks8.converse8 n outM).get u.val) = M₀.toOrientedGraph.inDeg u := by
-          rw [Masks8.pop8_eq_card hn]
+          rw [Masks8.pop8_get_eq_card hn]
           · unfold OrientedGraph.inDeg
             apply congr_arg Finset.card; ext w
             simp only [Finset.mem_filter, Finset.mem_univ, true_and, OrientedGraph.mem_inNbr]
@@ -2085,7 +2198,6 @@ private theorem eulerCheck8_spec_aux {n : ℕ} (hn : n ≤ 8) (A : EvenMatrix n)
             have hw8 : w.val < 8 := by omega
             simp [hw8, w.isLt]
           · intro j hj _
-            change (Masks8.converse8 n outM).adj u.val j = false
             rw [Masks8.converse8_adj n outM (by omega)]; simp [Nat.not_lt.mpr hj]
         have := hin_eq u; omega
       have hev := A.2.2.2 u
@@ -2180,7 +2292,7 @@ private theorem eulerCheck8_spec_aux {n : ℕ} (hn : n ≤ 8) (A : EvenMatrix n)
         change M.toOrientedGraph.outDeg x = M.toOrientedGraph.inDeg x at heq
         omega
       have hout_lt : Masks8.pop8 (outM.get a.val) < M.toOrientedGraph.outDeg a := by
-        rw [Masks8.pop8_eq_card hn (fun j hj _ => hclean.2 a.val j hj)]
+        rw [Masks8.pop8_get_eq_card hn (fun j hj _ => hclean.2 a.val j hj)]
         apply Finset.card_lt_card
         rw [Finset.ssubset_iff_subset_ne]
         refine ⟨fun w hw => M.toOrientedGraph.mem_outNbr.mpr (hExt a w (Finset.mem_filter.mp hw).2), fun hEq => ?_⟩
@@ -2189,7 +2301,7 @@ private theorem eulerCheck8_spec_aux {n : ℕ} (hn : n ≤ 8) (A : EvenMatrix n)
         have : outM.adj a.val b.val = true := (Finset.mem_filter.mp hbmem).2
         rw [habf] at this; exact Bool.noConfusion this
       have hin_lt : Masks8.pop8 ((Masks8.converse8 n outM).get b.val) < M.toOrientedGraph.inDeg b := by
-        rw [Masks8.pop8_eq_card hn]
+        rw [Masks8.pop8_get_eq_card hn]
         · apply Finset.card_lt_card
           rw [Finset.ssubset_iff_subset_ne]
           refine ⟨fun w hw => ?_, fun hEq => ?_⟩
@@ -2203,7 +2315,6 @@ private theorem eulerCheck8_spec_aux {n : ℕ} (hn : n ≤ 8) (A : EvenMatrix n)
             have hca : (Masks8.converse8 n outM).adj b.val a.val = true := (Finset.mem_filter.mp hamem).2
             rw [Masks8.converse8_adj n outM (by omega), habf] at hca; simp at hca
         · intro j hj _
-          change (Masks8.converse8 n outM).adj b.val j = false
           rw [Masks8.converse8_adj n outM (by omega)]; simp [Nat.not_lt.mpr hj]
       have ho_eq := hinv.2.2.2.2.2.1 a
       have hi_eq := hinv.2.2.2.2.2.2 b
@@ -2387,7 +2498,7 @@ private theorem eulerCovers8_spec_aux {n : ℕ} (hn : n ≤ 8) (A : EvenMatrix n
         change M.toOrientedGraph.outDeg x = M.toOrientedGraph.inDeg x at heq
         omega
       have hout_lt : Masks8.pop8 (outM.get a.val) < M.toOrientedGraph.outDeg a := by
-        rw [Masks8.pop8_eq_card hn (fun j hj _ => hclean.2 a.val j hj)]
+        rw [Masks8.pop8_get_eq_card hn (fun j hj _ => hclean.2 a.val j hj)]
         apply Finset.card_lt_card
         rw [Finset.ssubset_iff_subset_ne]
         refine ⟨fun w hw => M.toOrientedGraph.mem_outNbr.mpr (hExt a w (Finset.mem_filter.mp hw).2), fun hEq => ?_⟩
@@ -2396,7 +2507,7 @@ private theorem eulerCovers8_spec_aux {n : ℕ} (hn : n ≤ 8) (A : EvenMatrix n
         have : outM.adj a.val b.val = true := (Finset.mem_filter.mp hbmem).2
         rw [habf] at this; exact Bool.noConfusion this
       have hin_lt : Masks8.pop8 ((Masks8.converse8 n outM).get b.val) < M.toOrientedGraph.inDeg b := by
-        rw [Masks8.pop8_eq_card hn]
+        rw [Masks8.pop8_get_eq_card hn]
         · apply Finset.card_lt_card
           rw [Finset.ssubset_iff_subset_ne]
           refine ⟨fun w hw => ?_, fun hEq => ?_⟩
@@ -2410,7 +2521,6 @@ private theorem eulerCovers8_spec_aux {n : ℕ} (hn : n ≤ 8) (A : EvenMatrix n
             have hca : (Masks8.converse8 n outM).adj b.val a.val = true := (Finset.mem_filter.mp hamem).2
             rw [Masks8.converse8_adj n outM (by omega), habf] at hca; simp at hca
         · intro j hj _
-          change (Masks8.converse8 n outM).adj b.val j = false
           rw [Masks8.converse8_adj n outM (by omega)]; simp [Nat.not_lt.mpr hj]
       have ho_eq := hinv.2.2.2.2.2.1 a
       have hi_eq := hinv.2.2.2.2.2.2 b
@@ -2491,8 +2601,7 @@ private theorem eulerStateInv_init {n : ℕ} (hn : n ≤ 8) {g : Masks8} (hg : i
     · exact Masks8.get_ge8 _ (by omega)
   have hzero_conv : ∀ u : Fin n, (Masks8.converse8 n Masks8.zero).get u.val = 0 := fun u => by
     apply Nat.eq_of_testBit_eq; intro w
-    rw [Nat.zero_testBit]
-    change (Masks8.converse8 n Masks8.zero).adj u.val w = false
+    rw [Nat.zero_testBit, ← Masks8.adj_eq_testBit]
     rw [Masks8.converse8_adj n Masks8.zero (by omega)]; simp [hzero_adj]
   refine ⟨Masks8.clean_zero n, hnodup,
     fun e he => by
@@ -2502,9 +2611,9 @@ private theorem eulerStateInv_init {n : ℕ} (hn : n ≤ 8) {g : Masks8} (hg : i
     fun u v _ => hzero_adj _ _,
     fun u => ?_, fun u => ?_⟩
   · rw [Masks8.halfDegs8_get g (by omega), hzero_get u.val, show Masks8.pop8 0 = 0 by rfl, add_zero]
-    rw [Masks8.pop8_eq_card hn (fun j hj _ => hspec.1.2 u.val j hj)]; rfl
+    rw [Masks8.pop8_get_eq_card hn (fun j hj _ => hspec.1.2 u.val j hj)]; rfl
   · rw [Masks8.halfDegs8_get g (by omega), hzero_conv u, show Masks8.pop8 0 = 0 by rfl, add_zero]
-    rw [Masks8.pop8_eq_card hn (fun j hj _ => hspec.1.2 u.val j hj)]; rfl
+    rw [Masks8.pop8_get_eq_card hn (fun j hj _ => hspec.1.2 u.val j hj)]; rfl
 
 /-- Public soundness theorem of `eulerCheck8` starting from all edges of `g : Masks8`. -/
 theorem eulerCheck8_full_spec {n : ℕ} (hn : n ≤ 8) {g : Masks8} (hg : isValidEven8 n g = true) :

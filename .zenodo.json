@@ -6,7 +6,7 @@
     }
   ],
   "title": "Seymour's Second Neighborhood Problem: Huang-Peng above gammaHP, Small Blowups, and Two Seymour Vertices through Order Seven (Lean 4 Formalization)",
-  "description": "Pure-kernel Lean 4.35 + Mathlib formalization (616 audited declarations in SeymourSNC.VerifyDraft2, 42 compared theorems in Challenge.lean / Solution.lean, zero sorry, zero native_decide, standard axioms only) covering all 9/9 main results (100%), all 10/10 abstract claims (100%), and 37/38 numbered claims plus all five universal mathematical clauses of Proposition prop:census. AI research agents built and directed by Tyler B. Hughes generated and checked this work. No human mathematician has yet refereed the proof.",
+  "description": "Pure-kernel Lean 4.35 + Mathlib formalization (616 audited declarations in SeymourSNC.VerifyDraft2, 54 compared theorems in Challenge.lean / Solution.lean, zero sorry, zero native_decide, standard axioms only) covering all 9/9 main results (100%), all 10/10 abstract claims (100%), and 37/38 numbered claims plus all five universal mathematical clauses of Proposition prop:census. AI-assisted research; no human mathematician has yet refereed the proof.",
   "upload_type": "software",
   "access_right": "open",
   "license": "apache-2.0",
@@ -25,5 +25,5 @@
       "resource_type": "other"
     }
   ],
-  "notes": "Unrefereed. Generated and checked by AI research agents built and directed by Tyler B. Hughes."
+  "notes": "Unrefereed AI-assisted formalization and proof check."
 }

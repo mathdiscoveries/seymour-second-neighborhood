@@ -526,7 +526,8 @@ def Bits6.isEmpty (x : Bits6) : Bool :=
   !(x.b0 || x.b1 || x.b2 || x.b3 || x.b4 || x.b5)
 
 def Bits6.ofMask (m : Nat) : Bits6 :=
-  ⟨m.testBit 0, m.testBit 1, m.testBit 2, m.testBit 3, m.testBit 4, m.testBit 5⟩
+  ⟨m % 2 == 1, (m / 2) % 2 == 1, (m / 4) % 2 == 1,
+   (m / 8) % 2 == 1, (m / 16) % 2 == 1, (m / 32) % 2 == 1⟩
 
 theorem Bits6.get_ge_six (x : Bits6) {i : Nat} (hi : 6 ≤ i) : x.get i = false := by
   match i with

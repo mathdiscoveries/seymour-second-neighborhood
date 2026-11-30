@@ -14,9 +14,8 @@ project:
     claims completely, plus all five universal existential clauses of the small-order census
     (616 audited declarations, 54 compared theorems, zero sorry, zero native_decide, standard
     axioms only). Only the exhaustive Table census isomorphism-class, slack-distribution, and
-    labeled counts stay external. Unrefereed AI-assisted work directed by Tyler B. Hughes.
-    Companion paper and verification archive:
-    https://mathdiscoveries.org/results/seymour-second-neighborhood.
+    labeled counts stay external.
+    https://mathdiscoveries.org/results/seymour-second-neighborhood
   authors:
     - "Tyler B. Hughes"
   license: "Apache-2.0"
@@ -37,7 +36,7 @@ sources:
     relationship: formalizes
     author_endorsement: participated
     note: >-
-      Companion Draft 2 preprint. Covers 9/9 main results, 10/10 abstract claims, and 37/38 total
+      Companion version 2 preprint. Covers 9/9 main results, 10/10 abstract claims, and 37/38 total
       claims completely plus the universal strong-Seymour, Sullivan, and two-Seymour properties of
       prop:census in pure-kernel Lean 4 (616 audited declarations in SeymourSNC.VerifyDraft2, 54
       compared theorems). Generated and checked by AI research agents built and directed by
@@ -79,8 +78,8 @@ review:
   reviewers:
     - "AI review agents directed by Tyler B. Hughes"
   notes: >-
-    All 37 Lean-proved claims passed statement-fidelity audits (10 Draft 2 backfill claims audited
-    cross-family by Anthropic against Google formalizer; 27 Draft 1 claims with unrecorded
+    All 37 Lean-proved claims passed statement-fidelity audits (10 version 2 backfill claims audited
+    cross-family by Anthropic against Google formalizer; 27 version 1 claims with unrecorded
     formalizer family), plus all 616 declarations including prop_census_universal passed axiom
     verification in SeymourSNC/VerifyDraft2.lean. No human mathematician has yet refereed the proof.
 

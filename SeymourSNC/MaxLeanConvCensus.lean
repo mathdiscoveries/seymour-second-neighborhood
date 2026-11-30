@@ -124,12 +124,43 @@ private theorem disjointNat_append_right : ∀ l₁ l₂ l₃ : List Nat,
 /-- Check whether `g` is the empty graph or the complete graph `K_n` on `n ≤ 8` vertices. -/
 def isEmptyOrComplete8 (n : Nat) (g : Masks8) : Bool :=
   Masks8.allLt n (fun u => g.get u == 0) ||
-  Masks8.allLt n (fun u => g.get u == ((1 <<< n) - 1) ^^^ (1 <<< u))
+  Masks8.allLt n (fun u => g.get u == (Masks8.pow2_8 n - 1) - Masks8.pow2_8 u)
 
-private theorem testBit_two_pow_sub_one {n v : Nat} (hv : v < n) :
-    ((1 <<< n) - 1).testBit v = true := by
-  rw [Nat.shiftLeft_eq, one_mul, Nat.testBit_two_pow_sub_one]
-  exact decide_eq_true hv
+private theorem testBit_two_pow_sub_one_sub {n u v : Nat} (hu : u < n) (hv : v < n) :
+    ((2 ^ n - 1) - 2 ^ u).testBit v = decide (u ≠ v) := by
+  have hle : 2 ^ u ≤ 2 ^ n - 1 := by
+    have hlt : 2 ^ u < 2 ^ n := Nat.pow_lt_pow_right (by omega) hu
+    omega
+  have h1 : (2 ^ n - 1 - 2 ^ u) + 2 ^ u = 2 ^ n - 1 := Nat.sub_add_cancel hle
+  have hbit_u : (2 ^ n - 1 - 2 ^ u).testBit u = false := by
+    have hdiv2 : (2 ^ n - 1 - 2 ^ u) / 2 ^ u = 2 ^ (n - u) - 2 := by
+      have hpos : 0 < 2 ^ u := Nat.pow_pos (by omega)
+      have hge2 : 2 ≤ 2 ^ (n - u) := by
+        have : 1 ≤ n - u := by omega
+        calc 2 = 2 ^ 1 := rfl
+          _ ≤ 2 ^ (n - u) := Nat.pow_le_pow_right (by omega) this
+      have hmul : 2 ^ n = 2 ^ (n - u) * 2 ^ u := by rw [← Nat.pow_add, Nat.sub_add_cancel (le_of_lt hu)]
+      have h2u : 2 * 2 ^ u ≤ 2 ^ (n - u) * 2 ^ u := Nat.mul_le_mul_right (2 ^ u) hge2
+      have hrewrite : 2 ^ n - 1 - 2 ^ u = 2 ^ u * (2 ^ (n - u) - 2) + (2 ^ u - 1) := by
+        rw [hmul, Nat.mul_sub, Nat.mul_comm (2 ^ u) (2 ^ (n - u)), Nat.mul_comm (2 ^ u) 2]
+        omega
+      rw [hrewrite, Nat.mul_add_div hpos, Nat.div_eq_of_lt (by omega), Nat.add_zero]
+    rw [Nat.testBit_eq_decide_div_mod_eq, hdiv2]
+    have heven : 2 ^ (n - u) % 2 = 0 := by
+      have : n - u = (n - u - 1) + 1 := by omega
+      rw [this, Nat.pow_succ]; omega
+    have hge2 : 2 ≤ 2 ^ (n - u) := by
+      calc 2 = 2 ^ 1 := rfl
+        _ ≤ 2 ^ (n - u) := Nat.pow_le_pow_right (by omega) (by omega)
+    have hmod : (2 ^ (n - u) - 2) % 2 = 0 := by omega
+    simp [hmod]
+  have hall := Masks8.testBit_add_pow2_of_false u (2 ^ n - 1 - 2 ^ u) v hbit_u
+  rw [h1, Nat.testBit_two_pow_sub_one, decide_eq_true hv] at hall
+  by_cases huv : u = v
+  · subst huv; simp [hbit_u]
+  · have hne : v ≠ u := Ne.symm huv
+    simp only [hne, decide_false, Bool.or_false] at hall
+    simp [huv, ← hall]
 
 theorem isEmptyOrComplete8_stab {n : ℕ} (hn : n ≤ 8) {g : Masks8} (hg : isValidEven8 n g = true)
     (hec : isEmptyOrComplete8 n g = true) :
@@ -141,15 +172,13 @@ theorem isEmptyOrComplete8_stab {n : ℕ} (hn : n ≤ 8) {g : Masks8} (hg : isVa
   simp only [Bool.or_eq_true, Masks8.allLt_eq_true, beq_iff_eq] at hec
   rcases hec with hemp | hcomp
   · change g.adj (σ u).val (σ v).val = g.adj u.val v.val
-    unfold Masks8.adj
-    rw [hemp (σ u).val (σ u).isLt, hemp u.val u.isLt]; simp
+    rw [Masks8.adj_eq_testBit, Masks8.adj_eq_testBit, hemp (σ u).val (σ u).isLt, hemp u.val u.isLt]; simp
   · change g.adj (σ u).val (σ v).val = g.adj u.val v.val
-    unfold Masks8.adj
-    rw [hcomp (σ u).val (σ u).isLt, hcomp u.val u.isLt,
-        Nat.testBit_xor, Nat.testBit_xor,
-        testBit_two_pow_sub_one (σ v).isLt, testBit_two_pow_sub_one v.isLt,
-        Nat.shiftLeft_eq, Nat.shiftLeft_eq, one_mul, one_mul,
-        Nat.testBit_two_pow, Nat.testBit_two_pow]
+    rw [Masks8.adj_eq_testBit, Masks8.adj_eq_testBit,
+        hcomp (σ u).val (σ u).isLt, hcomp u.val u.isLt,
+        Masks8.pow2_8_eq, Masks8.pow2_8_eq, Masks8.pow2_8_eq,
+        testBit_two_pow_sub_one_sub (σ u).isLt (σ v).isLt,
+        testBit_two_pow_sub_one_sub u.isLt v.isLt]
     by_cases huv : u = v
     · subst huv; simp
     · have hne1 : u.val ≠ v.val := fun h => huv (Fin.ext h)
@@ -700,6 +729,29 @@ private theorem fiber_card_eq_extendsMask {n : ℕ} (A : EvenMatrix n) (v0 : Fin
       (actOrientedIso σ M).isEulerian_iff.mp (hMeq.symm ▸ hEul'),
       (hP σ M).mp (hMeq.symm ▸ hPM')⟩, hOut⟩, hMeq⟩
 
+private theorem countOfEven_const_fiber {n : ℕ} (A : EvenMatrix n) (v0 : Fin n)
+    (nbr : Finset (Fin n)) (d : ℕ) (S0 : Finset (Fin n)) (mask : Masks8) (c : ℕ)
+    (P : OrientedMatrix n → Prop) [DecidablePred P]
+    (hP : ∀ σ M, P (actOriented σ M) ↔ P M)
+    (hA : ∀ x : Fin n, A.1 v0 x = decide (x ∈ nbr))
+    (hcard : nbr.card = 2 * d)
+    (hExt : ∀ M : OrientedMatrix n, M.Orients A → (ExtendsMask mask M ↔ M.toOrientedGraph.outNbr v0 = S0))
+    (hmap : ∀ S ∈ Finset.powersetCard d nbr, ∃ σ : Equiv.Perm (Fin n),
+      actEven σ A = A ∧ σ v0 = v0 ∧ ∀ x : Fin n, x ∈ S0 ↔ σ x ∈ S)
+    (hc : c = (Finset.univ.filter (fun M : OrientedMatrix n =>
+      ExtendsMask mask M ∧ M.Orients A ∧ M.toOrientedGraph.IsEulerian ∧ P M)).card) :
+    (Finset.univ.filter (fun M : OrientedMatrix n =>
+      M.Orients A ∧ M.toOrientedGraph.IsEulerian ∧ P M)).card =
+      (Finset.powersetCard d nbr).card * c := by
+  have hmem := outNbr_mem_powersetCard_of_orients A v0 nbr d P hA hcard
+  rw [Finset.card_eq_sum_card_fiberwise hmem]
+  have hconst : ∀ S ∈ Finset.powersetCard d nbr,
+      (Finset.filter (fun M => M.toOrientedGraph.outNbr v0 = S)
+        (Finset.univ.filter (fun M : OrientedMatrix n =>
+          M.Orients A ∧ M.toOrientedGraph.IsEulerian ∧ P M))).card = c :=
+    fun S hS => (fiber_card_eq_extendsMask A v0 S S0 mask P hP hExt (hmap S hS)).trans hc.symm
+  rw [Finset.sum_congr rfl hconst, Finset.sum_const, smul_eq_mul]
+
 private theorem tightCountOfEven_split_two {n : ℕ} (A : EvenMatrix n) (v0 : Fin n)
     (nbr : Finset (Fin n)) (d : ℕ) (S₁ S₂ : Finset (Finset (Fin n)))
     (T₁ T₂ : Finset (Fin n)) (mask₁ mask₂ : Masks8) (c₁ c₂ : ℕ)
@@ -956,7 +1008,6 @@ private theorem k7_counts :
   have hS3card : S3.card = 20 := by
     rw [Finset.card_powersetCard, Finset.card_erase_of_mem (Finset.mem_univ _), Finset.card_univ, Fintype.card_fin]
     decide
-  have hS0mem : S0 ∈ S3 := by decide
   -- Every S ∈ S3 has a permutation σ fixing 0 with σ '' S0 = S (i.e. σ.symm '' S = S0)
   have hexPerm : ∀ S ∈ S3, ∃ σ : Equiv.Perm (Fin 7), σ 0 = 0 ∧
       ∀ x : Fin 7, x ∈ S0 ↔ σ x ∈ S := by
@@ -1057,38 +1108,30 @@ private theorem k7_counts :
           revert this; decide
         have hor := hOri 0 6; rw [hAadj0 6 (by decide)] at hor
         simp [Bool.eq_false_iff.mpr hnot] at hor; exact hor
-  -- Fiber count over S ∈ S3 is constant (independent of S) for any iso-invariant P!
+  -- Fiber count over S ∈ S3 is constant (polymorphic helper avoids concrete-7 Fintype unfolding)
   have hAadj0_mem : ∀ x : Fin 7, A.1 0 x = decide (x ∈ Finset.univ.erase (0 : Fin 7)) := fun x => by
     fin_cases x <;> decide
   have hcard_erase : (Finset.univ.erase (0 : Fin 7)).card = 2 * 3 := by decide
-  have hfiber_sum : ∀ (P : OrientedMatrix 7 → Prop) [DecidablePred P],
-      (∀ σ M, P (actOriented σ M) ↔ P M) →
-      (Finset.univ.filter (fun M : OrientedMatrix 7 =>
-        M.Orients A ∧ M.toOrientedGraph.IsEulerian ∧ P M)).card =
-      20 * (Finset.univ.filter (fun M : OrientedMatrix 7 =>
-        ExtendsMask k7FixedOut M ∧ M.Orients A ∧ M.toOrientedGraph.IsEulerian ∧ P M)).card := by
-    intro P _ hP
-    have hmemS3 := outNbr_mem_powersetCard_of_orients A 0 (Finset.univ.erase 0) 3 P hAadj0_mem hcard_erase
-    rw [Finset.card_eq_sum_card_fiberwise hmemS3]
-    have hconst : ∀ S ∈ S3,
-        (Finset.filter (fun M => M.toOrientedGraph.outNbr 0 = S)
-          (Finset.univ.filter (fun M : OrientedMatrix 7 => M.Orients A ∧ M.toOrientedGraph.IsEulerian ∧ P M))).card =
-        (Finset.univ.filter (fun M : OrientedMatrix 7 =>
-          ExtendsMask k7FixedOut M ∧ M.Orients A ∧ M.toOrientedGraph.IsEulerian ∧ P M)).card := by
-      intro S hS
-      obtain ⟨σ, hσ0, hσS⟩ := hexPerm S hS
-      exact fiber_card_eq_extendsMask A 0 S S0 k7FixedOut P hP hExt_iff ⟨σ, hAconst σ, hσ0, hσS⟩
-    rw [Finset.sum_congr rfl hconst, Finset.sum_const, smul_eq_mul, hS3card]
+  have hmapS3 : ∀ S ∈ Finset.powersetCard 3 (Finset.univ.erase (0 : Fin 7)),
+      ∃ σ : Equiv.Perm (Fin 7), actEven σ A = A ∧ σ 0 = 0 ∧ ∀ x : Fin 7, x ∈ S0 ↔ σ x ∈ S := by
+    intro S hS
+    obtain ⟨σ, hσ0, hσS⟩ := hexPerm S hS
+    exact ⟨σ, hAconst σ, hσ0, hσS⟩
   have hspec := eulerCheck8_fixed_spec (by decide) k7Mask_valid [] k7RestEdges k7FixedOut k7FixedOutRem k7FixedInRem k7_eulerStateInv
   rw [k7Fixed_check] at hspec
   constructor
   · unfold tightCountOfEven
-    rw [hfiber_sum (fun M => M.toOrientedGraph.IsSeymourTight) (fun σ M => (actOrientedIso σ M).isSeymourTight_iff)]
-    rw [← hspec.1]; rfl
+    rw [countOfEven_const_fiber A 0 (Finset.univ.erase (0 : Fin 7)) 3 S0 k7FixedOut 132
+          (fun M => M.toOrientedGraph.IsSeymourTight)
+          (fun σ M => (actOrientedIso σ M).isSeymourTight_iff)
+          hAadj0_mem hcard_erase hExt_iff hmapS3 hspec.1,
+        hS3card]
   · unfold failCountOfEven
-    rw [hfiber_sum (fun M => M.toOrientedGraph.IsSeymourTight ∧ ¬ M.toOrientedGraph.converse.IsSeymourTight)
-      (fun σ M => and_congr (actOrientedIso σ M).isSeymourTight_iff (not_congr (actOrientedIso σ M).converse.isSeymourTight_iff))]
-    rw [← hspec.2]; rfl
+    rw [countOfEven_const_fiber A 0 (Finset.univ.erase (0 : Fin 7)) 3 S0 k7FixedOut 0
+          (fun M => M.toOrientedGraph.IsSeymourTight ∧ ¬ M.toOrientedGraph.converse.IsSeymourTight)
+          (fun σ M => and_congr (actOrientedIso σ M).isSeymourTight_iff (not_congr (actOrientedIso σ M).converse.isSeymourTight_iff))
+          hAadj0_mem hcard_erase hExt_iff hmapS3 hspec.2,
+        hS3card]
 
 private theorem evenReps7_counts :
     let hval := (verifyEvenOrbitData_sound (m := 6) (by decide) evenReps7Data verifyEvenOrbit7_ok).choose
@@ -1357,129 +1400,136 @@ theorem exists_perm_stdMate8 (m : PerfectMatching8) :
   simp only [actPM8, Equiv.apply_symm_apply]
   fin_cases u <;> simp [σ, f, hstd, b0, b1, b2, b3, m.2.1]
 
+private def IsPMOn {α : Type*} (S : Finset α) (m : α → α) : Prop :=
+  (∀ u ∈ S, m u ∈ S ∧ m (m u) = u ∧ m u ≠ u) ∧ (∀ u ∉ S, m u = u)
+
+private theorem card_isPMOn {α : Type*} [Fintype α] [DecidableEq α] [LinearOrder α]
+    (k : ℕ) : ∀ (S : Finset α), S.card = 2 * k →
+    @Fintype.card { m : α → α // IsPMOn S m } (by classical exact inferInstance) =
+      ∏ i ∈ Finset.range k, (2 * i + 1) := by
+  classical
+  induction k with
+  | zero =>
+    intro S hcard
+    have hS : S = ∅ := Finset.card_eq_zero.mp (by omega)
+    subst hS
+    have e : { m : α → α // IsPMOn (∅ : Finset α) m } ≃ Unit :=
+      { toFun := fun _ => ()
+        invFun := fun _ => ⟨id, fun _ hu => absurd hu (Finset.notMem_empty _), fun _ _ => rfl⟩
+        left_inv := fun ⟨m, _, hout⟩ => Subtype.ext (funext fun u => (hout u (Finset.notMem_empty u)).symm)
+        right_inv := fun _ => rfl }
+    rw [Fintype.card_congr e, Fintype.card_unit, Finset.prod_range_zero]
+  | succ k ih =>
+    intro S hcard
+    have hSne : S.Nonempty := Finset.card_pos.mp (by omega)
+    let a : α := S.min' hSne
+    have ha : a ∈ S := Finset.min'_mem S hSne
+    let S' : Finset α := S.erase a
+    have hS'card : S'.card = 2 * k + 1 := by
+      rw [Finset.card_erase_of_mem ha]; omega
+    let e : { m : α → α // IsPMOn S m } ≃
+        (b : { b : α // b ∈ S' }) × { m' : α → α // IsPMOn (S'.erase b.1) m' } :=
+      { toFun := fun ⟨m, hin, hout⟩ =>
+          have hma := hin a ha
+          have hbS' : m a ∈ S' := Finset.mem_erase.mpr ⟨hma.2.2, hma.1⟩
+          let m' : α → α := fun u => if u = a ∨ u = m a then u else m u
+          ⟨⟨m a, hbS'⟩, ⟨m',
+            fun u hu => by
+              have hne_b : u ≠ m a := (Finset.mem_erase.mp hu).1
+              have huS' : u ∈ S' := (Finset.mem_erase.mp hu).2
+              have hne_a : u ≠ a := (Finset.mem_erase.mp huS').1
+              have huS : u ∈ S := (Finset.mem_erase.mp huS').2
+              have hmu := hin u huS
+              have hmu_ne_a : m u ≠ a := fun h => hne_b (by rw [← h, hmu.2.1])
+              have hmu_ne_b : m u ≠ m a := fun h => hne_a (by rw [← hmu.2.1, h, hma.2.1])
+              have hm'u : m' u = m u := by simp [m', hne_a, hne_b]
+              have hm'mu : m' (m u) = m (m u) := by simp [m', hmu_ne_a, hmu_ne_b]
+              refine ⟨?_, ?_, ?_⟩
+              · rw [hm'u]; exact Finset.mem_erase.mpr ⟨hmu_ne_b, Finset.mem_erase.mpr ⟨hmu_ne_a, hmu.1⟩⟩
+              · rw [hm'u, hm'mu, hmu.2.1]
+              · rw [hm'u]; exact hmu.2.2,
+            fun u hu => by
+              by_cases hab : u = a ∨ u = m a
+              · simp [m', hab]
+              · have huS : u ∉ S := fun h => hu (Finset.mem_erase.mpr ⟨by tauto, Finset.mem_erase.mpr ⟨by tauto, h⟩⟩)
+                have hm'u : m' u = m u := by simp [m', hab]
+                rw [hm'u, hout u huS]⟩⟩
+        invFun := fun ⟨⟨b, hb⟩, ⟨m', hin', hout'⟩⟩ =>
+          have hba : b ≠ a := (Finset.mem_erase.mp hb).1
+          have hbS : b ∈ S := (Finset.mem_erase.mp hb).2
+          let m : α → α := fun u => if u = a then b else if u = b then a else m' u
+          ⟨m,
+            fun u hu => by
+              by_cases hua : u = a
+              · subst hua
+                have hma : m a = b := by simp [m]
+                have hmb : m b = a := by simp [m, hba]
+                exact ⟨hma ▸ hbS, by rw [hma, hmb], hma ▸ hba⟩
+              · by_cases hub : u = b
+                · rw [hub]
+                  have hmb : m b = a := by simp [m, hba]
+                  have hma : m a = b := by simp [m]
+                  exact ⟨hmb ▸ ha, by rw [hmb, hma], hmb ▸ hba.symm⟩
+                · have hu' : u ∈ S'.erase b := Finset.mem_erase.mpr ⟨hub, Finset.mem_erase.mpr ⟨hua, hu⟩⟩
+                  have hmu' := hin' u hu'
+                  have hm'b : m' u ≠ b := (Finset.mem_erase.mp hmu'.1).1
+                  have hm'a : m' u ≠ a := (Finset.mem_erase.mp (Finset.mem_erase.mp hmu'.1).2).1
+                  have hm'S : m' u ∈ S := (Finset.mem_erase.mp (Finset.mem_erase.mp hmu'.1).2).2
+                  have hmu : m u = m' u := by simp [m, hua, hub]
+                  refine ⟨hmu ▸ hm'S, ?_, hmu ▸ hmu'.2.2⟩
+                  rw [hmu]; simp [m, hm'a, hm'b, hmu'.2.1],
+            fun u hu => by
+              have hua : u ≠ a := fun h => hu (h ▸ ha)
+              have hub : u ≠ b := fun h => hu (h ▸ hbS)
+              have hu' : u ∉ S'.erase b := fun h => hu (Finset.mem_erase.mp (Finset.mem_erase.mp h).2).2
+              simp [m, hua, hub, hout' u hu']⟩
+        left_inv := fun ⟨m, hin, _⟩ => by
+          apply Subtype.ext; funext u
+          by_cases hua : u = a
+          · subst hua; simp
+          · by_cases hub : u = m a
+            · subst hub; simp [hua, (hin a ha).2.1]
+            · simp [hua, hub]
+        right_inv := fun ⟨⟨b, hb⟩, ⟨m', hin', hout'⟩⟩ => by
+          have hba : b ≠ a := (Finset.mem_erase.mp hb).1
+          refine Sigma.ext (Subtype.ext (by simp)) ?_
+          refine (Subtype.heq_iff_coe_eq (fun _ => by simp)).mpr ?_
+          funext u
+          by_cases hua : u = a
+          · subst hua
+            have hu' : a ∉ S'.erase b := fun h => (Finset.mem_erase.mp (Finset.mem_erase.mp h).2).1 rfl
+            simp [hout' a hu']
+          · by_cases hub : u = b
+            · rw [hub]
+              have hu' : b ∉ S'.erase b := fun h => (Finset.mem_erase.mp h).1 rfl
+              simp [hout' b hu']
+            · simp [hua, hub] }
+    rw [Fintype.card_congr e, Fintype.card_sigma]
+    have hconst : ∀ b : { b : α // b ∈ S' },
+        @Fintype.card { m' : α → α // IsPMOn (S'.erase b.1) m' } (by classical exact inferInstance) =
+        ∏ i ∈ Finset.range k, (2 * i + 1) := by
+      intro b
+      have hcard' : (S'.erase b.1).card = 2 * k := by rw [Finset.card_erase_of_mem b.2]; omega
+      exact ih (S'.erase b.1) hcard'
+    have hsum : ∑ b : { b : α // b ∈ S' },
+        @Fintype.card { m' : α → α // IsPMOn (S'.erase b.1) m' } (by classical exact inferInstance) =
+        S'.card * ∏ i ∈ Finset.range k, (2 * i + 1) := by
+      rw [Finset.sum_congr rfl (fun b _ => hconst b), Finset.sum_const, Finset.card_univ,
+          Fintype.card_coe, smul_eq_mul]
+    rw [hsum, hS'card, Finset.prod_range_succ, mul_comm]
+
 /-- Exact count of perfect matchings on `Fin 8`: `7 * 5 * 3 * 1 = 105`. -/
 theorem card_perfectMatching8 : Fintype.card PerfectMatching8 = 105 := by
-  -- Use orbit-stabilizer on stdMate8: stab(stdMate8) has order 2^4 * 4! = 384, and 8! / 384 = 105!
-  let stab : Finset (Equiv.Perm (Fin 8)) := Finset.univ.filter (fun σ => actPM8 σ stdMate8 = stdMate8)
-  have hfib := Finset.card_eq_sum_card_fiberwise
-    (s := (Finset.univ : Finset (Equiv.Perm (Fin 8))))
-    (t := (Finset.univ : Finset PerfectMatching8))
-    (f := fun σ => actPM8 σ stdMate8)
-    (fun _ _ => Finset.mem_univ _)
-  have hconst : ∀ m : PerfectMatching8,
-      (Finset.univ.filter (fun σ : Equiv.Perm (Fin 8) => actPM8 σ stdMate8 = m)).card = stab.card := by
-    intro m
-    obtain ⟨σ₀, hσ₀⟩ := exists_perm_stdMate8 m
-    have hact_mul : ∀ τ₁ τ₂ : Equiv.Perm (Fin 8), ∀ x : PerfectMatching8,
-        actPM8 (τ₁ * τ₂) x = actPM8 τ₂ (actPM8 τ₁ x) := fun _ _ _ => Subtype.ext (funext fun _ => rfl)
-    have hact_one : ∀ x : PerfectMatching8, actPM8 1 x = x := fun _ => Subtype.ext (funext fun _ => rfl)
-    have hσ₀' : actPM8 σ₀⁻¹ stdMate8 = m := by
-      rw [← hσ₀, ← hact_mul, mul_inv_cancel, hact_one]
-    symm
-    apply Finset.card_bij (fun τ _ => τ * σ₀⁻¹)
-    · intro τ hτ
-      have hτs : actPM8 τ stdMate8 = stdMate8 := (Finset.mem_filter.mp hτ).2
-      exact Finset.mem_filter.mpr ⟨Finset.mem_univ _, by rw [hact_mul, hτs, hσ₀']⟩
-    · intro τ₁ _ τ₂ _ h; exact mul_right_cancel h
-    · intro σ hσ
-      have hσeq : actPM8 σ stdMate8 = m := (Finset.mem_filter.mp hσ).2
-      refine ⟨σ * σ₀, Finset.mem_filter.mpr ⟨Finset.mem_univ _, ?_⟩, by simp⟩
-      rw [hact_mul, hσeq, hσ₀]
-  rw [Finset.sum_congr rfl (fun m _ => hconst m), Finset.sum_const, Finset.card_univ, smul_eq_mul,
-      Finset.card_univ, Fintype.card_perm, Fintype.card_fin] at hfib
-  -- Compute stab.card = 384 directly via bijection stab ≃ (Fin 4 → Bool) × Equiv.Perm (Fin 4)
-  have hstab384 : stab.card = 384 := by
-    let pairIdx (u : Fin 8) : Fin 4 := ⟨u.val / 2, by omega⟩
-    let bitIdx (u : Fin 8) : Bool := decide (u.val % 2 = 1)
-    let mkFin8 (p : Fin 4) (b : Bool) : Fin 8 := ⟨2 * p.val + if b then 1 else 0, by split_ifs <;> omega⟩
-    have hpair_mk : ∀ (p : Fin 4) (b : Bool), pairIdx (mkFin8 p b) = p := fun p b => by
-      fin_cases p <;> cases b <;> decide
-    have hbit_mk : ∀ (p : Fin 4) (b : Bool), bitIdx (mkFin8 p b) = b := fun p b => by
-      fin_cases p <;> cases b <;> decide
-    let toPair : { σ : Equiv.Perm (Fin 8) // σ ∈ stab } → (Fin 4 → Bool) × Equiv.Perm (Fin 4) := fun ⟨σ, hσ⟩ =>
-      have hcomm : ∀ u : Fin 8, σ (stdMate8.1 u) = stdMate8.1 (σ u) := fun u => by
-        have h := congr_fun (congr_arg Subtype.val (Finset.mem_filter.mp hσ).2) u
-        have h' := congr_arg σ h; simpa [actPM8] using h'.symm
-      let g : Fin 4 → Fin 4 := fun p => pairIdx (σ (mkFin8 p false))
-      have hginj : Function.Injective g := by
-        intro p₁ p₂ hEq
-        dsimp only [g] at hEq
-        have hor : σ (mkFin8 p₁ false) = σ (mkFin8 p₂ false) ∨
-            σ (mkFin8 p₁ false) = stdMate8.1 (σ (mkFin8 p₂ false)) := by
-          generalize σ (mkFin8 p₁ false) = w₁ at hEq
-          generalize σ (mkFin8 p₂ false) = w₂ at hEq
-          fin_cases w₁ <;> fin_cases w₂ <;> simp [pairIdx, stdMate8] at hEq ⊢
-        rcases hor with h | h
-        · have := congr_arg pairIdx (σ.injective h); simpa [hpair_mk] using this
-        · rw [← hcomm] at h
-          have h' := congr_arg pairIdx (σ.injective h)
-          have h2 : pairIdx (stdMate8.1 (mkFin8 p₂ false)) = p₂ := by fin_cases p₂ <;> decide
-          rw [hpair_mk, h2] at h'; exact h'
-      (fun p => bitIdx (σ (mkFin8 p false)), Equiv.ofBijective g (Finite.injective_iff_bijective.mp hginj))
-    let fromPair : (Fin 4 → Bool) × Equiv.Perm (Fin 4) → { σ : Equiv.Perm (Fin 8) // σ ∈ stab } := fun ⟨bits, π⟩ =>
-      let f : Fin 8 → Fin 8 := fun u => mkFin8 (π (pairIdx u)) (xor (bits (pairIdx u)) (bitIdx u))
-      have hfinj : Function.Injective f := by
-        intro u v hEq
-        have hp : π (pairIdx u) = π (pairIdx v) := by
-          simpa [f, hpair_mk] using congr_arg pairIdx hEq
-        have hpu : pairIdx u = pairIdx v := π.injective hp
-        have hb : xor (bits (pairIdx u)) (bitIdx u) = xor (bits (pairIdx v)) (bitIdx v) := by
-          simpa [f, hbit_mk] using congr_arg bitIdx hEq
-        rw [hpu] at hb
-        have hxor_inj : ∀ a b c : Bool, xor a b = xor a c → b = c := by decide
-        have hbuv : bitIdx u = bitIdx v := hxor_inj _ _ _ hb
-        fin_cases u <;> fin_cases v <;> simp [pairIdx, bitIdx] at hpu hbuv ⊢
-      let σ : Equiv.Perm (Fin 8) := Equiv.ofBijective f (Finite.injective_iff_bijective.mp hfinj)
-      ⟨σ, Finset.mem_filter.mpr ⟨Finset.mem_univ _, Subtype.ext (funext fun u => by
-        apply σ.injective
-        simp only [actPM8, Equiv.apply_symm_apply]
-        change stdMate8.1 (f u) = f (stdMate8.1 u)
-        have hp : pairIdx (stdMate8.1 u) = pairIdx u := by fin_cases u <;> decide
-        have hb : bitIdx (stdMate8.1 u) = !(bitIdx u) := by fin_cases u <;> decide
-        simp only [f, hp, hb]
-        generalize π (pairIdx u) = q
-        cases bits (pairIdx u) <;> cases bitIdx u <;> fin_cases q <;> decide)⟩⟩
-    have hbij : { σ : Equiv.Perm (Fin 8) // σ ∈ stab } ≃ (Fin 4 → Bool) × Equiv.Perm (Fin 4) :=
-      { toFun := toPair
-        invFun := fromPair
-        left_inv := fun ⟨σ, hσ⟩ => by
-          apply Subtype.ext; ext u
-          have hcomm : ∀ x : Fin 8, σ (stdMate8.1 x) = stdMate8.1 (σ x) := fun x => by
-            have h := congr_fun (congr_arg Subtype.val (Finset.mem_filter.mp hσ).2) x
-            have h' := congr_arg σ h; simpa [actPM8] using h'.symm
-          change (mkFin8 (pairIdx (σ (mkFin8 (pairIdx u) false)))
-            (xor (bitIdx (σ (mkFin8 (pairIdx u) false))) (bitIdx u))).val = (σ u).val
-          have hre : ∀ w : Fin 8, mkFin8 (pairIdx w) (bitIdx w) = w := fun w => by fin_cases w <;> decide
-          have hre_not : ∀ w : Fin 8, mkFin8 (pairIdx w) (!(bitIdx w)) = stdMate8.1 w := fun w => by fin_cases w <;> decide
-          have hxor : ∀ b : Bool, xor (!b) true = b := by decide
-          by_cases hb : bitIdx u = false
-          · have hu : mkFin8 (pairIdx u) false = u := by rw [← hb, hre u]
-            rw [hb, hu, Bool.xor_false, hre]
-          · have hbt : bitIdx u = true := Bool.eq_true_of_not_eq_false hb
-            have hu : mkFin8 (pairIdx u) false = stdMate8.1 u := by
-              have : false = !(bitIdx u) := by rw [hbt]; rfl
-              rw [this, hre_not u]
-            rw [hbt, hu, hcomm u]
-            have hp : pairIdx (stdMate8.1 (σ u)) = pairIdx (σ u) := by generalize σ u = w; fin_cases w <;> decide
-            have hbit : bitIdx (stdMate8.1 (σ u)) = !(bitIdx (σ u)) := by generalize σ u = w; fin_cases w <;> decide
-            rw [hp, hbit, hxor, hre]
-        right_inv := fun ⟨bits, π⟩ => by
-          apply Prod.ext
-          · funext p
-            change bitIdx (mkFin8 (π (pairIdx (mkFin8 p false)))
-              (xor (bits (pairIdx (mkFin8 p false))) (bitIdx (mkFin8 p false)))) = bits p
-            rw [hbit_mk, hpair_mk, hbit_mk, Bool.xor_false]
-          · ext p
-            change (pairIdx (mkFin8 (π (pairIdx (mkFin8 p false)))
-              (xor (bits (pairIdx (mkFin8 p false))) (bitIdx (mkFin8 p false))))).val = (π p).val
-            rw [hpair_mk, hpair_mk] }
-    have hc := Fintype.card_congr hbij
-    rw [Fintype.card_coe, Fintype.card_prod, Fintype.card_fun, Fintype.card_bool,
-        Fintype.card_perm, Fintype.card_fin] at hc
-    rw [hc]; decide
-  rw [hstab384] at hfib
-  have hfact8 : Nat.factorial 8 = 40320 := rfl
-  omega
+  have heq : PerfectMatching8 ≃ { m : Fin 8 → Fin 8 // IsPMOn (Finset.univ : Finset (Fin 8)) m } :=
+    { toFun := fun ⟨m, h1, h2⟩ =>
+        ⟨m, fun u _ => ⟨Finset.mem_univ _, h1 u, h2 u⟩, fun u hu => absurd (Finset.mem_univ u) hu⟩
+      invFun := fun ⟨m, h1, _⟩ =>
+        ⟨m, fun u => (h1 u (Finset.mem_univ u)).2.1, fun u => (h1 u (Finset.mem_univ u)).2.2⟩
+      left_inv := fun _ => rfl
+      right_inv := fun _ => rfl }
+  have hc := @Fintype.card_congr _ _ _ (by classical exact inferInstance) heq
+  rw [hc, card_isPMOn 4 (Finset.univ : Finset (Fin 8)) (by decide)]
+  decide
 
 /-- Octahedral graph `K_{2,2,2,2}` (`complementMatching8 stdMate8`) as a `Masks8`. -/
 private def octaMask : Masks8 := ⟨252, 252, 243, 243, 207, 207, 63, 63⟩
