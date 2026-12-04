@@ -41,6 +41,16 @@ sources:
       prop:census in pure-kernel Lean 4 (616 audited declarations in SeymourSNC.VerifyDraft2, 54
       compared theorems). Generated and checked by AI research agents built and directed by
       Tyler B. Hughes. No human mathematician has yet refereed the proof.
+  - title: "An improved bound on Seymour's second neighborhood conjecture"
+    authors:
+      - "H. Huang"
+      - "F. Peng"
+    id: "https://arxiv.org/abs/2412.20234"
+    type: paper
+    location: "arXiv:2412.20234v1 (Dec. 2024). URL: https://arxiv.org/abs/2412.20234v1. Accessed 2026-11-22. Read depth: excerpt/PDF audited (Lemmas 2.1–2.3, 3.1, §4) [to check]"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background source that poses the problem or supplies definitions used in this formalization (distinct from the companion paper presenting the proof). 2-vertex distance-3 CSP (Lemmas 2.1–2.3, 3.1), exact quintic P_{HP} (gamma_{HP} = 0.715538861763dots), §4 optimality remark, and 3-vertex numerical bound 0.74530 (Sections 1, 2, Tables 1, 2)."
 
 related_formalizations: []
 

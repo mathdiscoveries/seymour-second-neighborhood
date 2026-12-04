@@ -18,3 +18,7 @@ Author: **Tyler B. Hughes** (unrefereed preprint; AI-assisted research and forma
 ```sh
 lake build Challenge Solution SeymourSNC.VerifyDraft2
 ```
+
+## Prior Work and Antecedents
+
+- **H. Huang and F. Peng**, *"An improved bound on Seymour's second neighborhood conjecture"* (`https://arxiv.org/abs/2412.20234`) — Background source that poses the problem or supplies definitions used in this formalization (distinct from the companion paper presenting the proof). 2-vertex distance-3 CSP (Lemmas 2.1–2.3, 3.1), exact quintic P_{HP} (gamma_{HP} = 0.715538861763dots), §4...
