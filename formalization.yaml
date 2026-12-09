@@ -39,7 +39,7 @@ sources:
       Companion version 2 preprint. Covers 9/9 main results, 10/10 abstract claims, and 37/38 total
       claims completely plus the universal strong-Seymour, Sullivan, and two-Seymour properties of
       prop:census in pure-kernel Lean 4 (616 audited declarations in SeymourSNC.VerifyDraft2, 54
-      compared theorems). Generated and checked by AI research agents built and directed by
+      compared theorems). Generated and checked by AI systems built and directed by
       Tyler B. Hughes. No human mathematician has yet refereed the proof.
   - title: "An improved bound on Seymour's second neighborhood conjecture"
     authors:
@@ -51,6 +51,56 @@ sources:
     relationship: background
     author_endorsement: not-contacted
     note: "Background source that poses the problem or supplies definitions used in this formalization (distinct from the companion paper presenting the proof). 2-vertex distance-3 CSP (Lemmas 2.1–2.3, 3.1), exact quintic P_{HP} (gamma_{HP} = 0.715538861763dots), §4 optimality remark, and 3-vertex numerical bound 0.74530 (Sections 1, 2, Tables 1, 2)."
+  - title: "Seymour-tight orientations"
+    authors:
+      - "K. Guo"
+      - "R. J. Kang"
+      - "G. Zwaneveld"
+    id: "https://arxiv.org/abs/2603.29626"
+    type: paper
+    location: "https://arxiv.org/abs/2603.29626"
+    relationship: background
+    author_endorsement: n/a
+    note: "Guo, Kang, and Zwaneveld (2026, arXiv:2603.29626v1) introduce Seymour-tight orientations and pose Section 8 Conjecture 8.2, advanced unconditionally in SeymourSNC/ConverseAndCirculants.lean."
+  - title: "Towards a strengthening of the second neighborhood conjecture"
+    authors:
+      - "Y. Bai"
+      - "B. Li"
+      - "B. Park"
+    id: "https://arxiv.org/abs/2607.18047"
+    type: paper
+    location: "https://arxiv.org/abs/2607.18047"
+    relationship: background
+    author_endorsement: n/a
+    note: "Bai, Li, and Park (2026, arXiv:2607.18047v2) study strong Seymour vertices and record Dzitsoev's 6-vertex tournament Q_15 (Remark 3.1, formalized in SeymourSNC/FarkasDzitsoev.lean)."
+  - title: "Seymour's second neighborhood conjecture for subsets of vertices"
+    authors:
+      - "T. Seacrest"
+    id: "https://arxiv.org/abs/1808.06293"
+    type: paper
+    location: "https://arxiv.org/abs/1808.06293"
+    relationship: background
+    author_endorsement: n/a
+    note: "Seacrest (2019, arXiv:1808.06293v3, Theorem 3) introduces the Seacrest polynomials S_m(x) = x^m + x^(m-1) - 1 analyzed in SeymourSNC/HuangPengBarrier.lean."
+  - title: "A dense-case theorem for Seymour's second neighborhood conjecture"
+    authors:
+      - "J. Brukhman"
+    id: "https://arxiv.org/abs/2608.11530"
+    type: paper
+    location: "https://arxiv.org/abs/2608.11530"
+    relationship: background
+    author_endorsement: n/a
+    note: "Brukhman (2026, arXiv:2608.11530) settles Seymour's second neighborhood conjecture for dense oriented graphs of order n = 2*delta^+ + 2."
+  - title: "A note on the second neighborhood problem for k-anti-transitive and m-free digraphs"
+    authors:
+      - "D. Mezher"
+      - "M. Daamouch"
+    id: "https://arxiv.org/abs/2405.17797"
+    type: paper
+    location: "https://arxiv.org/abs/2405.17797"
+    relationship: background
+    author_endorsement: n/a
+    note: "Mezher and Daamouch (2024, arXiv:2405.17797) prove the conjecture for k-anti-transitive (k-4)-free oriented graphs."
 
 related_formalizations: []
 
@@ -70,15 +120,15 @@ automation:
   methods:
     - method: agent
       models: []
-      framework: "AI research agents built and directed by Tyler B. Hughes"
-      tool_setup: "AI research agents produced the proofs and Lean 4.35 formalization, and AI review agents audited statement fidelity and the companion manuscript."
+      framework: "AI systems built and directed by Tyler B. Hughes"
+      tool_setup: "AI systems produced the proofs and Lean 4.35 formalization, and AI review agents audited statement fidelity and the companion manuscript."
       cost:
         wall_time: "not tracked"
         spend_usd: "not tracked"
         hardware: "local machine"
       prompting_notes: "Statement-first pure-kernel formalization."
   spend_usd: "not tracked"
-  notes: "AI research agents built and directed by Tyler B. Hughes generated and checked this work. No human mathematician has yet refereed the proof."
+  notes: "AI systems built and directed by Tyler B. Hughes generated and checked this work. No human mathematician has yet refereed the proof."
 
 fidelity:
   divergences: "None on the 9 main results or 10 abstract claims; on secondary Proposition prop:census, SeymourSNC.prop_census_universal proves all five universal existential properties in pure-kernel Lean 4, while the exhaustive Table census isomorphism-class, slack-distribution, and labeled counts remain externally recomputed."
