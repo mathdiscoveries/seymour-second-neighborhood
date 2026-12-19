@@ -5,16 +5,18 @@ project:
   name: "Seymour's Second Neighborhood Problem: Huang–Peng above γ_HP, Small Blowups, and Two Seymour Vertices through Order Seven"
   description: >-
     Proves primal rational feasibility of the Huang-Peng constraint system above gammaHP, dense
-    regular tight converses, tournament matching lower bounds, the exact order-36 strong-Seymour
-    blowup threshold for six-vertex tournaments (Q_15 only) and classification of all 1-to-6-vertex
-    oriented quotients (Q_15 and Q_14, with Q_14 requiring >= 51 vertices), m-free bounds for
+    regular tight converses, tournament matching lower bounds, the exact order-36 threshold for
+    strong-Seymour-free blowups of six-vertex tournaments with independent-set or transitive
+    fibers (Q_15 only) and the classification of all 1-to-6-vertex oriented quotients of such
+    blowups (Q_15 and Q_14, with Q_14 requiring >= 51 vertices), m-free bounds for
     m = 3..6, circulant blowup and tournament theorems, and two Seymour vertices for nonempty
     sink-free oriented graphs of order at most 7. Pure-kernel Lean 4.35 + Mathlib formalization
-    covering all 9 of 9 main results, all 10 of 10 abstract claims, and 37 of 38 total preprint
+    covering 9 of 9 main results, 10 of 10 abstract claims, and 37 of 38 numbered preprint
     claims completely, plus all five universal existential clauses of the small-order census
-    (616 audited declarations, 54 compared theorems, zero sorry, zero native_decide, standard
-    axioms only). Only the exhaustive Table census isomorphism-class, slack-distribution, and
-    labeled counts stay external.
+    (627 declarations explicitly queried for axioms, 54 compared theorems; implementation and
+    solution proofs use zero sorry, zero native_decide, and standard axioms only, while the 54
+    challenge statements hold intentional placeholders). Within the 38-claim ledger, only the
+    exhaustive census table counts stay external.
     https://mathdiscoveries.org/results/seymour-second-neighborhood
   authors:
     - "Tyler B. Hughes"
@@ -24,7 +26,7 @@ project:
 
 classification:
   arxiv: ["math.CO"]
-  msc2020: ["05C20", "05C69", "90C57", "68V20"]
+  msc2020: ["05C20", "05C69", "90C57"]
 
 sources:
   - title: "Seymour's Second Neighborhood Problem: Huang–Peng above γ_HP, Small Blowups, and Two Seymour Vertices through Order Seven"
@@ -36,21 +38,44 @@ sources:
     relationship: formalizes
     author_endorsement: participated
     note: >-
-      Companion version 2 preprint. Covers 9/9 main results, 10/10 abstract claims, and 37/38 total
-      claims completely plus the universal strong-Seymour, Sullivan, and two-Seymour properties of
-      prop:census in pure-kernel Lean 4 (616 audited declarations in SeymourSNC.VerifyDraft2, 54
-      compared theorems). Generated and checked by AI systems built and directed by
-      Tyler B. Hughes. No human mathematician has yet refereed the proof.
+      Companion version 3 preprint. Covers 9/9 main results, 10/10 abstract claims, and 37/38 total
+      claims completely (27 with explicit hypothesis-satisfiability witnesses in
+      SeymourSNC/Sanity.lean, 8 closed declarations requiring no separate witness, and 2 secondary
+      claims with conditional equivalences to negations of SeymourSNC.SinkFreeSecondSeymourVertex
+      and SeymourSNC.WeightedSinkFreeSecondSeymourVertex) plus the universal strong-Seymour,
+      Sullivan, and (for sink-free graphs) two-Seymour properties of prop:census on nonempty
+      oriented graphs of order 1 <= n <= 6 and nonempty tournaments of order 1 <= n <= 8 in
+      pure-kernel Lean 4 (627 declarations explicitly queried for axioms in
+      SeymourSNC/VerifyDraft2.lean, 54 compared theorems). Generated and checked by AI systems. No
+      human mathematician has yet refereed the proof.
   - title: "An improved bound on Seymour's second neighborhood conjecture"
     authors:
       - "H. Huang"
       - "F. Peng"
     id: "https://arxiv.org/abs/2412.20234"
     type: paper
-    location: "arXiv:2412.20234v1 (Dec. 2024). URL: https://arxiv.org/abs/2412.20234v1. Accessed 2026-11-22. Read depth: excerpt/PDF audited (Lemmas 2.1–2.3, 3.1, §4) [to check]"
+    location: "arXiv:2412.20234v1 (Dec. 2024). URL: https://arxiv.org/abs/2412.20234v1. Accessed 2026-11-25. Read depth: full text (Lemmas 2.1–2.3, 3.1, §4)."
     relationship: background
     author_endorsement: not-contacted
     note: "Background source that poses the problem or supplies definitions used in this formalization (distinct from the companion paper presenting the proof). 2-vertex distance-3 CSP (Lemmas 2.1–2.3, 3.1), exact quintic P_{HP} (gamma_{HP} = 0.715538861763dots), §4 optimality remark, and 3-vertex numerical bound 0.74530 (Sections 1, 2, Tables 1, 2)."
+  - title: "Seymour's Second Neighborhood Conjecture for Subsets of Vertices"
+    authors:
+      - "T. Seacrest"
+    id: "https://arxiv.org/abs/1808.06293"
+    type: paper
+    location: "arXiv:1808.06293v3 (Apr. 2019). URL: https://arxiv.org/abs/1808.06293v3. Accessed 2026-12-08. Read depth: full text retrieved from arXiv; Theorems 3 and 7 checked against the text."
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Prior work: Theorem 3 (proved as Theorem 7) gives the m-free lower bound lambda_m >= the unique positive root of x^m + x^(m-1) = 1, which is strictly stronger than the 2-vertex m-free bounds for m = 3..6 in this package."
+  - title: "Extremal Instances of Seymour's Second Neighborhood Conjecture"
+    authors:
+      - "S. M. S. Halkiewicz"
+    id: "https://arxiv.org/abs/2601.21563"
+    type: paper
+    location: "arXiv:2601.21563v3 (May 2026; arXiv listing title: Split-Twin Extensions Preserving Seymour Vertices; v4 is withdrawn). URL: https://arxiv.org/abs/2601.21563v3. Accessed 2026-12-08. Read depth: full text retrieved from arXiv; Definition 1.1, Conjecture 1.5, and Table 1 checked against the text."
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Defines Pisa graphs (strongly connected oriented graphs whose maximum second-neighborhood slack is 0, Definition 1.1), poses the Pisa Structure Conjecture (Conjecture 1.5), and reports 1050 Pisa graphs on six vertices (Table 1). This package separately certifies the order-6 witness PisaNonTight6 (Pisa and strongly connected, not Seymour-tight)."
   - title: "Seymour-tight orientations"
     authors:
       - "K. Guo"
@@ -58,10 +83,10 @@ sources:
       - "G. Zwaneveld"
     id: "https://arxiv.org/abs/2603.29626"
     type: paper
-    location: "https://arxiv.org/abs/2603.29626"
+    location: "arXiv:2603.29626v1 (Mar. 2026). URL: https://arxiv.org/abs/2603.29626v1. Accessed 2026-12-08. Read depth: full text retrieved from arXiv; Lemmas 4.8 and 4.9, Conjecture 8.2, and Open Problem 8.3 checked against the text."
     relationship: background
-    author_endorsement: n/a
-    note: "Guo, Kang, and Zwaneveld (2026, arXiv:2603.29626v1) introduce Seymour-tight orientations and pose Section 8 Conjecture 8.2, advanced unconditionally in SeymourSNC/ConverseAndCirculants.lean."
+    author_endorsement: not-contacted
+    note: "Defines Seymour-tight orientations, characterizes the strongly connected ones with a vertex of out-degree 1 or 2 (Lemmas 4.8 and 4.9, which give Conjecture 8.2 for k = 1, 2), and poses Conjecture 8.2 and Open Problem 8.3. The converse theorems in this package concern Conjecture 8.2."
   - title: "Towards a strengthening of the second neighborhood conjecture"
     authors:
       - "Y. Bai"
@@ -69,49 +94,210 @@ sources:
       - "B. Park"
     id: "https://arxiv.org/abs/2607.18047"
     type: paper
-    location: "https://arxiv.org/abs/2607.18047"
-    relationship: background
-    author_endorsement: n/a
-    note: "Bai, Li, and Park (2026, arXiv:2607.18047v2) study strong Seymour vertices and record Dzitsoev's 6-vertex tournament Q_15 (Remark 3.1, formalized in SeymourSNC/FarkasDzitsoev.lean)."
-  - title: "Seymour's second neighborhood conjecture for subsets of vertices"
+    location: "arXiv:2607.18047v2 (Jul. 2026). URL: https://arxiv.org/abs/2607.18047v2. Accessed 2026-12-08. Read depth: full text retrieved from arXiv; abstract, introduction, and Remark 3.1 checked against the text."
+    relationship: independently-proves
+    author_endorsement: not-contacted
+    note: "Studies vertices x admitting a complete matching from the first to the second out-neighborhood (strong Seymour vertices), proves they exist when the minimum out-degree is at most 5, and records in Remark 3.1 D. Dzitsoev's 36-vertex blowup of a 6-vertex tournament Q with no such vertex. This package verifies that 36-vertex witness directly in pure-kernel Lean (dzitsoev_36_witness), reproduces the k = 6 / n = 36 Q_15 uniqueness and minimality result (found earlier with exact certificates by njallskarp), and formalizes deletion-rigidity theorems for blowups with independent-set or transitive-tournament fibers (not arbitrary lexicographic blowups)."
+  - title: "math_source_code_open (six-vertex quotient rigidity and strong-Seymour blowup notes)"
     authors:
-      - "T. Seacrest"
-    id: "https://arxiv.org/abs/1808.06293"
-    type: paper
-    location: "https://arxiv.org/abs/1808.06293"
+      - "njallskarp"
+    id: "https://github.com/njallskarp/math_source_code_open"
+    type: other
+    location: "https://github.com/njallskarp/math_source_code_open (2026). Accessed 2026-11-25."
     relationship: background
-    author_endorsement: n/a
-    note: "Seacrest (2019, arXiv:1808.06293v3, Theorem 3) introduces the Seacrest polynomials S_m(x) = x^m + x^(m-1) - 1 analyzed in SeymourSNC/HuangPengBarrier.lean."
-  - title: "A dense-case theorem for Seymour's second neighborhood conjecture"
+    author_endorsement: not-contacted
+    note: "Earlier repository obtaining the uniqueness of Q_15 among six-vertex tournament quotients and the minimum order 36 via Python and exact certificates (so thm:k6 / theorem25_k6_dzitsoev_uniqueness_and_min36 is a pure-kernel Lean reproduction of that statement for blowups with independent-set or transitive-tournament fibers); its Lean code covers a block-Hall lemma rather than quotient uniqueness."
+  - title: "ssnc (nine-mass program and weighted matching barrier notes)"
     authors:
-      - "J. Brukhman"
-    id: "https://arxiv.org/abs/2608.11530"
-    type: paper
-    location: "https://arxiv.org/abs/2608.11530"
+      - "A. B. Gibbons"
+    id: "https://github.com/AustinBGibbons/ssnc"
+    type: other
+    location: "https://github.com/AustinBGibbons/ssnc (2026). Accessed 2026-11-25."
     relationship: background
-    author_endorsement: n/a
-    note: "Brukhman (2026, arXiv:2608.11530) settles Seymour's second neighborhood conjecture for dense oriented graphs of order n = 2*delta^+ + 2."
+    author_endorsement: not-contacted
+    note: "Earlier repository establishing the weighted matching barrier W >= 5 w(v) + 6 delta, yielding thm:matching (regular_tournament_matching_lower_bound) with unit weights."
+  - title: "On matchings in groups"
+    authors:
+      - "J. Losonczy"
+    id: "https://doi.org/10.1006/aama.1998.0587"
+    type: paper
+    location: "Adv. Appl. Math. 20(3) (1998), 385-391. Accessed 2026-11-25."
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Abelian-group matching theorem (verified via zbMATH Open review Zbl 0944.20039 and Eliahou-Lecouvey 2008), from which thm:prime (circulant_tournament_all_strong) follows directly and is therefore credited rather than claimed as a new contribution."
+  - title: "Matchings in arbitrary groups"
+    authors:
+      - "S. Eliahou"
+      - "C. Lecouvey"
+    id: "https://doi.org/10.1016/j.aam.2007.01.002"
+    type: paper
+    location: "Adv. Appl. Math. 40(2) (2008), 219-224 (arXiv:math/0611614v1). Accessed 2026-11-25. Read depth: full text (arXiv:math/0611614v1)."
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Theorem 1.2 states Losonczy's theorem for abelian groups and Theorem 3.2 extends it to arbitrary groups, giving the prior-work context for thm:prime (circulant_tournament_all_strong)."
+  - title: "On Seymour's second neighborhood conjecture of m-free digraphs"
+    authors:
+      - "H. Liang"
+      - "J.-M. Xu"
+    id: "https://arxiv.org/abs/1701.00328"
+    type: paper
+    location: "Discrete Math. 340(8) (2017), 1944-1949; arXiv:1701.00328v1. Accessed 2026-11-30. Read depth: full text."
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Theorem 1.2 and Lemmas 1.5-1.7 give the m-free digraph bounds and tournament-deletion out-degree bound referenced in the m-free section."
+  - title: "Vertices with the second neighborhood property in Eulerian digraphs"
+    authors:
+      - "M. Cary"
+    id: "https://arxiv.org/abs/1711.01189"
+    type: paper
+    location: "arXiv:1711.01189v4 (2019). Accessed 2026-11-30. Read depth: full text."
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Corollary 1 and Theorem 2 show every vertex of an r-regular tournament is a Seymour vertex."
   - title: "A note on the second neighborhood problem for k-anti-transitive and m-free digraphs"
     authors:
       - "D. Mezher"
       - "M. Daamouch"
     id: "https://arxiv.org/abs/2405.17797"
     type: paper
-    location: "https://arxiv.org/abs/2405.17797"
+    location: "arXiv:2405.17797v1 (2024). Accessed 2026-11-30. Read depth: full text."
     relationship: background
-    author_endorsement: n/a
-    note: "Mezher and Daamouch (2024, arXiv:2405.17797) prove the conjecture for k-anti-transitive (k-4)-free oriented graphs."
+    author_endorsement: not-contacted
+    note: "Theorem 3.1 establishes the second neighborhood conjecture for k-anti-transitive (k-4)-free oriented graphs."
+  - title: "Locating a Seymour vertex in oriented graphs having minimum outdegree at most 7"
+    authors:
+      - "A. Sadhukhan"
+      - "S. Sen"
+    id: "https://arxiv.org/abs/2606.30588"
+    type: paper
+    location: "arXiv:2606.30588v2 (2026). Accessed 2026-11-30. Read depth: full text."
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Theorem 1.5 proves minimum out-degree at most 7 yields a minimum out-degree Seymour vertex with distance-two margin at least floor(delta+/3)."
+  - title: "A dense-case theorem for Seymour's second neighborhood conjecture"
+    authors:
+      - "J. Brukhman"
+    id: "https://arxiv.org/abs/2608.11530"
+    type: paper
+    location: "arXiv:2608.11530v1 (2026). Accessed 2026-11-30. Read depth: full text."
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Theorem 1.1 and Corollaries 1.2-1.3 treat dense oriented graphs of order n = 2*delta+ + 2 and minimum counterexample order bounds."
+  - title: "A short proof of Seymour's Second Neighborhood Conjecture"
+    authors:
+      - "R. Bourneuf"
+      - "P. Charbit"
+      - "S. Coulomb"
+      - "S. Thomassé"
+    id: "https://arxiv.org/abs/2611.32872"
+    type: paper
+    location: "arXiv:2611.32872v1 (2026). Accessed 2026-11-25. Read depth: full text."
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Short proof building on OpenAI's reduction and announcement after Corollary 3 that every nonempty sink-free oriented graph has at least two Seymour vertices."
+  - title: "Second neighborhood via first neighborhood in digraphs"
+    authors:
+      - "G. Chen"
+      - "J. Shen"
+      - "R. Yuster"
+    id: "Chen, Shen, Yuster (2003), Ann. Comb. 7(1), 15-20"
+    type: paper
+    location: "Ann. Comb. 7(1) (2003), 15-20. Read depth: unread (closed journal; cited via Bourneuf et al. 2026 and Huang-Peng 2024)."
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background constant 0.657298... (real root of 2x^3 + x^2 - 1) toward Seymour's second neighborhood conjecture."
+  - title: "Squaring the tournament—an open problem"
+    authors:
+      - "N. Dean"
+      - "B. J. Latka"
+    id: "Dean and Latka (1995), Congr. Numer. 109, 73-80"
+    type: paper
+    location: "Congr. Numer. 109 (1995), 73-80. Read depth: unread (closed proceedings; cited via Bourneuf et al. 2026 and Havet-Thomassé 2000)."
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Origin of the tournament second neighborhood problem (Dean's conjecture)."
+  - title: "Squaring a tournament: a proof of Dean's conjecture"
+    authors:
+      - "D. C. Fisher"
+    id: "Fisher (1996), J. Graph Theory 23(1), 43-48"
+    type: paper
+    location: "J. Graph Theory 23(1) (1996), 43-48. Read depth: unread (gated journal; cited via Bourneuf et al. 2026, Brukhman 2026, and Havet-Thomassé 2000)."
+    relationship: background
+    author_endorsement: not-contacted
+    note: "First proof of the tournament case (Dean's conjecture)."
+  - title: "On directed triangles in digraphs"
+    authors:
+      - "P. Hamburger"
+      - "P. Haxell"
+      - "A. Kostochka"
+    id: "https://doi.org/10.37236/1020"
+    type: paper
+    location: "Electron. J. Combin. 14 (2007), #N19. Accessed 2026-11-30. Read depth: full text."
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Lemmas 4 and 5 give the out-degree bound < sqrt(2k) for triangle-free digraphs obtained by deleting k arcs from a tournament."
+  - title: "Median orders of tournaments: a tool for the second neighborhood problem and Sumner's conjecture"
+    authors:
+      - "F. Havet"
+      - "S. Thomassé"
+    id: "Havet and Thomassé (2000), J. Graph Theory 35(4), 244-256"
+    type: paper
+    location: "J. Graph Theory 35(4) (2000), 244-256. Accessed 2026-11-30. Read depth: full text (open-access author PDF)."
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Median-order proof of Theorem 1 (feed vertices are Seymour vertices) and Theorem 2 (every tournament without a dominated vertex has at least two Seymour vertices)."
+  - title: "The minimum degree approach for Paul Seymour's distance 2 conjecture"
+    authors:
+      - "Y. Kaneko"
+      - "S. C. Locke"
+    id: "Kaneko and Locke (2001), Congr. Numer. 148, 201-206"
+    type: paper
+    location: "Congr. Numer. 148 (2001), 201-206. Read depth: unread (closed proceedings; cited via Bourneuf et al. 2026, Bai-Li-Park 2026, and Sadhukhan-Sen 2026)."
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Minimum out-degree at most 6 case of Seymour's second neighborhood conjecture."
+  - title: "pisa-counterexamples (circulants and abelian Cayley oriented graphs)"
+    authors:
+      - "K. Labianco"
+    id: "https://github.com/klabianco/pisa-counterexamples"
+    type: other
+    location: "https://github.com/klabianco/pisa-counterexamples (2026). Accessed 2026-11-30."
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Repository analyzing circulants C_n(1,2) as Pisa graphs and proving via Kneser's theorem that every vertex of an oriented Cayley graph of an abelian group is a Seymour vertex."
+  - title: "Additive Number Theory: Inverse Problems and the Geometry of Sumsets"
+    authors:
+      - "M. B. Nathanson"
+    id: "Nathanson (1996), Graduate Texts in Mathematics 165, Springer"
+    type: book
+    location: "Graduate Texts in Mathematics 165, Springer (1996). Read depth: unread (textbook)."
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Standard textbook reference for the Cauchy-Davenport and Vosper sumset theorems cited for historical context on prime-order circulant tournaments."
 
-related_formalizations: []
+related_formalizations:
+  - id: "https://github.com/openai/math"
+    relationship: independent
+    note: "OpenAI Manuscript 173 (Sept. 2026) with a Lean 4 proof of general Seymour existence (exists_goodVertex) and the vertex-weighted second-neighborhood form. This package does not claim qualitative existence; it independently formalizes the quantitative Huang-Peng barrier, blowup thresholds, circulant results, and order-at-most-7 two-Seymour-vertex theorem in pure-kernel Lean 4 + Mathlib."
+  - id: "https://github.com/wustep/maths"
+    relationship: other
+    note: "Earlier repository (Aug. 2026) reconciling labeled Pisa versus strongly connected Seymour-tight counts (1050 versus 270 at n = 6). This package certifies the concrete separating witness PisaNonTight6 (Pisa and strongly connected, not Seymour-tight) in pure-kernel Lean 4."
+  - id: "https://github.com/njallskarp/math_source_code_open"
+    relationship: other
+    note: "Earlier repository (2026) obtaining uniqueness of Q_15 among six-vertex tournament quotients and the minimum order 36 via Python and exact certificates; its Lean code covers a block-Hall lemma rather than quotient uniqueness, whereas this package proves the k = 6 / n = 36 blowup uniqueness and minimality theorem (theorem25_k6_dzitsoev_uniqueness_and_min36) directly in pure-kernel Lean 4."
 
 status:
   scope: >-
-    All 54 compared theorems in comparator.json and all 616 public declarations in
-    SeymourSNC.VerifyDraft2 compile cleanly under leanprover/lean4:v4.35.0 with Mathlib, zero
-    sorry, zero native_decide, and only standard axioms [propext, Classical.choice, Quot.sound].
-    sorry_count does not count the sorry bodies of the statements in Challenge.lean, which
-    Solution.lean proves. Only the exhaustive Table census isomorphism-class, slack-distribution,
-    and labeled counts of secondary Proposition prop:census remain externally recomputed.
+    All 54 compared theorems in comparator.json and the 627 declarations explicitly queried
+    for axioms in SeymourSNC/VerifyDraft2.lean compile under leanprover/lean4:v4.35.0 with Mathlib,
+    with zero sorry, zero native_decide, and only standard axioms [propext, Classical.choice,
+    Quot.sound] in Solution.lean and the SeymourSNC library. sorry_count excludes the 54
+    intentional sorry placeholders that state the challenge theorems in Challenge.lean, which
+    Solution.lean proves. Within the 38 numbered-claim ledger, only the exhaustive Table census
+    isomorphism-class, slack-distribution, and labeled counts of secondary Proposition prop:census
+    remain externally recomputed (separately, SeymourSNC/fidelity.json notes that the labeled Pisa
+    versus strongly connected Seymour-tight counts and ordinary Seymour-vertex counts for the
+    36-vertex witnesses are outside the compared specification).
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
@@ -120,28 +306,40 @@ automation:
   methods:
     - method: agent
       models: []
-      framework: "AI systems built and directed by Tyler B. Hughes"
-      tool_setup: "AI systems produced the proofs and Lean 4.35 formalization, and AI review agents audited statement fidelity and the companion manuscript."
+      framework: "AI systems"
+      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with local Lean 4 kernel checking (lake build on Solution.lean and the implementation library, plus Verify.lean axiom checks on the implementation library, while Challenge.lean holds Palomar Comparator sorry placeholders; independent Palomar Comparator verification runs in the Palomar submission pipeline after submission); individual AI model names, versions, and session logs are not included in this archive."
       cost:
         wall_time: "not tracked"
         spend_usd: "not tracked"
         hardware: "local machine"
-      prompting_notes: "Statement-first pure-kernel formalization."
+      prompting_notes: "Statement-first pure-kernel formalization. The human author selected the problem scope, built and operated the automated workflow, and curated the published repository; automated AI systems carried out mathematical discovery, proof drafting, Lean 4 formalization, and statement-fidelity checks, while mechanical checking before submission is by the Lean 4 kernel; Palomar Comparator replay of Solution.lean against Challenge.lean happens after submission."
   spend_usd: "not tracked"
-  notes: "AI systems built and directed by Tyler B. Hughes generated and checked this work. No human mathematician has yet refereed the proof."
-
+  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (lake build on Solution.lean and the implementation library, plus Verify.lean axiom checks on the implementation library) performed local mechanical proof checking (Challenge.lean holds Palomar Comparator sorry placeholders; independent Palomar Comparator verification runs in the Palomar submission pipeline after submission). Specific AI model names, versions, and prompt transcripts are not included in this archive (models: []). No human mathematician has yet refereed the proof."
 fidelity:
-  divergences: "None on the 9 main results or 10 abstract claims; on secondary Proposition prop:census, SeymourSNC.prop_census_universal proves all five universal existential properties in pure-kernel Lean 4, while the exhaustive Table census isomorphism-class, slack-distribution, and labeled counts remain externally recomputed."
+  divergences: "None on the 9 main results or 10 abstract claims; on secondary Proposition prop:census, SeymourSNC.prop_census_universal proves all five universal existential properties on nonempty oriented graphs of order 1 <= n <= 6 (with sink-freeness additionally required for the two-Seymour-vertex clause) and nonempty tournaments of order 1 <= n <= 8 in pure-kernel Lean 4, while the exhaustive Table census isomorphism-class, slack-distribution, and labeled counts remain externally recomputed. Hypothesis-satisfiability disclosure: among the 37 completely Lean-proved preprint claims, 27 carry explicit hypothesis-satisfiability witness theorems in SeymourSNC/Sanity.lean, 8 are closed declarations requiring no separate witness, and 2 secondary claims carry conditional equivalences with no concrete witness supplied in this package: SeymourSNC.forcing_outDeg_ge_three_of_unique_seymour (lem:forcing), which assumes a finite sink-free oriented graph where every Seymour vertex equals the designated vertex v_0 (without assuming v_0 itself is Seymour) and whose premises are proved in SeymourSNC/Sanity.lean equivalent to not SeymourSNC.SinkFreeSecondSeymourVertex, and SeymourSNC.dual_perturbations_of_unique_seymour (prop:dual), which assumes a finite sink-free oriented graph where v_0 is a Seymour vertex, every Seymour vertex equals v_0, and weighted existence holds for every positive rational weight, and whose premises are proved equivalent to not SeymourSNC.WeightedSinkFreeSecondSeymourVertex. (Across all 54 compared declarations in comparator.json, 33 carry explicit witnesses for jointly satisfiable premises or inhabited domains, 6 carry one-sided forward-arc checks for asymmetry lemmas, 13 are closed declarations, and 2 carry conditional equivalences.) Note that Bourneuf, Charbit, Coulomb, and Thomasse (arXiv:2611.32872, after Corollary 3) announce that every nonempty sink-free oriented graph has at least two Seymour vertices; neither a proof nor a counterexample is formalized in this library."
 
 review:
   status: agent-reviewed
   reviewers:
-    - "AI review agents directed by Tyler B. Hughes"
+    - "AI systems (automated statement-fidelity assessment)"
   notes: >-
-    All 37 Lean-proved claims passed statement-fidelity audits (10 version 2 backfill claims audited
-    cross-family by Anthropic against Google formalizer; 27 version 1 claims with unrecorded
-    formalizer family), plus all 616 declarations including prop_census_universal passed axiom
-    verification in SeymourSNC/VerifyDraft2.lean. No human mathematician has yet refereed the proof.
+    An automated statement-fidelity assessment by AI systems compared the formal theorem
+    statements and definitions of all 37 completely Lean-proved claims (and all 54 compared
+    declarations) against the informal statements of the companion preprint. Among the 37 complete
+    preprint claims, 27 have explicit hypothesis-satisfiability witnesses in SeymourSNC/Sanity.lean,
+    8 are closed declarations requiring no separate witness, and 2 secondary claims
+    (forcing_outDeg_ge_three_of_unique_seymour [lem:forcing], which assumes only that every Seymour
+    vertex of a sink-free graph equals v_0, and dual_perturbations_of_unique_seymour [prop:dual],
+    which assumes v_0 is Seymour, uniqueness, sink-freeness, and weighted existence for all
+    positive rational weights) carry conditional equivalences to negations of
+    SeymourSNC.SinkFreeSecondSeymourVertex and SeymourSNC.WeightedSinkFreeSecondSeymourVertex in
+    SeymourSNC/Sanity.lean rather than concrete witnesses (Bourneuf et al., arXiv:2611.32872,
+    announce at least two Seymour vertices in every nonempty sink-free oriented graph; neither a
+    proof nor a counterexample is formalized here). Separately, the 627 declarations
+    explicitly queried for axioms in SeymourSNC/VerifyDraft2.lean, including prop_census_universal,
+    passed the #print axioms audit (standard axioms only in Solution.lean and the SeymourSNC
+    library, while Challenge.lean holds the 54 intentional sorry placeholders). No human
+    mathematician has yet refereed the proof.
 
 alignment:
   namespace: "SeymourSNC"

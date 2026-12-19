@@ -10,15 +10,20 @@ import Mathlib.Tactic
 /-!
 # Theorem 2.5 (Parts 1, 2, & 3a): $k \le 5$ Impossibility, $k = 6$ / $n = 36$ Dzitsoev Uniqueness, & 1-Arc Deletions
 
-Formalizes Parts (1), (2), and (3a) of Theorem 2.5 of Pod 29 (`seymour-second-neighborhood`):
+Formalizes Parts (1), (2), and (3a) of Theorem 2.5 of the companion paper (`seymour-second-neighborhood`):
 
 - **Prior-work attribution & scope:**
   `njallskarp/math_source_code_open` (`2026-09-04`) proved $k = 6$ Dzitsoev quotient uniqueness
-  and $n = 36$ minimum across all 56 6-tournaments; `sunnyspot114514/strong-seymour-order13-verification`
+  and $n = 36$ minimum across all 56 6-tournaments, for independent-set-fiber and
+  transitive-tournament-fiber blowups; `sunnyspot114514/strong-seymour-order13-verification`
   (`2026-08-07`) constructed Strong-Seymour tournament counterexamples of orders 21, 23, and 24;
   `Morten-Ness/StrongSeymour` (`2026-07-23`) gave a 36-vertex cyclic-fiber tournament on $Q$.
-  Thus $n = 36$ is strictly the minimum over **$k \le 6$ quotient blowups**, not the general
-  minimum order.
+  Every minimality and classification statement here concerns only `emptyBlowup`
+  (independent-set fibers) and `ttBlowup` (transitive-tournament fibers), never arbitrary
+  lexicographic blowups: with arbitrary tournament fibers, those 21-, 23-, and 24-vertex
+  counterexamples would already be single-fiber blowups. Thus $n = 36$ is the minimum order
+  only among `emptyBlowup`/`ttBlowup` blowups of tournaments on at most $6$ vertices, not the
+  general minimum order.
 - **Theorem 2.5(1) (`theorem25_k_le_five_impossibility`):**
   Unconditional pure-kernel proof via Orbit-Stabilizer Completeness + unbounded Farkas trees
   that for EVERY $k \in \{1, 2, 3, 4, 5\}$, EVERY labeled tournament $Q$ on `Fin k`
@@ -28,7 +33,7 @@ Formalizes Parts (1), (2), and (3a) of Theorem 2.5 of Pod 29 (`seymour-second-ne
 - **Theorem 2.5(2) (`theorem25_k6_dzitsoev_uniqueness_and_min36`, `dzitsoev_36_witness`):**
   Unconditional pure-kernel proof via Orbit-Stabilizer Completeness (all `56` classes covering
   all `32,768` labeled 6-tournaments) + unbounded Farkas trees + integer LP duals that EVERY
-  no-strong blowup of ANY 6-tournament has $Q \cong \mathrm{DzitsoevQ}$ AND $\sum n_i \ge 36$;
+  no-strong `emptyBlowup` or `ttBlowup` of ANY 6-tournament has $Q \cong \mathrm{DzitsoevQ}$ AND $\sum n_i \ge 36$;
   certified sharp at `(7, 3, 11, 3, 9, 3)` (`509` arcs empty-fiber, `630` arcs TT-fiber, `0` strong
   Seymour vertices).
 - **Theorem 2.5(3a) (`theorem25_dzitsoev_del1_rigidity`, `dzitsoev_del05_51_witness`):**
@@ -440,7 +445,7 @@ theorem theorem25_k_le_five_impossibility :
   ⟨blowup_strong_exists_k1, blowup_strong_exists_k2, blowup_strong_exists_k3,
    blowup_strong_exists_k4, blowup_strong_exists_k5⟩
 
-/-! ## Part (2): $k = 6$ Dzitsoev Uniqueness, $n = 36$ Minimum, & Sharp Witnesses -/
+/-! ## Part (2): $k = 6$ Dzitsoev Uniqueness, $n = 36$ Minimum (`emptyBlowup`/`ttBlowup`), & Sharp Witnesses -/
 
 def outMasks6 : Fin 56 → Fin 6 → ℕ
   | ⟨0, _⟩ => fun i => match i.val with | 0 => 4 | 1 => 1 | 2 => 10 | 3 => 19 | 4 => 39 | 5 => 15 | _ => 0
@@ -763,7 +768,8 @@ private theorem farkasTreeDel1_05_bound_valid :
 For every arc `(u, v)` of `DzitsoevQ`:
 - if `(u, v) ≠ (0, 5)`, EVERY unbounded positive blowup of `DzitsoevQ \ {(u, v)}`
   contains a strong Seymour vertex (both empty-fiber and TT-fiber);
-- if `(u, v) = (0, 5)`, EVERY no-strong blowup satisfies $\sum n_i \ge 51$. -/
+- if `(u, v) = (0, 5)`, EVERY no-strong empty-fiber or TT-fiber blowup satisfies
+  $\sum n_i \ge 51$. -/
 theorem theorem25_dzitsoev_del1_rigidity (u v : Fin 6) (harc : DzitsoevQ.adj u v)
     (n : Fin 6 → ℕ) (hn : ∀ i, 1 ≤ n i) :
     ((u ≠ 0 ∨ v ≠ 5) →

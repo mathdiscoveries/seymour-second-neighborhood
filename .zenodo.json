@@ -6,7 +6,7 @@
     }
   ],
   "title": "Seymour's Second Neighborhood Problem: Huang-Peng above gammaHP, Small Blowups, and Two Seymour Vertices through Order Seven (Lean 4 Formalization)",
-  "description": "Pure-kernel Lean 4.35 + Mathlib formalization (616 audited declarations in SeymourSNC.VerifyDraft2, 54 compared theorems in Challenge.lean / Solution.lean, zero sorry, zero native_decide, standard axioms only) covering all 9/9 main results (100%), all 10/10 abstract claims (100%), and 37/38 numbered claims plus all five universal mathematical clauses of Proposition prop:census. AI-assisted research; no human mathematician has yet refereed the proof.",
+  "description": "Pure-kernel Lean 4.35 + Mathlib formalization (627 declarations explicitly queried for axioms, 54 compared theorems; Solution.lean and the SeymourSNC library use zero sorry, zero native_decide, and standard axioms only, while Challenge.lean holds the 54 intentional challenge-statement sorry placeholders) covering all 9/9 main results, all 10/10 abstract claims, and 37/38 numbered claims plus all five universal mathematical clauses of Proposition prop:census. Generated and checked by AI systems. No human mathematician has yet refereed the proof.",
   "upload_type": "software",
   "access_right": "open",
   "license": "apache-2.0",
@@ -23,7 +23,52 @@
       "identifier": "https://mathdiscoveries.org/results/seymour-second-neighborhood",
       "relation": "isSupplementTo",
       "resource_type": "other"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/1701.00328",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/1711.01189",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2405.17797",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2606.30588",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2608.11530",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2611.32872",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://doi.org/10.37236/1020",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1006/aama.1998.0587",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1016/j.aam.2007.01.002",
+      "relation": "references",
+      "resource_type": "publication-article"
     }
   ],
-  "notes": "Unrefereed AI-assisted formalization and proof check."
+  "notes": "Unrefereed formalization and proof check generated and checked by AI systems. No human mathematician has yet refereed the proof."
 }

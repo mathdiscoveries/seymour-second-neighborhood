@@ -1,0 +1,742 @@
+{
+  "schema_version": 2,
+  "target": "SeymourSNC",
+  "spec_module": "Challenge",
+  "sources_sha256": "2968fc4e10aedce179c5b51089261efe2e6d2f373e3e1146beebe6f47216b328",
+  "verdict": "PASS",
+  "blocking_reds": 0,
+  "claims": [
+    {
+      "claim_id": "claim_00",
+      "informal_statement": "For all rational numbers mu and w with gamma_HP < mu ≤ 1 and w ≥ 1 there are rational numbers x11, x12, x13, x14, x21, x22, x23, x24, x32, x33, x34, all nonnegative, with x11 > 0, d2 < mu d1, d3 < mu^2 d1, x12 + x22 + x32 < mu (x11 + x21), x12 + x13 + x14 ≤ x21 and F(x; w) > 0.",
+      "lean_theorem": "SeymourSNC.hp_primal_barrier_rational",
+      "fidelity": "exact",
+      "nonvacuous_witness": "SeymourSNC.Sanity.hp_primal_barrier_rational_nonvacuous",
+      "justification": "Both parameters and all eleven coordinates are rational. The real embedding preserves the three strict degree inequalities, the weak row constraint, all coordinate signs and the strict objective bound. The lower endpoint is open, the upper endpoint closed, and w = 1 is admitted. Witness: μ = w = 1, using the interval root and P(1) = −1.",
+      "lean_statement_sha256": "2f60e403226ea826010de0183e8ca0f28b532db3167eb70202593a3b87cd2156"
+    },
+    {
+      "claim_id": "claim_01",
+      "informal_statement": "For m = 3, 4, 5, 6, every m-free oriented graph on a nonempty finite vertex set has a vertex v with c_m |N+(v)| ≤ |N++(v)|, where c_3 = 7203/10000, c_4 = 361/500, c_5 = 1807/2500 and c_6 = 3617/5000.",
+      "lean_theorem": "SeymourSNC.paper_thm_mfree",
+      "fidelity": "exact",
+      "justification": "Four independent universal statements use closed walks of lengths 1 through m and the correct real constants 7203/10000, 361/500, 1807/2500 and 3617/5000. A vertex is required on each nonempty finite carrier. Sinks are allowed. Closed declaration.",
+      "lean_statement_sha256": "d887aad3f57d44db8e39fbac9de88a5de32a3f5b9f135de798987e5aea9ea3cd"
+    },
+    {
+      "claim_id": "claim_02",
+      "informal_statement": "Let k be a natural number and D a k-regular Seymour-tight oriented graph with at most 2k + 2 vertices. Then the converse of D is Seymour-tight.",
+      "lean_theorem": "SeymourSNC.OrientedGraph.dense_regular_converse_seymourTight",
+      "fidelity": "exact",
+      "nonvacuous_witness": "SeymourSNC.Sanity.dense_regular_converse_seymourTight_nonvacuous",
+      "justification": "The size bound is inclusive. Regularity fixes both degrees, tightness is pointwise, and reversal exchanges arc directions. Degree zero and the empty graph obey the universal formulation. Witness: The directed triangle with k = 1 and vertex 0.",
+      "lean_statement_sha256": "9985c4766fcb4932df8fa6eb52628d842d98cdc4460a2f74e8d0aa7b5b69d121"
+    },
+    {
+      "claim_id": "claim_03",
+      "informal_statement": "Let k ≥ 1 and n ≥ 2k + 1, let G_0, ..., G_(n-1) be oriented graphs on nonempty finite vertex sets with s_i vertices, and let O be the lexicographic blowup of the circulant C_n(1, ..., k) by G_0, ..., G_(n-1). Put d = gcd(n, k). If s_((i+d) mod n) = s_i for all i, then O is Seymour-tight if and only if every G_i is Seymour-tight, O is Eulerian if and only if every G_i is Eulerian, and the converse of O is Seymour-tight if and only if the converse of every G_i is. If every G_i has a Seymour vertex and O is Seymour-tight, then s_((i+d) mod n) = s_i for all i.",
+      "lean_theorem": "SeymourSNC.circulant_consec_blowup_period_gcd_iff",
+      "fidelity": "exact",
+      "nonvacuous_witness": "SeymourSNC.Sanity.circulant_consec_blowup_period_gcd_iff_nonvacuous",
+      "justification": "The step is gcd(n,k) modulo n. For positive k and n ≥ 2k+1 all three equivalences have the period hypothesis. The reverse necessity assumes a Seymour vertex in every fibre and tightness of the whole product. Finite nonempty fibres give positive sizes. Witness: The directed triangle base with singleton edgeless fibres.",
+      "lean_statement_sha256": "f193a87a2f5b7c83f48479050e33543122bd245b2df9e6241435688ecd31d76d"
+    },
+    {
+      "claim_id": "claim_04",
+      "informal_statement": "Let k ≥ 1, let T be a tournament in which every vertex has out-degree and in-degree k, and let v be a vertex. Then the arcs from N+(v) to N++(v) contain a matching with min(k, floor((2k + 4)/3)) arcs.",
+      "lean_theorem": "SeymourSNC.regular_tournament_matching_lower_bound",
+      "fidelity": "exact",
+      "nonvacuous_witness": "SeymourSNC.Sanity.regular_tournament_matching_lower_bound_nonvacuous",
+      "justification": "An arbitrary vertex in a tournament with both degrees k gets an injective matching on a subset of size min(k,⌊(2k+4)/3⌋). The quotient is natural division by three. A total function can be extended off its domain by the given vertex. Witness: The directed triangle at vertex 0 with k = 1.",
+      "lean_statement_sha256": "01d2b8f496e460784c2ee1dc87156e43c58e15aba77fe80239fa764c2db612d4"
+    },
+    {
+      "claim_id": "claim_05",
+      "informal_statement": "Let Q be a tournament on 6 vertices and n a vector of 6 positive integers. If Q[n] or Q[TT_n] has no strong Seymour vertex, then Q is isomorphic to Q15 and n_0 + ... + n_5 ≥ 36.",
+      "lean_theorem": "SeymourSNC.theorem25_k6_dzitsoev_uniqueness_and_min36",
+      "fidelity": "exact",
+      "nonvacuous_witness": "SeymourSNC.Sanity.theorem25_k6_dzitsoev_uniqueness_and_min36_nonvacuous",
+      "justification": "A tournament on Fin 6 represents every six-vertex tournament by relabelling. Either failed blowup at the same positive sizes forces both a genuine adjacency-preserving bijection to Q15 and total size at least 36. Witness: Q15 with the 36-vertex size vector. Its independent-fibre failure supplies the first disjunct.",
+      "lean_statement_sha256": "cf68bffff5a91024a1bccaf7715fccea50e1361b0e240434d6c581c2bc227d28"
+    },
+    {
+      "claim_id": "claim_06",
+      "informal_statement": "For n = (7, 3, 11, 3, 9, 3), n_0 + ... + n_5 = 36, the blowups Q15[n] and Q15[TT_n] have 509 and 630 arcs, and neither has a strong Seymour vertex.",
+      "lean_theorem": "SeymourSNC.dzitsoev_36_witness",
+      "fidelity": "exact",
+      "justification": "The size vector is (7,3,11,3,9,3). All five conjuncts concern the specified graph and vector, including both arc totals and both failures of a covering matching. Closed declaration.",
+      "lean_statement_sha256": "0281999ceddfa4d8c9fe03b38d65a16738a4067e91e125caa4b1786daa0d5568"
+    },
+    {
+      "claim_id": "claim_07",
+      "informal_statement": "Let Q be an oriented graph on one to six vertices. Then Q has a vector n of positive integers for which Q[n] has no strong Seymour vertex exactly when Q is isomorphic to Q15 or to Q14, and the same holds with Q[TT_n] in place of Q[n].",
+      "lean_theorem": "SeymourSNC.thm_oriented6_classification",
+      "fidelity": "exact",
+      "nonvacuous_witness": "SeymourSNC.Sanity.thm_oriented6_classification_nonvacuous",
+      "justification": "Each blowup has its own existential positive size vector. Each existence statement is equivalent to isomorphism with Q15 or its directed deletion 0→5. The order ranges from one through six with no tournament hypothesis. Witness: The directed triangle has order three.",
+      "lean_statement_sha256": "8cc716b9cd4983439cc32b406dc2cc52fa8e68ccfbf9e287340cae609387d114"
+    },
+    {
+      "claim_id": "claim_08",
+      "informal_statement": "Every vertex of every circulant tournament on Z/n (n ≥ 1) is a strong Seymour vertex.",
+      "lean_theorem": "SeymourSNC.circulant_tournament_all_strong",
+      "fidelity": "exact",
+      "nonvacuous_witness": "SeymourSNC.Sanity.circulant_tournament_all_strong_nonvacuous",
+      "justification": "Every vertex is covered for every nonzero modulus. Translation-invariant adjacency tests target minus source in the connection set. Tournament completeness adds coverage of every nonzero residue. No primality assumption occurs. Order one has an empty matching. Witness: The connection set {1} modulo 3, at vertex 0.",
+      "lean_statement_sha256": "5b98067ae1dff718f81efb651d37d0fac5af88819b80c2e6c82345536f23723b"
+    },
+    {
+      "claim_id": "claim_09",
+      "informal_statement": "Every sink-free oriented graph on a nonempty vertex set with at most 7 vertices has two distinct Seymour vertices.",
+      "lean_theorem": "SeymourSNC.two_seymour_vertices_card_le_seven",
+      "fidelity": "exact",
+      "nonvacuous_witness": "SeymourSNC.Sanity.two_seymour_vertices_card_le_seven_nonvacuous",
+      "justification": "A nonempty carrier of order at most seven and positive out-degree everywhere yield two distinct vertices, each satisfying the weak degree comparison. Witness: The sink-free directed triangle.",
+      "lean_statement_sha256": "7444c42957796ea7ba554df76698e70f8555368ee0226205bb1b3ad31734b725"
+    },
+    {
+      "claim_id": "claim_10",
+      "informal_statement": "Let gamma = gamma_HP, w = gamma^2 + 2 gamma^3 and theta = 2 + 2 gamma - 4 gamma^3. For all real y1, y2, y3, y4, if the point x(y) of the reduced family with parameters gamma, g_HP(gamma), theta satisfies x21 - x12 - x13 ≥ 0, x21 ≥ 0, x22 ≥ 0, x32 ≥ 0 and x33 ≥ 0, then F(x(y); w) ≤ 0.",
+      "lean_theorem": "SeymourSNC.hp_sos_nonpos",
+      "fidelity": "exact",
+      "nonvacuous_witness": "SeymourSNC.Sanity.hp_sos_nonpos_nonvacuous",
+      "justification": "At K = α = 0, the correction vanishes, w = γ²+2γ³ and θ = 2+2γ−4γ³. All four real coordinates are arbitrary subject to the five specified inequalities on the reduced point. The zero vector is admissible. Witness: All four y coordinates zero satisfy all five inequalities.",
+      "lean_statement_sha256": "25a8d654f91033f20ac9dd693336b87f8043f48a415d5efe6baa4d80f1bd3795"
+    },
+    {
+      "claim_id": "claim_11",
+      "informal_statement": "Let D be a finite oriented graph, u and v vertices, w > 0, and suppose that w |N+(v) ∩ X1| + |N+(v) ∩ X2| ≤ w |N+(y) ∩ X1| + |N+(y) ∩ X2| for every y in X1, where X1 = N+(u) and X2 = N++(u). Put X11 = X1 ∩ N+(v), X12 = X1 ∩ N++(v) and X22 = X2 ∩ N++(v). Then every y in X11 satisfies w (|X11| - |X12|) - |X22| ≤ w |N+(y) ∩ X11|.",
+      "lean_theorem": "SeymourSNC.internal_outDeg_concentration_X11",
+      "fidelity": "exact",
+      "nonvacuous_witness": "SeymourSNC.Sanity.internal_outDeg_concentration_X11_nonvacuous",
+      "justification": "The minimum comparison is with every out-neighbor of u. Neither source nor Lean requires v itself to be one. The final bound holds for each common out-neighbor, with cardinalities cast to real numbers before subtraction. Witness: The directed triangle with u = v = 0, w = 1 and y = 1 in X11. Both sides of the minimization comparison are 1.",
+      "lean_statement_sha256": "f0dcdbefd9823b06cafcdf51d071485c07a292713fe04f520a079d71e9f01f85"
+    },
+    {
+      "claim_id": "claim_12",
+      "informal_statement": "For all real alpha ≥ 0, x11 > 0 and L, 2 (alpha x11) L - (alpha x11)^2 ≤ max(0, L)^2.",
+      "lean_theorem": "SeymourSNC.max_sq_ge_tangent",
+      "fidelity": "exact",
+      "nonvacuous_witness": "SeymourSNC.Sanity.max_sq_ge_tangent_nonvacuous",
+      "justification": "The bound concerns real L of either sign, α ≥ 0 and x11 > 0. The square is of the positive part of L, including the endpoint α = 0. Witness: α = 0, x11 = 1, L = 0.",
+      "lean_statement_sha256": "1974b36a628d43cfbf5fddaf2b312781b4d876e33cb7cd1cae39800876ea460e"
+    },
+    {
+      "claim_id": "claim_13",
+      "informal_statement": "Let K = 1, alpha = 1/14, gamma = gamma_3*, w = w_K(gamma) and theta = theta_K(gamma). For all real y1, y2, y3, y4, if the point x(y) of the reduced family with parameters gamma, g_3(gamma), theta satisfies x21 - x12 - x13 ≥ 0, x21 ≥ 0, x22 ≥ 0, x32 ≥ 0 and x33 ≥ 0, then F_K(x(y); w) ≤ 0.",
+      "lean_theorem": "SeymourSNC.m3_sos_nonpos",
+      "fidelity": "exact",
+      "nonvacuous_witness": "SeymourSNC.Sanity.m3_sos_nonpos_nonvacuous",
+      "justification": "The third-order certificate uses the isolated root indexed by m = 3, its associated g polynomial, K = 1 and α = 1/14. The five weak inequalities imply nonpositivity of the corrected objective on the reduced family. Witness: Four zero coordinates give the zero reduced point at the specified parameters.",
+      "lean_statement_sha256": "7ae5471f6f8f497b2db70ddcf6dcea227d2eb7aa8c1d1289c957e8e6292855bb"
+    },
+    {
+      "claim_id": "claim_14",
+      "informal_statement": "The statement of prop_sos3 with K = 2, alpha = 1/25, gamma = gamma_4* and g_4 in place of g_3.",
+      "lean_theorem": "SeymourSNC.m4_sos_nonpos",
+      "fidelity": "exact",
+      "nonvacuous_witness": "SeymourSNC.Sanity.m4_sos_nonpos_nonvacuous",
+      "justification": "At the specified root of the degree-eight polynomial for m = 4 the five reduced-coordinate inequalities imply the corrected objective is nonpositive. K = 2, α = 1/25 and the fourth-case g polynomial enter throughout. Witness: Four zero coordinates give the zero reduced point at the specified parameters.",
+      "lean_statement_sha256": "a4ef69ed5411987b0450e1f094aaca3526cb26746777c40d691f05dc0a068363"
+    },
+    {
+      "claim_id": "claim_15",
+      "informal_statement": "The statement of prop_sos3 with K = 3, alpha = 2/75, gamma = gamma_5* and g_5 in place of g_3.",
+      "lean_theorem": "SeymourSNC.m5_sos_nonpos",
+      "fidelity": "exact",
+      "nonvacuous_witness": "SeymourSNC.Sanity.m5_sos_nonpos_nonvacuous",
+      "justification": "The fifth case substitutes the root and g polynomial for m = 5, K = 3 and α = 2/75 in the same vector and objective. The zero reduced point satisfies the five hypotheses in this case as in the other two. Witness: Four zero coordinates give the zero reduced point at the specified parameters.",
+      "lean_statement_sha256": "00b34b06985bca036f6753df7837f5539cf7e867f7c930bb068a3a84aadeeba4"
+    },
+    {
+      "claim_id": "claim_16",
+      "informal_statement": "In every finite oriented graph, the sum over the vertices of |N--(v)| equals the sum over the vertices of |N++(v)|.",
+      "lean_theorem": "SeymourSNC.OrientedGraph.sum_secondInDeg_eq_sum_secondOutDeg",
+      "fidelity": "exact",
+      "nonvacuous_witness": "SeymourSNC.Sanity.sum_secondInDeg_eq_sum_secondOutDeg_nonvacuous",
+      "justification": "Both sums run over the entire finite vertex set. The in and out predicates count the same ordered distance-two pairs from opposite ends. Empty sums agree. Witness: The directed triangle supplies the finite graph and its decision procedures.",
+      "lean_statement_sha256": "452c6c42489406aa1497e38e5714f6ab4614475df6efe35f4961b6796003847d"
+    },
+    {
+      "claim_id": "claim_17",
+      "informal_statement": "Let D be a finite Eulerian Seymour-tight oriented graph. The converse of D is Seymour-tight if and only if |N--(v)| ≤ |N-(v)| for every vertex v.",
+      "lean_theorem": "SeymourSNC.OrientedGraph.converse_seymourTight_iff_le",
+      "fidelity": "exact",
+      "nonvacuous_witness": "SeymourSNC.Sanity.converse_seymourTight_iff_le_nonvacuous",
+      "justification": "Under pointwise balance and tightness, converse tightness is equivalent to the pointwise upper bound of second in-degree by in-degree. The comparison is weak and quantified at every vertex. Witness: The directed triangle is Eulerian and Seymour-tight.",
+      "lean_statement_sha256": "f3fdd66dbae478ae814e2624a30aad5562a60e1ed6a8d99cb709b4a03f91392d"
+    },
+    {
+      "claim_id": "claim_18",
+      "informal_statement": "Let D be a 3-regular Seymour-tight oriented graph with 9 vertices. Then the converse of D is Seymour-tight.",
+      "lean_theorem": "SeymourSNC.OrientedGraph.regular_three_order_nine_converse_seymourTight",
+      "fidelity": "exact",
+      "nonvacuous_witness": "SeymourSNC.Sanity.regular_three_order_nine_converse_seymourTight_nonvacuous",
+      "justification": "Order is exactly nine and both degrees are exactly three. Starting tightness is assumed and tightness of the reversed graph is concluded. Witness: The consecutive circulant on nine vertices with steps 1, 2 and 3 is cubic and tight.",
+      "lean_statement_sha256": "457a50d3d8f1433e4986a77eff02631937a09dd221b0d2b8d2f5e4aa120a7a86"
+    },
+    {
+      "claim_id": "claim_19",
+      "informal_statement": "Let k ≥ 1 and let D be an oriented graph on 2k + 3 vertices in which every vertex has out-degree k and in-degree k, and let w be a vertex. Then |M(w)| ≤ 3, and if |M(w)| = 3 then M(w) consists of three distinct vertices a, b, c with a → b → c → a, and every vertex of M(w) dominates every vertex of T(w) outside M(w).",
+      "lean_theorem": "SeymourSNC.regular_trap_bound_order_two_mul_add_three",
+      "fidelity": "exact",
+      "nonvacuous_witness": "SeymourSNC.Sanity.regular_trap_bound_order_two_mul_add_three_nonvacuous",
+      "justification": "On 2k+3 vertices with both degrees k ≥ 1, the missed set has at most three members. Equality gives three distinct vertices exhausting it with cyclic arcs, and every member dominates all of the trap outside it. Both sets exclude w. Witness: The directed five-cycle with k = 1 at vertex 0 meets the outer assumptions.",
+      "lean_statement_sha256": "3c1e3193715666df0d43af484f45078263aa2ca0fa0fb7376e89204505807c07"
+    },
+    {
+      "claim_id": "claim_20",
+      "informal_statement": "Let G_0, ..., G_5 be oriented graphs on nonempty finite vertex sets with |G_((i+3) mod 6)| = |G_i| for all i, such that for each r in {0, 1, 2} one of G_r and G_(r+3) has a Seymour vertex. Then D6[G_0, ..., G_5] is Eulerian and Seymour-tight if and only if all G_i have the same number of vertices and every G_i is Eulerian and Seymour-tight; and if all G_i have the same number of vertices, the converse of D6[G_0, ..., G_5] is Seymour-tight if and only if the converse of every G_i is.",
+      "lean_theorem": "SeymourSNC.lexProd_D6_period3_rigidity",
+      "fidelity": "exact",
+      "nonvacuous_witness": "SeymourSNC.Sanity.lexProd_D6_period3_rigidity_nonvacuous",
+      "justification": "Adding three in Fin 6 wraps modulo six. One Seymour vertex in either member of each opposite pair suffices. The first equivalence requires equal fibre sizes on its right and both graph properties on every fibre. The second equivalence is under equal sizes. Witness: Six singleton fibres give equal sizes and a Seymour vertex in each opposite pair.",
+      "lean_statement_sha256": "015c768a756d2c42a3e23a6e946726c6b2d602eb607a57c3529e81ca83f56707"
+    },
+    {
+      "claim_id": "claim_21",
+      "informal_statement": "Every Eulerian Seymour-tight oriented graph on one to six vertices has a Seymour-tight converse, and up to isomorphism there are exactly 1, 1, 2, 3, 5, 9 such graphs on 1, 2, 3, 4, 5, 6 vertices (21 in total); every Eulerian Seymour-tight oriented graph on 7 vertices has a Seymour-tight converse, and there are exactly 7959 labelled ones on vertex set {0, ..., 6}; every 3-regular Seymour-tight oriented graph on 8 vertices has a Seymour-tight converse, and there are exactly 5040 labelled ones on vertex set {0, ..., 7}.",
+      "lean_theorem": "SeymourSNC.prop_convcensus",
+      "fidelity": "exact",
+      "justification": "The first counts use quotients of labelled Boolean adjacency matrices by graph isomorphism with class sizes 1,1,2,3,5,9 totalling 21. At orders seven and eight the counts 7959 and 5040 use labelled matrices with the stated restrictions. The universal converse assertions accompany all three ranges. Closed declaration.",
+      "lean_statement_sha256": "677245aab4cab6204081477e8d423316289117eecac62520a6bcec7735155cc0"
+    },
+    {
+      "claim_id": "claim_22",
+      "informal_statement": "Let Q be a finite oriented graph and n a vector of positive integers indexed by its vertices. Then Q[n] has a strong Seymour vertex if and only if some vertex i of Q has no Hall violation.",
+      "lean_theorem": "SeymourSNC.emptyBlowup_exists_strong_iff",
+      "fidelity": "exact",
+      "nonvacuous_witness": "SeymourSNC.Sanity.emptyBlowup_exists_strong_iff_nonvacuous",
+      "justification": "For positive integer fibre sizes, an empty-fibre-edge blowup has some strong vertex iff some base vertex admits no nonempty deficient subset of its out-neighbors. The union counts any common target only once. Witness: The directed triangle with three unit sizes.",
+      "lean_statement_sha256": "5c3510880a56d4b74539c22cc54b5fd9846c9fbdf9f72382792f24d1ec10605a"
+    },
+    {
+      "claim_id": "claim_23",
+      "informal_statement": "Let Q be a finite oriented graph and n a vector of positive integers indexed by its vertices. Then Q[TT_n] has a strong Seymour vertex if and only if some vertex i of Q has no Hall violation.",
+      "lean_theorem": "SeymourSNC.ttBlowup_exists_strong_iff",
+      "fidelity": "exact",
+      "nonvacuous_witness": "SeymourSNC.Sanity.ttBlowup_exists_strong_iff_nonvacuous",
+      "justification": "The transitive-fibre version uses strict increasing position within each fibre and the same weighted Hall test. Both sides assert existence. For an empty base both sides are false. Witness: The directed triangle with three unit sizes.",
+      "lean_statement_sha256": "7902701677c78d186dbcb6667e7f9b2eb69c61b08f66ac73271fa3ccf01df5ad"
+    },
+    {
+      "claim_id": "claim_24",
+      "informal_statement": "If 1 ≤ k ≤ 4, every vertex of every tournament in which every vertex has out-degree and in-degree k is a strong Seymour vertex.",
+      "lean_theorem": "SeymourSNC.regular_tournament_all_strong_of_le_four",
+      "fidelity": "exact",
+      "nonvacuous_witness": "SeymourSNC.Sanity.regular_tournament_all_strong_of_le_four_nonvacuous",
+      "justification": "Every vertex has a covering matching when the tournament has both degrees k and 1 ≤ k ≤ 4, with both endpoints included. Witness: The directed triangle at vertex 0 has both degrees one.",
+      "lean_statement_sha256": "3b5b40877d8b27496b02bf1023e6f5b0f6f73892fbb37f172d472bdf876c5dff"
+    },
+    {
+      "claim_id": "claim_25",
+      "informal_statement": "In the tournament R11 on 11 vertices, a largest matching of arcs from N+(0) to N++(0) has exactly 4 arcs.",
+      "lean_theorem": "SeymourSNC.R11Star_vertex0_exact_matching",
+      "fidelity": "exact",
+      "justification": "At the named vertex zero of the eleven-vertex tournament there is a matching of size four and every such partial matching has size at most four. Closed declaration.",
+      "lean_statement_sha256": "b105f399f0f25f307c20fc60371c78e1d50072161545ccbf2dbaad99e874757d"
+    },
+    {
+      "claim_id": "claim_26",
+      "informal_statement": "Every vertex of R11 other than 0 is a strong Seymour vertex.",
+      "lean_theorem": "SeymourSNC.R11Star_other_vertices_strong",
+      "fidelity": "exact",
+      "nonvacuous_witness": "SeymourSNC.Sanity.R11Star_other_vertices_strong_nonvacuous",
+      "justification": "The condition v ≠ 0 ranges over the other ten vertices of the same adjacency table. Each gets a matching covering its full out-neighborhood. Witness: Vertex 1 differs from 0.",
+      "lean_statement_sha256": "4c26e4195393bca2f5fb8686fe586a0035dc3065784b3110d86246d5886c296a"
+    },
+    {
+      "claim_id": "claim_27",
+      "informal_statement": "For k = 1, ..., 5, for every tournament Q on k vertices and every vector n of positive integers, both Q[n] and Q[TT_n] have a strong Seymour vertex.",
+      "lean_theorem": "SeymourSNC.theorem25_k_le_five_impossibility",
+      "fidelity": "exact",
+      "justification": "All five orders have separate universal clauses for every tournament and every positive size vector. Each clause asserts existence for both blowups, allowing separate strong vertices. Closed declaration.",
+      "lean_statement_sha256": "3c9e9b9776e64440d59a99d26d847c86a269e2f2f71751d9cb171c84d98ebed5"
+    },
+    {
+      "claim_id": "claim_28",
+      "informal_statement": "Let (a, b) be an arc of Q15 and n a vector of 6 positive integers. If (a, b) is not (0, 5), both blowups of Q15 - (a, b) by n have a strong Seymour vertex. If (a, b) = (0, 5) and one of the two blowups has no strong Seymour vertex, then n_0 + ... + n_5 ≥ 51.",
+      "lean_theorem": "SeymourSNC.theorem25_dzitsoev_del1_rigidity",
+      "fidelity": "exact",
+      "nonvacuous_witness": "SeymourSNC.Sanity.theorem25_dzitsoev_del1_rigidity_nonvacuous",
+      "justification": "The directed edge must exist. Every ordinary deletion gives existence in both products. For the special edge 0→5, failure in either product forces total size at least 51. Witness: Delete 0→1 with all sizes one. The separate 51-vertex example also exercises the exceptional branch.",
+      "lean_statement_sha256": "7b56f35b1f5de185a158c2d71effe017c8164976e28831e6c586222ffbf7e6ac"
+    },
+    {
+      "claim_id": "claim_29",
+      "informal_statement": "For n = (8, 7, 16, 3, 14, 3), n_0 + ... + n_5 = 51, the blowup Q14[n] has 985 arcs, and neither Q14[n] nor Q14[TT_n] has a strong Seymour vertex.",
+      "lean_theorem": "SeymourSNC.dzitsoev_del05_51_witness",
+      "fidelity": "exact",
+      "justification": "The vector (8,7,16,3,14,3) is used after deleting 0→5. The four assertions are total size 51, exactly 985 arcs for independent fibres, and failure in each of the two blowups. Closed declaration.",
+      "lean_statement_sha256": "eac5f8830d0bb9d9bf1e6a1a6ed32e05329581616406bf31316c3f62c9d99199"
+    },
+    {
+      "claim_id": "claim_30",
+      "informal_statement": "For any two different arcs of Q15 and any vector n of 6 positive integers, both blowups of Q15 minus the two arcs by n have a strong Seymour vertex.",
+      "lean_theorem": "SeymourSNC.theorem25_dzitsoev_del2_rigidity",
+      "fidelity": "exact",
+      "nonvacuous_witness": "SeymourSNC.Sanity.theorem25_dzitsoev_del2_rigidity_nonvacuous",
+      "justification": "The two deleted ordered pairs must be distinct actual arcs. Each product of the twice-deleted graph with the same arbitrary positive sizes has a strong vertex. Witness: Delete 0→1 and 0→4 with all sizes one. The ordered pairs differ although they share an endpoint.",
+      "lean_statement_sha256": "c56fdbb8710c37b99549372a2f3719de233220578ca19ccb6dc8dc028801ab83"
+    },
+    {
+      "claim_id": "claim_31",
+      "informal_statement": "There are exactly 2046 circulant tournaments of odd order 2k + 1 with 1 ≤ k ≤ 10 (counted by connection set), and in each of them vertex 0 is a strong Seymour vertex, that is, the arcs from N+(0) to N++(0) contain a matching covering N+(0).",
+      "lean_theorem": "SeymourSNC.paper_prop_circcensus",
+      "fidelity": "exact",
+      "justification": "The sum over k = 1 through 10 counts connection sets on the labelled cyclic group of order 2k+1. Every counted set gives a tournament with a covering matching at zero. Choosing a sign in each opposite pair gives the check ∑2ᵏ = 2046. Closed declaration.",
+      "lean_statement_sha256": "e84b8db877cb47e79df0fd55a9221f615a1586d3537208f39362f59c58e6d829"
+    },
+    {
+      "claim_id": "claim_32",
+      "informal_statement": "Let D be a finite oriented graph, v0 a vertex with |N++(v0)| = |N+(v0)| and u0 an out-neighbor of v0. If D satisfies the weighted second neighborhood property for the unit perturbation weight at u0, then D has a Seymour vertex other than v0.",
+      "lean_theorem": "SeymourSNC.zero_slack_multiplicity_lemma",
+      "fidelity": "exact",
+      "nonvacuous_witness": "SeymourSNC.Sanity.zero_slack_multiplicity_lemma_nonvacuous",
+      "justification": "Equality at v₀ and adjacency from v₀ to u₀ are both required. The rational weight raises u₀ to 3/2 and leaves everyone else at one. Weighted existence at that weight implies ordinary existence away from v₀. Witness: The directed triangle with v₀ = 0 and u₀ = 1. Vertex 1 meets the weighted condition.",
+      "lean_statement_sha256": "d0c20b443b6220d6fcbd70e0ffcac4358800993a8a393ce54242cd0b31deb9c6"
+    },
+    {
+      "claim_id": "claim_33",
+      "informal_statement": "Let D be a finite oriented graph that satisfies the weighted second neighborhood property for the unit perturbation weight at every vertex. If v0 is the only Seymour vertex of D, then |N+(v0)| = 0 or |N+(v0)| < |N++(v0)|.",
+      "lean_theorem": "SeymourSNC.unique_seymourVertex_sink_or_strict_slack",
+      "fidelity": "exact",
+      "nonvacuous_witness": "SeymourSNC.Sanity.unique_seymourVertex_sink_or_strict_slack_nonvacuous",
+      "justification": "Weighted existence is required at every unit perturbation. Both existence at v₀ and uniqueness are premises. The disjunction permits the singleton sink, so the premises need no sink-free example. Witness: The edgeless singleton has a unique Seymour vertex and satisfies all the perturbations.",
+      "lean_statement_sha256": "cd0fb802aacc71b1f7564da14de6c3ab687432bec10441ad5a364097d1ec77b6"
+    },
+    {
+      "claim_id": "claim_34",
+      "informal_statement": "D6 is a Pisa graph and Seymour-tight; the 13-arc graph P6 is a Pisa graph and not Seymour-tight.",
+      "lean_theorem": "SeymourSNC.halkiewicz_pisa_ne_sc_seymourTight_at_six",
+      "fidelity": "exact",
+      "justification": "D6 is strongly connected and tight everywhere. The explicit six-vertex relation with outgoing row sizes 2,2,2,2,2,3 is Pisa and fails tightness somewhere. Pisa includes equality somewhere and the weak upper bound everywhere. Closed declaration.",
+      "lean_statement_sha256": "d6d31de580b869e1c2e055ad52155aedd15bf4104eca84bc2acd0d21f9221a5f"
+    },
+    {
+      "claim_id": "claim_35",
+      "informal_statement": "Let D be a finite sink-free oriented graph in which no vertex other than v0 is a Seymour vertex. Then every vertex v other than v0 has out-degree at least 3, and if v0 has out-degree 1, with out-neighbor u, then N++(v0) = N+(u) and |N+(u)| ≥ 3.",
+      "lean_theorem": "SeymourSNC.forcing_outDeg_ge_three_of_unique_seymour",
+      "fidelity": "exact",
+      "nonvacuity_class": "conditional-on-open-problem",
+      "conditional_witness": "SeymourSNC.Sanity.forcing_outDeg_ge_three_of_unique_seymour_conditional",
+      "open_problem": "SeymourSNC.SinkFreeSecondSeymourVertex",
+      "justification": "In a sink-free graph every Seymour vertex must equal v₀. This is an at-most-one condition. It does not assume v₀ is Seymour. The degree bound away from v₀ and the set equality and degree bound for its sole out-neighbor match. Sanity proves that the premises are jointly satisfiable iff SinkFreeSecondSeymourVertex is false.",
+      "lean_statement_sha256": "0e5f2f2de2f2b696a69533e21463407713e8d66e15505820ddd67b0336335c11"
+    },
+    {
+      "claim_id": "claim_36",
+      "informal_statement": "Let D be a finite sink-free oriented graph in which v0 is the only Seymour vertex, put s = |N++(v0)| - |N+(v0)|, and suppose that D satisfies the weighted second neighborhood property for every positive rational weight. Then s ≥ 1, and there are vertices v1 and v2 other than v0 with |N++(v1) ∩ N+(v0)| - |N+(v1) ∩ N+(v0)| ≥ ceil(|N+(v0)| (|N+(v1)| - |N++(v1)|) / s) and |N+(v2) ∩ N++(v0)| - |N++(v2) ∩ N++(v0)| ≥ ceil(|N++(v0)| (|N+(v2)| - |N++(v2)|) / s).",
+      "lean_theorem": "SeymourSNC.dual_perturbations_of_unique_seymour",
+      "fidelity": "exact",
+      "nonvacuity_class": "conditional-on-open-problem",
+      "conditional_witness": "SeymourSNC.Sanity.dual_perturbations_of_unique_seymour_conditional",
+      "open_problem": "SeymourSNC.WeightedSinkFreeSecondSeymourVertex",
+      "justification": "The premises explicitly require v₀ to be Seymour, every Seymour vertex to equal v₀, sink-freeness and weighted SNC for every positive rational weight. The Seymour premise makes natural slack exact. The theorem proves s ≥ 1 and both ceiling bounds with the specified intersection orders. Each vertex differs from v₀ but they may coincide. Sanity proves that the premises are jointly satisfiable iff WeightedSinkFreeSecondSeymourVertex is false.",
+      "lean_statement_sha256": "bbeedf893b681c64d8b5c6cc8319b44a689ba701f878324954a147da6fd1ae91"
+    },
+    {
+      "claim_id": "claim_37",
+      "informal_statement": "Every oriented graph on a nonempty vertex set with at most 6 vertices has a strong Seymour vertex and a Sullivan vertex, and if it is sink-free it has two distinct Seymour vertices; every tournament on a nonempty vertex set with at most 8 vertices has a strong Seymour vertex and a Sullivan vertex.",
+      "lean_theorem": "SeymourSNC.prop_census_universal",
+      "fidelity": "exact",
+      "justification": "On orders one through six there is a strong vertex and a Sullivan vertex, potentially different. Two distinct ordinary Seymour vertices additionally follow under sink-freeness. On orders one through eight the two individual existence assertions require a tournament. Closed declaration.",
+      "lean_statement_sha256": "34a83f2814196e42a7e185893515372c36e842dd973ab4480e0ea082015ca16a"
+    },
+    {
+      "claim_id": "claim_38",
+      "informal_statement": "P_HP has exactly one real root in [0, 1].",
+      "lean_theorem": "SeymourSNC.P_HP_existsUnique_root",
+      "fidelity": "exact",
+      "justification": "The quintic has the stated coefficients. Exactly one real number is both in the closed unit interval and a root. Uniqueness concerns roots in that interval alone. Closed declaration.",
+      "lean_statement_sha256": "8f861e8840a8776941eb1cfffb3f37fcff0aab897233c7f3b93ea037924cdbd0"
+    },
+    {
+      "claim_id": "claim_39",
+      "informal_statement": "P_3* has exactly one real root in [0.715, 0.720].",
+      "lean_theorem": "SeymourSNC.P3_star_existsUnique_root",
+      "fidelity": "exact",
+      "justification": "For the explicit m = 3 degree-eight polynomial, existence and uniqueness are restricted to the closed real interval [715/1000,720/1000]. Closed declaration.",
+      "lean_statement_sha256": "3612d84b58daf444cee98c48794f3f8e489cb92d3a6f774264788379b4560e0c"
+    },
+    {
+      "claim_id": "claim_40",
+      "informal_statement": "P_4* has exactly one real root in [0.715, 0.720].",
+      "lean_theorem": "SeymourSNC.P4_star_existsUnique_root",
+      "fidelity": "exact",
+      "justification": "The fourth-case polynomial has a unique zero in the same closed interval, with endpoints divided in the reals. Closed declaration.",
+      "lean_statement_sha256": "333430cc19ca14402848953c5a471f5d9063829438c85a84fcd66476d0810a26"
+    },
+    {
+      "claim_id": "claim_41",
+      "informal_statement": "P_5* has exactly one real root in [0.715, 0.720].",
+      "lean_theorem": "SeymourSNC.P5_star_existsUnique_root",
+      "fidelity": "exact",
+      "justification": "The fifth-case polynomial has a unique zero in the same closed interval. The real quantifier and conjunction prevent an irrelevant zero elsewhere from interfering. Closed declaration.",
+      "lean_statement_sha256": "b30aba8344c924447e22fb2d44d842fbcacb5489ba2a759f30c2ffe70a50a2a1"
+    },
+    {
+      "claim_id": "claim_42",
+      "informal_statement": "For every i in {0, ..., 5}, (i - i) mod 6 is neither 1 nor 2.",
+      "lean_theorem": "SeymourSNC.D6_loopless",
+      "fidelity": "exact",
+      "nonvacuous_witness": "SeymourSNC.Sanity.D6_loopless_nonvacuous",
+      "justification": "For each residue in Fin 6 the offset from itself is zero modulo six and cannot equal 1 or 2. Witness: The vertex 0 belongs to Fin 6.",
+      "lean_statement_sha256": "569f43cc755a9c04b637611b79946409b1e37a787f411cb00dc8810c4a397339"
+    },
+    {
+      "claim_id": "claim_43",
+      "informal_statement": "There are no i, j in {0, ..., 5} with both (j - i) mod 6 and (i - j) mod 6 in {1, 2}.",
+      "lean_theorem": "SeymourSNC.D6_asymm",
+      "fidelity": "exact",
+      "nonvacuous_witness": "SeymourSNC.Sanity.D6_asymm_nonvacuous",
+      "justification": "Opposite offsets cannot both be 1 or 2 modulo six. The two apparent premises leading to False express exclusion of the reverse edge given a forward edge. One-sided forward-arc check only. The forward arc 0→1 exists.",
+      "lean_statement_sha256": "5a1dd72d3eec22027c98a2446dcfe0f8582fe343a7c64dade7df6d2d49bc9661"
+    },
+    {
+      "claim_id": "claim_44",
+      "informal_statement": "For all n, k and i in {0, ..., n - 1}, (i - i) mod n does not lie in {1, ..., k}.",
+      "lean_theorem": "SeymourSNC.CirculantConsec_loopless",
+      "fidelity": "exact",
+      "nonvacuous_witness": "SeymourSNC.Sanity.CirculantConsec_loopless_nonvacuous",
+      "justification": "No order condition is needed. A supplied i in Fin n ensures positive n, and its offset from itself is zero. For n = 0 there is no i. Witness: Take n = 1, k = 0, i = 0.",
+      "lean_statement_sha256": "7f856c248a9cb3f9b05156bd66af5babdb441b291c9f810e95142c708e64d348"
+    },
+    {
+      "claim_id": "claim_45",
+      "informal_statement": "If 2k + 1 ≤ n, there are no i, j in {0, ..., n - 1} with both (j - i) mod n and (i - j) mod n in {1, ..., k}.",
+      "lean_theorem": "SeymourSNC.CirculantConsec_asymm",
+      "fidelity": "exact",
+      "nonvacuous_witness": "SeymourSNC.Sanity.CirculantConsec_asymm_nonvacuous",
+      "justification": "Under 2k+1 ≤ n no pair of opposite offsets can both be between 1 and k. Addition of n before natural subtraction recovers modular difference even across the wraparound. One-sided forward-arc check only. Take n = 3, k = 1 and the forward arc 0→1.",
+      "lean_statement_sha256": "e1239400df36e2546e166d9622965913cb2dbe7ed0d0062efcf578da72e6257f"
+    },
+    {
+      "claim_id": "claim_46",
+      "informal_statement": "In the lexicographic blowup of an oriented graph Q by oriented graphs G_i, no two vertices dominate each other.",
+      "lean_theorem": "SeymourSNC.lexProd_asymm",
+      "fidelity": "exact",
+      "nonvacuous_witness": "SeymourSNC.Sanity.lexProd_asymm_nonvacuous",
+      "justification": "For sigma vertices, a cross-fibre arc comes from the base relation. Equal-fibre arcs use the same fibre relation after transport. In either case orientation excludes a reverse arc. The general relation also handles empty fibres. One-sided forward-arc check only. The triangle with singleton fibres has a cross-fibre forward arc over 0→1.",
+      "lean_statement_sha256": "6a45a35e0751a12f552cafe6616ae1ce7f58f380e0e247dd32eb44806fe4b1f5"
+    },
+    {
+      "claim_id": "claim_47",
+      "informal_statement": "In the blowup Q[TT_n] of an oriented graph Q, no two vertices dominate each other.",
+      "lean_theorem": "SeymourSNC.ttBlowup_asymm",
+      "fidelity": "exact",
+      "nonvacuous_witness": "SeymourSNC.Sanity.ttBlowup_asymm_nonvacuous",
+      "justification": "Opposite arcs are excluded across fibres by base asymmetry and within a fibre by strict order of positions. The construction lemma permits sizes zero because such fibres supply no endpoint. One-sided forward-arc check only. The triangle with unit sizes has a cross-fibre forward arc over 0→1.",
+      "lean_statement_sha256": "00bb2d63621667b10b0367a3eaaac96945995ae290fb3687a429e380c8b4eb5b"
+    },
+    {
+      "claim_id": "claim_48",
+      "informal_statement": "No vertex of R11 dominates itself.",
+      "lean_theorem": "SeymourSNC.R11Star_loopless",
+      "fidelity": "exact",
+      "nonvacuous_witness": "SeymourSNC.Sanity.R11Star_loopless_nonvacuous",
+      "justification": "At each of eleven labels the Boolean adjacency table returns false on the diagonal. Witness: The label 0 belongs to the eleven-vertex graph.",
+      "lean_statement_sha256": "c276ec2b527f7533dd02087a36d9a985fa95df52531c0e0e7e076ed513a1d944"
+    },
+    {
+      "claim_id": "claim_49",
+      "informal_statement": "No two vertices of R11 dominate each other.",
+      "lean_theorem": "SeymourSNC.R11Star_asymm",
+      "fidelity": "exact",
+      "nonvacuous_witness": "SeymourSNC.Sanity.R11Star_asymm_nonvacuous",
+      "justification": "No pair in the eleven-vertex table has both Boolean entries true. Starting from a forward arc the statement excludes its reverse. One-sided forward-arc check only. The table contains 0→1.",
+      "lean_statement_sha256": "c3f839f5c73219536ba4d77142496d090a511a2b8a980bca295a35a21bdff59b"
+    },
+    {
+      "claim_id": "claim_50",
+      "informal_statement": "No vertex of P6 dominates itself.",
+      "lean_theorem": "SeymourSNC.PisaNonTight6_loopless",
+      "fidelity": "exact",
+      "nonvacuous_witness": "SeymourSNC.Sanity.PisaNonTight6_loopless_nonvacuous",
+      "justification": "The explicit thirteen-arc relation has no diagonal entry at any of its six labels. Witness: The label 0 belongs to the six-vertex graph.",
+      "lean_statement_sha256": "92de56468b0b58f7261b9d831eff40d5da014234c0314a7b5f7a3b13262ec3d0"
+    },
+    {
+      "claim_id": "claim_51",
+      "informal_statement": "No two vertices of P6 dominate each other.",
+      "lean_theorem": "SeymourSNC.PisaNonTight6_asymm",
+      "fidelity": "exact",
+      "nonvacuous_witness": "SeymourSNC.Sanity.PisaNonTight6_asymm_nonvacuous",
+      "justification": "Each of the thirteen listed arcs excludes its reverse. The extra edge within the last pair goes only from 5 to 4. One-sided forward-arc check only. The table contains 0→4.",
+      "lean_statement_sha256": "7a6b1dc2e14845018eb43698186cfdfba3c28ebc6e543affbade1ab03915413b"
+    },
+    {
+      "claim_id": "claim_52",
+      "informal_statement": "For every i in {0, ..., 5}, bit i of the Q15 mask of i is 0.",
+      "lean_theorem": "SeymourSNC.dzitsoevOutMask_loop",
+      "fidelity": "exact",
+      "nonvacuous_witness": "SeymourSNC.Sanity.dzitsoevOutMask_loop_nonvacuous",
+      "justification": "The six masks are 50,56,11,17,36,12 in that order. Testing each row's own bit returns false. Witness: The label 0 indexes the first mask.",
+      "lean_statement_sha256": "6b972ebb27ba2d142aa221a3afcc1f2349e2c459dfd7184dcc87d86e5ce7ca27"
+    },
+    {
+      "claim_id": "claim_53",
+      "informal_statement": "For all distinct i, j in {0, ..., 5}, bit j of the Q15 mask of i is set exactly when bit i of the Q15 mask of j is not set.",
+      "lean_theorem": "SeymourSNC.dzitsoevOutMask_tour",
+      "fidelity": "exact",
+      "nonvacuous_witness": "SeymourSNC.Sanity.dzitsoevOutMask_tour_nonvacuous",
+      "justification": "For each distinct pair, the forward bit is the Boolean complement of the reverse bit. This requires exactly one direction, including when the forward bit is false. Witness: The indices 0 and 1 are distinct.",
+      "lean_statement_sha256": "21eec8fe74ff34b7a23ead62e1620d1e8187b2d5d85cc69696809fd88b489dc8"
+    }
+  ],
+  "footgun_signoffs": [
+    {
+      "kind": "modulo_operator",
+      "declaration": "SeymourSNC.CirculantConsec",
+      "justification": "A supplied vertex i in Fin n implies n > 0. The remainder selects the representative in 0 through n−1. On the diagonal it is zero, and when n = 0 there is no vertex to test."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "SeymourSNC.CirculantConsec",
+      "justification": "Each endpoint is a natural representative below n. Adding n before subtracting the source makes the minuend at least the subtrahend, including for a reverse displacement. The remainder then gives the intended residue."
+    },
+    {
+      "kind": "modulo_operator",
+      "declaration": "SeymourSNC.CirculantConsec_asymm",
+      "justification": "A supplied vertex i in Fin n implies n > 0. The remainder selects the representative in 0 through n−1. On the diagonal it is zero, and when n = 0 there is no vertex to test."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "SeymourSNC.CirculantConsec_asymm",
+      "justification": "Each endpoint is a natural representative below n. Adding n before subtracting the source makes the minuend at least the subtrahend, including for a reverse displacement. The remainder then gives the intended residue."
+    },
+    {
+      "kind": "modulo_operator",
+      "declaration": "SeymourSNC.CirculantConsec_loopless",
+      "justification": "A supplied vertex i in Fin n implies n > 0. The remainder selects the representative in 0 through n−1. On the diagonal it is zero, and when n = 0 there is no vertex to test."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "SeymourSNC.CirculantConsec_loopless",
+      "justification": "Each endpoint is a natural representative below n. Adding n before subtracting the source makes the minuend at least the subtrahend, including for a reverse displacement. The remainder then gives the intended residue."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "SeymourSNC.CirculantGraph",
+      "justification": "The operands of v−u have type ZMod n. This is cyclic group subtraction, so a negative integer displacement wraps correctly. The decidable relation tests membership in the same connection set."
+    },
+    {
+      "kind": "modulo_operator",
+      "declaration": "SeymourSNC.D6",
+      "justification": "The fixed modulus six is positive. Reduction selects the forward cyclic displacement in 0 through 5, including zero on the diagonal."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "SeymourSNC.D6",
+      "justification": "Each endpoint is a natural representative below 6. Adding 6 before subtracting the source makes the minuend at least the subtrahend, including for a reverse displacement. The remainder then gives the intended residue."
+    },
+    {
+      "kind": "modulo_operator",
+      "declaration": "SeymourSNC.D6_asymm",
+      "justification": "The fixed modulus six is positive. Reduction selects the forward cyclic displacement in 0 through 5, including zero on the diagonal."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "SeymourSNC.D6_asymm",
+      "justification": "Each endpoint is a natural representative below 6. Adding 6 before subtracting the source makes the minuend at least the subtrahend, including for a reverse displacement. The remainder then gives the intended residue."
+    },
+    {
+      "kind": "modulo_operator",
+      "declaration": "SeymourSNC.D6_loopless",
+      "justification": "The fixed modulus six is positive. Reduction selects the forward cyclic displacement in 0 through 5, including zero on the diagonal."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "SeymourSNC.D6_loopless",
+      "justification": "Each endpoint is a natural representative below 6. Adding 6 before subtracting the source makes the minuend at least the subtrahend, including for a reverse displacement. The remainder then gives the intended residue."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "SeymourSNC.Lemma22VecQ.toReal",
+      "justification": "The rational vector has eleven rational fields. Its conversion embeds every field in the same position into the reals. It is defined and injective on the entire vector domain."
+    },
+    {
+      "kind": "shadows_library_name",
+      "declaration": "SeymourSNC.OrientedGraph.IsRegular",
+      "justification": "The qualified oriented-graph predicate expands to out-degree = k and in-degree = k at each vertex. This is precisely the regularity used throughout the ledger."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "SeymourSNC.P3_star_existsUnique_root",
+      "justification": "Both endpoints of the closed interval are real quotients by 1000. They equal 0.715 and 0.720 exactly, with no rounding."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "SeymourSNC.P4_star_existsUnique_root",
+      "justification": "Both endpoints of the closed interval are real quotients by 1000. They equal 0.715 and 0.720 exactly, with no rounding."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "SeymourSNC.P5_star_existsUnique_root",
+      "justification": "Both endpoints of the closed interval are real quotients by 1000. They equal 0.715 and 0.720 exactly, with no rounding."
+    },
+    {
+      "kind": "modulo_operator",
+      "declaration": "SeymourSNC.circulantConsecDecidableRel",
+      "justification": "A supplied vertex i in Fin n implies n > 0. The remainder selects the representative in 0 through n−1. On the diagonal it is zero, and when n = 0 there is no vertex to test."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "SeymourSNC.circulantConsecDecidableRel",
+      "justification": "Each endpoint is a natural representative below n. Adding n before subtracting the source makes the minuend at least the subtrahend, including for a reverse displacement. The remainder then gives the intended residue."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "SeymourSNC.circulantGraphDecidableRel",
+      "justification": "The operands of v−u have type ZMod n. This is cyclic group subtraction, so a negative integer displacement wraps correctly. The decidable relation tests membership in the same connection set."
+    },
+    {
+      "kind": "modulo_operator",
+      "declaration": "SeymourSNC.circulant_consec_blowup_period_gcd_iff",
+      "justification": "The shift by gcd(n,k) wraps into Fin n. The inequality 2k+1 ≤ n gives positive n and the remainder implements exactly the stated period."
+    },
+    {
+      "kind": "modulo_operator",
+      "declaration": "SeymourSNC.d6DecidableRel",
+      "justification": "The fixed modulus six is positive. Reduction selects the forward cyclic displacement in 0 through 5, including zero on the diagonal."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "SeymourSNC.d6DecidableRel",
+      "justification": "Each endpoint is a natural representative below 6. Adding 6 before subtracting the source makes the minuend at least the subtrahend, including for a reverse displacement. The remainder then gives the intended residue."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "SeymourSNC.dual_perturbations_of_unique_seymour",
+      "justification": "The conclusion requires slack s ≥ 1 as its first conjunct. Thus either rational quotient whose ceiling appears has nonzero denominator in every satisfying conclusion. Its signed numerator is computed after casting."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "SeymourSNC.dual_perturbations_of_unique_seymour",
+      "justification": "The sole natural difference is slack at v₀. Its Seymour premise gives second out-degree ≥ out-degree. The other degree differences take place over rationals and the intersection differences over integers."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "SeymourSNC.evalLemma22F",
+      "justification": "Division by the real number 2 gives the exact half in the stated objective. Its denominator is nonzero independently of all inputs."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "SeymourSNC.evalMFreeF",
+      "justification": "Division by the real number 2 gives the exact half in the stated objective. Its denominator is nonzero independently of all inputs."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "SeymourSNC.gamma3Star",
+      "justification": "Both endpoints of the closed interval are real quotients by 1000. They equal 0.715 and 0.720 exactly, with no rounding."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "SeymourSNC.gamma3Star",
+      "justification": "gamma3Star selects a root from the corresponding existence-and-uniqueness theorem for the closed isolating interval. The witness exists and uniqueness fixes its value there."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "SeymourSNC.gamma4Star",
+      "justification": "Both endpoints of the closed interval are real quotients by 1000. They equal 0.715 and 0.720 exactly, with no rounding."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "SeymourSNC.gamma4Star",
+      "justification": "gamma4Star selects a root from the corresponding existence-and-uniqueness theorem for the closed isolating interval. The witness exists and uniqueness fixes its value there."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "SeymourSNC.gamma5Star",
+      "justification": "Both endpoints of the closed interval are real quotients by 1000. They equal 0.715 and 0.720 exactly, with no rounding."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "SeymourSNC.gamma5Star",
+      "justification": "gamma5Star selects a root from the corresponding existence-and-uniqueness theorem for the closed isolating interval. The witness exists and uniqueness fixes its value there."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "SeymourSNC.gammaHP",
+      "justification": "gammaHP selects a root from the corresponding existence-and-uniqueness theorem for the closed isolating interval. The witness exists and uniqueness fixes its value there."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "SeymourSNC.hpInvPoly",
+      "justification": "The polynomial coefficients use real division with fixed positive denominators 2, 4. Every coefficient is defined at every input."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "SeymourSNC.hp_primal_barrier_rational",
+      "justification": "The rational vector has eleven rational fields. Its conversion embeds every field in the same position into the reals. It is defined and injective on the entire vector domain."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "SeymourSNC.m3InvPoly",
+      "justification": "The polynomial coefficients use real division with fixed positive denominators 6690, 49729, 745935, 2237805, 11189025, 22378050. Every coefficient is defined at every input."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "SeymourSNC.m3_sos_nonpos",
+      "justification": "The parameter 1/14 uses real division by a positive integer. With positive K and 0 < α < 2 the derived denominator 1+Kα(2−α) is positive."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "SeymourSNC.m4InvPoly",
+      "justification": "The polynomial coefficients use real division with fixed positive denominators 13014, 522729, 4704561, 42341049, 84682098, 169364196. Every coefficient is defined at every input."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "SeymourSNC.m4_sos_nonpos",
+      "justification": "The parameter 1/25 uses real division by a positive integer. With positive K and 0 < α < 2 the derived denominator 1+Kα(2−α) is positive."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "SeymourSNC.m5InvPoly",
+      "justification": "The polynomial coefficients use real division with fixed positive denominators 117234, 4713241, 42419169, 528608106, 3435952689, 6871905378, 13743810756. Every coefficient is defined at every input."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "SeymourSNC.m5_sos_nonpos",
+      "justification": "The parameter 2/75 uses real division by a positive integer. With positive K and 0 < α < 2 the derived denominator 1+Kα(2−α) is positive."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "SeymourSNC.paper_thm_mfree",
+      "justification": "The four constants divide in the reals by 10000, 500, 2500 and 5000. The degree factors also embed into the reals, preserving the fractional inequalities."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "SeymourSNC.regular_tournament_matching_lower_bound",
+      "justification": "Natural division by 3 implements the required floor of (2k+4)/3. The outer minimum caps the size at the number of available out-neighbors."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "SeymourSNC.unitPerturbWeight",
+      "justification": "At the distinguished vertex, 3/2 is rational division. The resulting weight exceeds one by exactly one half."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "SeymourSNC.wParam",
+      "justification": "On unrestricted real arguments the denominator can vanish at K = −1, α = 1. The four compared substitutions have denominators 1, 223/196, 723/625 and 2171/1875, respectively. Each quotient and every derived θ in these statements therefore has its ordinary real value."
+    }
+  ],
+  "external_hypotheses": [],
+  "open_problems": [
+    {
+      "lean_def": "SeymourSNC.SinkFreeSecondSeymourVertex",
+      "source_quote": "Two Seymour vertices: in every finite sink-free oriented graph D, for every vertex v0 there is a Seymour vertex of D other than v0.",
+      "lean_statement_sha256": "a577d60c9122c38a1948ebf1eb7eacea4a72a5ceb7365facd73ddb6df1e122c0",
+      "open_citation": "Havet and Thomassé, Median orders of tournaments: a tool for the second neighborhood problem and Sumner’s conjecture (2000), tournament case. Claims Ledger, Open Problems, records the open general sink-free question."
+    },
+    {
+      "lean_def": "SeymourSNC.WeightedSinkFreeSecondSeymourVertex",
+      "source_quote": "Two Seymour vertices under weighted SNC: in every finite sink-free oriented graph D that satisfies the weighted second neighborhood property for every positive rational weight, for every Seymour vertex v0 there is a Seymour vertex of D other than v0.",
+      "lean_statement_sha256": "bc70cbbc3a41f9a449c381d56eb67941d2cd736296b13e662bdcaeb3c63ebd53",
+      "open_citation": "Claims Ledger, Open Problems, paragraphs 1 and 3, registers the all-positive-rational-weights specialization. Havet and Thomassé, Median orders of tournaments (2000), supplies the tournament boundary case. The ledger is the source for the status of this precise specialization."
+    }
+  ],
+  "scope": "All 54 compared declarations in Challenge.lean match the informal claim ledger (10 main, 28 supporting, 16 construction). Sanity.lean accounts for 33 premise/domain witnesses, 6 one-sided asymmetry checks, 13 closed declarations, and 2 conditional equivalences (33 + 6 + 13 + 2 = 54). The 33 establish jointly satisfiable premises or inhabited domains. The six checks for D6_asymm, CirculantConsec_asymm, lexProd_asymm, ttBlowup_asymm, R11Star_asymm, PisaNonTight6_asymm exhibit only a forward arc. The two opposing arcs cannot coexist. Closed declarations have zero outer binders. Each conditional equivalence identifies satisfiability of the premises with failure of its registered open proposition. Forcing requires only that every Seymour vertex equal v₀. Dual perturbations also requires v₀ to be Seymour and weighted SNC for every positive rational weight. There are 83 paired positive and negative definition tests and 47 distinct signoffs (43 kernel flags and 4 additional static flags).",
+  "out_of_scope_note": "The two open propositions SinkFreeSecondSeymourVertex and WeightedSinkFreeSecondSeymourVertex are stated only as Prop definitions and are neither proved nor refuted. The Open Problems prose citing Havet and Thomasse's median-order theorem and noting open status is not formalized in Challenge.lean. Additional manuscript content in the companion manuscript outside the informal claim ledger (12-digit root enclosures, comparisons against Liang-Xu and Seacrest bounds, labeled Pisa vs strongly connected tight counts, Max-Slack tables, and ordinary-Seymour vertex counts of the 36-vertex witnesses) lies outside the frozen Spec.",
+  "shipped_source_files": 29
+}

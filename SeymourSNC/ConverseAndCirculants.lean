@@ -13,7 +13,7 @@ import Mathlib.Tactic
 /-!
 # Distance-2 Reciprocity, Dense Regular Converse-Invariance, and Period-3 Circulant Rigidity
 
-Formalizes Prong 2 (Converse Symmetry) of Pod 29 (`seymour-second-neighborhood`):
+Formalizes Prong 2 (Converse Symmetry) of the companion paper (`seymour-second-neighborhood`):
 
 - **Proposition 2.1 (`sum_secondInDeg_eq_sum_secondOutDeg`, `sum_converse_deficit_eq_zero`,
   `converse_seymourTight_iff_le`, `converse_seymourTight_iff_ge`):**

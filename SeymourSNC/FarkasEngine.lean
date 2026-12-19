@@ -18,7 +18,7 @@ import SeymourSNC.StrongSeymourAndZeroSlack
 /-!
 # Blowup Hall Equivalence, Pure-`Nat` Unbounded Farkas Checker, and Orbit-Stabilizer Completeness
 
-General pure-kernel verification engine for Theorem 2.5 of Pod 29 (`seymour-second-neighborhood`):
+General pure-kernel verification engine for Theorem 2.5 of the companion paper (`seymour-second-neighborhood`):
 
 1. **Blowup Constructions & Exact Hall Equivalence (`emptyBlowup`, `ttBlowup`):**
    Proves for EVERY finite oriented graph `Q` and EVERY positive weight vector `n : I → ℕ` that
@@ -92,7 +92,8 @@ instance ttBlowupDecidableRel [DecidableEq I] (Q : OrientedGraph I) [DecidableRe
 variable [Fintype I] [DecidableEq I]
 
 /-- A vertex `i ∈ V(Q)` has a weighted blowup Hall violation at weights `n` if some nonempty
-`S ⊆ N_Q^+(i)` has strictly more total weight than its second-out-neighborhood in `Q`. -/
+`S ⊆ N_Q^+(i)` has strictly more total weight than the set of vertices in `N_Q^{++}(i)`
+that receive an arc from at least one vertex of `S`. -/
 def HasBlowupHallViolation (Q : OrientedGraph I) [DecidableRel Q.adj] (n : I → ℕ) (i : I) : Prop :=
   ∃ S : Finset I, S ⊆ Q.outNbr i ∧ S.Nonempty ∧
     ∑ w ∈ S.biUnion (fun u => Q.outNbr u ∩ Q.secondOutNbr i), n w < ∑ u ∈ S, n u

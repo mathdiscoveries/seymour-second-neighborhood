@@ -9,12 +9,11 @@ public import Mathlib.Analysis.Calculus.Deriv.Pow
 public import Mathlib.Topology.Order.IntermediateValue
 
 import Mathlib.Tactic
-import SeymourSNC.ConverseAndCirculants
 
 /-!
-# Huang–Peng 10-Monomial Quotient SOS Barrier & Exact $m$-Free Degree-8 LP Thresholds
+# Huang–Peng 10-Monomial Quotient SOS Barrier & Exact Certificates for the Fixed $m$-Free Degree-8 LP Ansatz
 
-Formalizes Prong 1 (Theorems 1.1 & 1.2) of Pod 29 (`seymour-second-neighborhood`):
+Formalizes Prong 1 (Theorems 1.1 & 1.2) of the companion paper (`seymour-second-neighborhood`):
 
 - **Theorem 1.1(1) (`P_HP_existsUnique_root`, `hp_10monomial_sos_identity`, `hp_sos_signs`,
   `hp_sos_nonpos`):**
@@ -188,11 +187,11 @@ theorem evalMFreeF_zero (x : Lemma22Vec) (w : ℝ) :
     evalMFreeF 0 0 x w = evalLemma22F x w := by
   unfold evalMFreeF; ring
 
-/-- Optimal LP weight $w_K(\gamma) = \frac{2\gamma^3 + \gamma^2 + 2 K \alpha \gamma}{1 + K \alpha (2 - \alpha)}$. -/
+/-- LP weight of the fixed ansatz, $w_K(\gamma) = \frac{2\gamma^3 + \gamma^2 + 2 K \alpha \gamma}{1 + K \alpha (2 - \alpha)}$. -/
 def wParam (K α γ : ℝ) : ℝ :=
   (2 * γ ^ 3 + γ ^ 2 + 2 * K * α * γ) / (1 + K * α * (2 - α))
 
-/-- Optimal LP auxiliary parameter $\theta_K(\gamma) = 2 + 2 K \alpha + 2\gamma + 2\gamma^2 - 2(1 + K\alpha) w_K(\gamma)$. -/
+/-- LP auxiliary parameter of the fixed ansatz, $\theta_K(\gamma) = 2 + 2 K \alpha + 2\gamma + 2\gamma^2 - 2(1 + K\alpha) w_K(\gamma)$. -/
 def thetaParam (K α γ : ℝ) : ℝ :=
   2 + 2 * K * α + 2 * γ + 2 * γ ^ 2 - 2 * (1 + K * α) * wParam K α γ
 
@@ -1222,11 +1221,17 @@ theorem hp_primal_barrier_rational {μ w : ℚ}
     rw [hF0_cast]
     linarith only [h1, h2, hmul, ha1, ha2, hε_pos]
 
-/-! ## Section 5: Theorem 1.2 — Exact $m$-Free Degree-8 LP/SOS Thresholds & $m = 6$ Crossover -/
+/-! ## Section 5: Theorem 1.2 — Exact Algebraic Certificates for the Fixed $m$-Free Degree-8 LP/SOS Ansatz & $m = 6$ Crossover
+
+These certify unique algebraic roots and reduced-cone non-positivity at the specified parameter
+choices; they do not prove optimality over the relaxation's admissible parameters
+(`MaxLeanMFree.lean` certifies stronger numerical bounds with different parameter choices). -/
 
 /-- **Theorem 1.2 Step 2 (Internal Out-Degree Concentration in $D[X_{11}]$):**
-If $v \in X_1 = N^+(u)$ minimizes $w |N^+(y) \cap X_1| + |N^+(y) \cap X_2|$ over $X_1$,
-then every $y \in X_{11} = N^+(u) \cap N^+(v)$ satisfies
+For any positive real weight $w > 0$ and vertices $u, v$, if
+$w |N^+(v) \cap X_1| + |N^+(v) \cap X_2| \le w |N^+(y) \cap X_1| + |N^+(y) \cap X_2|$
+for every $y \in X_1 = N^+(u)$ (where $X_2 = N^{++}(u)$),
+then every $y \in X_{11} = X_1 \cap N^+(v)$ satisfies
 $w \cdot |N^+(y) \cap X_{11}| \ge w(|X_{11}| - |X_{12}|) - |X_{22}|$. -/
 theorem internal_outDeg_concentration_X11 {V : Type*} [Fintype V] [DecidableEq V]
     (D : OrientedGraph V) [DecidableRel D.adj] (u v : V)

@@ -1,0 +1,1869 @@
+{
+  "definitions": [
+    {
+      "kind": "def",
+      "name": "SeymourSNC.CirculantConsec",
+      "type": "(n k : ℕ) → 2 * k + 1 ≤ n → SeymourSNC.OrientedGraph (Fin n)",
+      "value": "fun (n k : ℕ) (h : 2 * k + 1 ≤ n) =>\n  {\n    adj := fun (i j : Fin n) =>\n      have d := (↑j + n - ↑i) % n;\n      1 ≤ d ∧ d ≤ k,\n    loopless := ⋯, asymm := ⋯ }",
+      "value_typed": "fun (n k : ℕ) (h : 2 * k + 1 ≤ n) =>\n  {\n    adj := fun (i j : Fin n) =>\n      have d := ((↑j : ℕ) + n - (↑i : ℕ)) % n;\n      1 ≤ d ∧ d ≤ k,\n    loopless := ⋯, asymm := ⋯ }"
+    },
+    {
+      "equations": [
+        {
+          "name": "SeymourSNC.CirculantGraph.eq_1",
+          "statement": "∀ {n : ℕ} [inst : NeZero n] (S : Finset (ZMod n)) (h0 : 0 ∉ S) (hasymm : ∀ s ∈ S, -s ∉ S), SeymourSNC.CirculantGraph S h0 hasymm = { adj := fun (u v : ZMod n) => v - u ∈ S, loopless := ⋯, asymm := ⋯ }"
+        }
+      ],
+      "kind": "def",
+      "name": "SeymourSNC.CirculantGraph",
+      "type": "{n : ℕ} → [NeZero n] → (S : Finset (ZMod n)) → 0 ∉ S → (∀ s ∈ S, -s ∉ S) → SeymourSNC.OrientedGraph (ZMod n)",
+      "value": "fun {n : ℕ} [NeZero n] (S : Finset (ZMod n)) (h0 : 0 ∉ S) (hasymm : ∀ s ∈ S, -s ∉ S) =>\n  { adj := fun (u v : ZMod n) => v - u ∈ S, loopless := ⋯, asymm := ⋯ }"
+    },
+    {
+      "kind": "def",
+      "name": "SeymourSNC.CirculantTournamentConnSet",
+      "type": "(n : ℕ) → [NeZero n] → Type",
+      "value": "fun (n : ℕ) [NeZero n] => { S : Finset (ZMod n) // SeymourSNC.IsCirculantTournamentConnSet n S }"
+    },
+    {
+      "kind": "def",
+      "name": "SeymourSNC.D6",
+      "type": "SeymourSNC.OrientedGraph (Fin 6)",
+      "value": "{\n  adj := fun (i j : Fin 6) =>\n    have d := (↑j + 6 - ↑i) % 6;\n    d = 1 ∨ d = 2,\n  loopless := SeymourSNC.D6_loopless, asymm := ⋯ }",
+      "value_typed": "{\n  adj := fun (i j : Fin 6) =>\n    have d := ((↑j : ℕ) + 6 - (↑i : ℕ)) % 6;\n    d = 1 ∨ d = 2,\n  loopless := SeymourSNC.D6_loopless, asymm := ⋯ }"
+    },
+    {
+      "kind": "def",
+      "name": "SeymourSNC.DzitsoevQ",
+      "type": "SeymourSNC.OrientedGraph (Fin 6)",
+      "value": "SeymourSNC.dzitsoevTourMask.toOrientedGraph"
+    },
+    {
+      "kind": "def",
+      "name": "SeymourSNC.EulerTightClasses",
+      "type": "ℕ → Type",
+      "value": "fun (n : ℕ) => Quotient (SeymourSNC.eulerTightSetoid n)"
+    },
+    {
+      "kind": "def",
+      "name": "SeymourSNC.EulerTightMatrix",
+      "type": "ℕ → Type",
+      "value": "fun (n : ℕ) => { M : SeymourSNC.OrientedMatrix n // M.toOrientedGraph.IsEulerian ∧ M.toOrientedGraph.IsSeymourTight }"
+    },
+    {
+      "kind": "def",
+      "name": "SeymourSNC.HasBlowupHallViolation",
+      "type": "{I : Type u_1} →\n  [Fintype I] → [DecidableEq I] → (Q : SeymourSNC.OrientedGraph I) → [DecidableRel Q.adj] → (I → ℕ) → I → Prop",
+      "value": "fun {I : Type u_1} [Fintype I] [DecidableEq I] (Q : SeymourSNC.OrientedGraph I) [DecidableRel Q.adj] (n : I → ℕ)\n    (i : I) =>\n  ∃ S ⊆ Q.outNbr i, S.Nonempty ∧ ∑ w ∈ S.biUnion fun (u : I) => Q.outNbr u ∩ Q.secondOutNbr i, n w < ∑ u ∈ S, n u"
+    },
+    {
+      "kind": "def",
+      "name": "SeymourSNC.HasWeightedSNC",
+      "type": "{V : Type u_1} →\n  [Fintype V] → [DecidableEq V] → (D : SeymourSNC.OrientedGraph V) → [DecidableRel D.adj] → (V → ℚ) → Prop",
+      "value": "fun {V : Type u_1} [Fintype V] [DecidableEq V] (D : SeymourSNC.OrientedGraph V) [DecidableRel D.adj] (η : V → ℚ) =>\n  ∃ (v : V), ∑ u ∈ D.outNbr v, η u ≤ ∑ w ∈ D.secondOutNbr v, η w"
+    },
+    {
+      "kind": "def",
+      "name": "SeymourSNC.IsCirculantTournamentConnSet",
+      "type": "(n : ℕ) → [NeZero n] → Finset (ZMod n) → Prop",
+      "value": "fun (n : ℕ) [NeZero n] (S : Finset (ZMod n)) => 0 ∉ S ∧ (∀ s ∈ S, -s ∉ S) ∧ ∀ (s : ZMod n), s ≠ 0 → s ∈ S ∨ -s ∈ S"
+    },
+    {
+      "kind": "def",
+      "name": "SeymourSNC.IsLemma22Feasible",
+      "type": "SeymourSNC.Lemma22Vec → ℝ → ℝ → Prop",
+      "value": "fun (x : SeymourSNC.Lemma22Vec) (μ w : ℝ) =>\n  0 < x.x11 ∧\n    0 ≤ x.x12 ∧\n      0 ≤ x.x13 ∧\n        0 ≤ x.x14 ∧\n          0 ≤ x.x21 ∧\n            0 ≤ x.x22 ∧\n              0 ≤ x.x23 ∧\n                0 ≤ x.x24 ∧\n                  0 ≤ x.x32 ∧\n                    0 ≤ x.x33 ∧\n                      0 ≤ x.x34 ∧\n                        x.d2 < μ * x.d1 ∧\n                          x.d3 < μ ^ 2 * x.d1 ∧\n                            x.x12 + x.x22 + x.x32 < μ * (x.x11 + x.x21) ∧\n                              x.x12 + x.x13 + x.x14 ≤ x.x21 ∧ 0 < SeymourSNC.evalLemma22F x w"
+    },
+    {
+      "kind": "def",
+      "name": "SeymourSNC.IsOrientedMatrix",
+      "type": "{n : ℕ} → (Fin n → Fin n → Bool) → Prop",
+      "value": "fun {n : ℕ} (M : Fin n → Fin n → Bool) => (∀ (u : Fin n), M u u = false) ∧ ∀ (u v : Fin n), M u v = true → M v u = false"
+    },
+    {
+      "constructors": [
+        {
+          "arguments": [
+            {
+              "binder": "explicit",
+              "name": "x11",
+              "type": "ℝ"
+            },
+            {
+              "binder": "explicit",
+              "name": "x12",
+              "type": "ℝ"
+            },
+            {
+              "binder": "explicit",
+              "name": "x13",
+              "type": "ℝ"
+            },
+            {
+              "binder": "explicit",
+              "name": "x14",
+              "type": "ℝ"
+            },
+            {
+              "binder": "explicit",
+              "name": "x21",
+              "type": "ℝ"
+            },
+            {
+              "binder": "explicit",
+              "name": "x22",
+              "type": "ℝ"
+            },
+            {
+              "binder": "explicit",
+              "name": "x23",
+              "type": "ℝ"
+            },
+            {
+              "binder": "explicit",
+              "name": "x24",
+              "type": "ℝ"
+            },
+            {
+              "binder": "explicit",
+              "name": "x32",
+              "type": "ℝ"
+            },
+            {
+              "binder": "explicit",
+              "name": "x33",
+              "type": "ℝ"
+            },
+            {
+              "binder": "explicit",
+              "name": "x34",
+              "type": "ℝ"
+            }
+          ],
+          "name": "SeymourSNC.Lemma22Vec.mk",
+          "type": "ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → SeymourSNC.Lemma22Vec"
+        }
+      ],
+      "fields": [
+        {
+          "binder": "explicit",
+          "name": "x11",
+          "projection": "SeymourSNC.Lemma22Vec.x11",
+          "type": "ℝ"
+        },
+        {
+          "binder": "explicit",
+          "name": "x12",
+          "projection": "SeymourSNC.Lemma22Vec.x12",
+          "type": "ℝ"
+        },
+        {
+          "binder": "explicit",
+          "name": "x13",
+          "projection": "SeymourSNC.Lemma22Vec.x13",
+          "type": "ℝ"
+        },
+        {
+          "binder": "explicit",
+          "name": "x14",
+          "projection": "SeymourSNC.Lemma22Vec.x14",
+          "type": "ℝ"
+        },
+        {
+          "binder": "explicit",
+          "name": "x21",
+          "projection": "SeymourSNC.Lemma22Vec.x21",
+          "type": "ℝ"
+        },
+        {
+          "binder": "explicit",
+          "name": "x22",
+          "projection": "SeymourSNC.Lemma22Vec.x22",
+          "type": "ℝ"
+        },
+        {
+          "binder": "explicit",
+          "name": "x23",
+          "projection": "SeymourSNC.Lemma22Vec.x23",
+          "type": "ℝ"
+        },
+        {
+          "binder": "explicit",
+          "name": "x24",
+          "projection": "SeymourSNC.Lemma22Vec.x24",
+          "type": "ℝ"
+        },
+        {
+          "binder": "explicit",
+          "name": "x32",
+          "projection": "SeymourSNC.Lemma22Vec.x32",
+          "type": "ℝ"
+        },
+        {
+          "binder": "explicit",
+          "name": "x33",
+          "projection": "SeymourSNC.Lemma22Vec.x33",
+          "type": "ℝ"
+        },
+        {
+          "binder": "explicit",
+          "name": "x34",
+          "projection": "SeymourSNC.Lemma22Vec.x34",
+          "type": "ℝ"
+        }
+      ],
+      "kind": "structure",
+      "name": "SeymourSNC.Lemma22Vec",
+      "type": "Type"
+    },
+    {
+      "kind": "def",
+      "name": "SeymourSNC.Lemma22Vec.d1",
+      "type": "SeymourSNC.Lemma22Vec → ℝ",
+      "value": "fun (x : SeymourSNC.Lemma22Vec) => x.x11 + x.x12 + x.x13 + x.x14"
+    },
+    {
+      "kind": "def",
+      "name": "SeymourSNC.Lemma22Vec.d2",
+      "type": "SeymourSNC.Lemma22Vec → ℝ",
+      "value": "fun (x : SeymourSNC.Lemma22Vec) => x.x21 + x.x22 + x.x23 + x.x24"
+    },
+    {
+      "kind": "def",
+      "name": "SeymourSNC.Lemma22Vec.d3",
+      "type": "SeymourSNC.Lemma22Vec → ℝ",
+      "value": "fun (x : SeymourSNC.Lemma22Vec) => x.x32 + x.x33 + x.x34"
+    },
+    {
+      "constructors": [
+        {
+          "arguments": [
+            {
+              "binder": "explicit",
+              "name": "x11",
+              "type": "ℚ"
+            },
+            {
+              "binder": "explicit",
+              "name": "x12",
+              "type": "ℚ"
+            },
+            {
+              "binder": "explicit",
+              "name": "x13",
+              "type": "ℚ"
+            },
+            {
+              "binder": "explicit",
+              "name": "x14",
+              "type": "ℚ"
+            },
+            {
+              "binder": "explicit",
+              "name": "x21",
+              "type": "ℚ"
+            },
+            {
+              "binder": "explicit",
+              "name": "x22",
+              "type": "ℚ"
+            },
+            {
+              "binder": "explicit",
+              "name": "x23",
+              "type": "ℚ"
+            },
+            {
+              "binder": "explicit",
+              "name": "x24",
+              "type": "ℚ"
+            },
+            {
+              "binder": "explicit",
+              "name": "x32",
+              "type": "ℚ"
+            },
+            {
+              "binder": "explicit",
+              "name": "x33",
+              "type": "ℚ"
+            },
+            {
+              "binder": "explicit",
+              "name": "x34",
+              "type": "ℚ"
+            }
+          ],
+          "name": "SeymourSNC.Lemma22VecQ.mk",
+          "type": "ℚ → ℚ → ℚ → ℚ → ℚ → ℚ → ℚ → ℚ → ℚ → ℚ → ℚ → SeymourSNC.Lemma22VecQ"
+        }
+      ],
+      "fields": [
+        {
+          "binder": "explicit",
+          "name": "x11",
+          "projection": "SeymourSNC.Lemma22VecQ.x11",
+          "type": "ℚ"
+        },
+        {
+          "binder": "explicit",
+          "name": "x12",
+          "projection": "SeymourSNC.Lemma22VecQ.x12",
+          "type": "ℚ"
+        },
+        {
+          "binder": "explicit",
+          "name": "x13",
+          "projection": "SeymourSNC.Lemma22VecQ.x13",
+          "type": "ℚ"
+        },
+        {
+          "binder": "explicit",
+          "name": "x14",
+          "projection": "SeymourSNC.Lemma22VecQ.x14",
+          "type": "ℚ"
+        },
+        {
+          "binder": "explicit",
+          "name": "x21",
+          "projection": "SeymourSNC.Lemma22VecQ.x21",
+          "type": "ℚ"
+        },
+        {
+          "binder": "explicit",
+          "name": "x22",
+          "projection": "SeymourSNC.Lemma22VecQ.x22",
+          "type": "ℚ"
+        },
+        {
+          "binder": "explicit",
+          "name": "x23",
+          "projection": "SeymourSNC.Lemma22VecQ.x23",
+          "type": "ℚ"
+        },
+        {
+          "binder": "explicit",
+          "name": "x24",
+          "projection": "SeymourSNC.Lemma22VecQ.x24",
+          "type": "ℚ"
+        },
+        {
+          "binder": "explicit",
+          "name": "x32",
+          "projection": "SeymourSNC.Lemma22VecQ.x32",
+          "type": "ℚ"
+        },
+        {
+          "binder": "explicit",
+          "name": "x33",
+          "projection": "SeymourSNC.Lemma22VecQ.x33",
+          "type": "ℚ"
+        },
+        {
+          "binder": "explicit",
+          "name": "x34",
+          "projection": "SeymourSNC.Lemma22VecQ.x34",
+          "type": "ℚ"
+        }
+      ],
+      "kind": "structure",
+      "name": "SeymourSNC.Lemma22VecQ",
+      "type": "Type"
+    },
+    {
+      "cast_targets": [
+        "Rat.cast : ℚ → ℝ"
+      ],
+      "kind": "def",
+      "name": "SeymourSNC.Lemma22VecQ.toReal",
+      "type": "SeymourSNC.Lemma22VecQ → SeymourSNC.Lemma22Vec",
+      "value": "fun (x : SeymourSNC.Lemma22VecQ) =>\n  { x11 := ↑x.x11, x12 := ↑x.x12, x13 := ↑x.x13, x14 := ↑x.x14, x21 := ↑x.x21, x22 := ↑x.x22, x23 := ↑x.x23,\n    x24 := ↑x.x24, x32 := ↑x.x32, x33 := ↑x.x33, x34 := ↑x.x34 }",
+      "value_typed": "fun (x : SeymourSNC.Lemma22VecQ) =>\n  { x11 := (↑x.x11 : ℝ), x12 := (↑x.x12 : ℝ), x13 := (↑x.x13 : ℝ), x14 := (↑x.x14 : ℝ), x21 := (↑x.x21 : ℝ),\n    x22 := (↑x.x22 : ℝ), x23 := (↑x.x23 : ℝ), x24 := (↑x.x24 : ℝ), x32 := (↑x.x32 : ℝ), x33 := (↑x.x33 : ℝ),\n    x34 := (↑x.x34 : ℝ) }"
+    },
+    {
+      "constructors": [
+        {
+          "arguments": [
+            {
+              "binder": "explicit",
+              "name": "adj",
+              "type": "V → V → Prop"
+            },
+            {
+              "binder": "explicit",
+              "name": "loopless",
+              "type": "∀ (v : V), ¬adj v v"
+            },
+            {
+              "binder": "explicit",
+              "name": "asymm",
+              "type": "∀ {u v : V}, adj u v → ¬adj v u"
+            }
+          ],
+          "name": "SeymourSNC.OrientedGraph.mk",
+          "type": "{V : Type u_1} →\n  (adj : V → V → Prop) → (∀ (v : V), ¬adj v v) → (∀ {u v : V}, adj u v → ¬adj v u) → SeymourSNC.OrientedGraph V"
+        }
+      ],
+      "fields": [
+        {
+          "binder": "explicit",
+          "name": "adj",
+          "projection": "SeymourSNC.OrientedGraph.adj",
+          "type": "V → V → Prop"
+        },
+        {
+          "binder": "explicit",
+          "name": "loopless",
+          "projection": "SeymourSNC.OrientedGraph.loopless",
+          "type": "∀ (v : V), ¬adj v v"
+        },
+        {
+          "binder": "explicit",
+          "name": "asymm",
+          "projection": "SeymourSNC.OrientedGraph.asymm",
+          "type": "∀ {u v : V}, adj u v → ¬adj v u"
+        }
+      ],
+      "kind": "structure",
+      "name": "SeymourSNC.OrientedGraph",
+      "type": "Type u_1 → Type u_1"
+    },
+    {
+      "kind": "def",
+      "name": "SeymourSNC.OrientedGraph.HasExactMaxMatching",
+      "type": "{V : Type u_1} → [Fintype V] → [DecidableEq V] → (D : SeymourSNC.OrientedGraph V) → [DecidableRel D.adj] → V → ℕ → Prop",
+      "value": "fun {V : Type u_1} [Fintype V] [DecidableEq V] (D : SeymourSNC.OrientedGraph V) [DecidableRel D.adj] (v : V) (m : ℕ) =>\n  D.MaxMatchingAtLeast v m ∧ D.MaxMatchingAtMost v m"
+    },
+    {
+      "equations": [
+        {
+          "name": "SeymourSNC.OrientedGraph.HasPathLen.eq_1",
+          "statement": "∀ {V : Type u_1} (D : SeymourSNC.OrientedGraph V) (x x_1 : V), D.HasPathLen 0 x x_1 = (x = x_1)"
+        },
+        {
+          "name": "SeymourSNC.OrientedGraph.HasPathLen.eq_2",
+          "statement": "∀ {V : Type u_1} (D : SeymourSNC.OrientedGraph V) (x x_1 : V) (k : ℕ), D.HasPathLen k.succ x x_1 = ∃ (w : V), D.adj x w ∧ D.HasPathLen k w x_1"
+        }
+      ],
+      "kind": "def",
+      "name": "SeymourSNC.OrientedGraph.HasPathLen",
+      "type": "{V : Type u_1} → SeymourSNC.OrientedGraph V → ℕ → V → V → Prop",
+      "value": "fun {V : Type u_1} (D : SeymourSNC.OrientedGraph V) (x : ℕ) (x_1 x_2 : V) =>\n  Nat.brecOn (motive := fun (x : ℕ) => V → V → Prop) x (SeymourSNC.OrientedGraph.HasPathLen._f D) x_1 x_2"
+    },
+    {
+      "kind": "def",
+      "name": "SeymourSNC.OrientedGraph.IsEulerian",
+      "type": "{V : Type u_1} → [Fintype V] → (D : SeymourSNC.OrientedGraph V) → [DecidableRel D.adj] → Prop",
+      "value": "fun {V : Type u_1} [Fintype V] (D : SeymourSNC.OrientedGraph V) [DecidableRel D.adj] =>\n  ∀ (v : V), D.outDeg v = D.inDeg v"
+    },
+    {
+      "kind": "def",
+      "name": "SeymourSNC.OrientedGraph.IsMFree",
+      "type": "{V : Type u_1} → SeymourSNC.OrientedGraph V → ℕ → Prop",
+      "value": "fun {V : Type u_1} (D : SeymourSNC.OrientedGraph V) (m : ℕ) => ∀ (k : ℕ), 1 ≤ k → k ≤ m → ∀ (v : V), ¬D.HasPathLen k v v"
+    },
+    {
+      "kind": "def",
+      "name": "SeymourSNC.OrientedGraph.IsPisaGraph",
+      "type": "{V : Type u_1} → [Fintype V] → [DecidableEq V] → (D : SeymourSNC.OrientedGraph V) → [DecidableRel D.adj] → Prop",
+      "value": "fun {V : Type u_1} [Fintype V] [DecidableEq V] (D : SeymourSNC.OrientedGraph V) [DecidableRel D.adj] =>\n  D.IsStronglyConnected ∧ (∀ (v : V), D.secondOutDeg v ≤ D.outDeg v) ∧ ∃ (v : V), D.secondOutDeg v = D.outDeg v"
+    },
+    {
+      "kind": "def",
+      "name": "SeymourSNC.OrientedGraph.IsRegular",
+      "type": "{V : Type u_1} → [Fintype V] → (D : SeymourSNC.OrientedGraph V) → [DecidableRel D.adj] → ℕ → Prop",
+      "value": "fun {V : Type u_1} [Fintype V] (D : SeymourSNC.OrientedGraph V) [DecidableRel D.adj] (k : ℕ) =>\n  ∀ (v : V), D.outDeg v = k ∧ D.inDeg v = k"
+    },
+    {
+      "kind": "def",
+      "name": "SeymourSNC.OrientedGraph.IsSeymourTight",
+      "type": "{V : Type u_1} → [Fintype V] → [DecidableEq V] → (D : SeymourSNC.OrientedGraph V) → [DecidableRel D.adj] → Prop",
+      "value": "fun {V : Type u_1} [Fintype V] [DecidableEq V] (D : SeymourSNC.OrientedGraph V) [DecidableRel D.adj] =>\n  ∀ (v : V), D.IsSeymourTightVertex v"
+    },
+    {
+      "kind": "def",
+      "name": "SeymourSNC.OrientedGraph.IsSeymourTightVertex",
+      "type": "{V : Type u_1} → [Fintype V] → [DecidableEq V] → (D : SeymourSNC.OrientedGraph V) → [DecidableRel D.adj] → V → Prop",
+      "value": "fun {V : Type u_1} [Fintype V] [DecidableEq V] (D : SeymourSNC.OrientedGraph V) [DecidableRel D.adj] (v : V) =>\n  D.secondOutDeg v = D.outDeg v"
+    },
+    {
+      "kind": "def",
+      "name": "SeymourSNC.OrientedGraph.IsSeymourVertex",
+      "type": "{V : Type u_1} → [Fintype V] → [DecidableEq V] → (D : SeymourSNC.OrientedGraph V) → [DecidableRel D.adj] → V → Prop",
+      "value": "fun {V : Type u_1} [Fintype V] [DecidableEq V] (D : SeymourSNC.OrientedGraph V) [DecidableRel D.adj] (v : V) =>\n  D.outDeg v ≤ D.secondOutDeg v"
+    },
+    {
+      "kind": "def",
+      "name": "SeymourSNC.OrientedGraph.IsStrongSeymourVertex",
+      "type": "{V : Type u_1} → [Fintype V] → [DecidableEq V] → (D : SeymourSNC.OrientedGraph V) → [DecidableRel D.adj] → V → Prop",
+      "value": "fun {V : Type u_1} [Fintype V] [DecidableEq V] (D : SeymourSNC.OrientedGraph V) [DecidableRel D.adj] (v : V) =>\n  ∃ (f : V → V), Set.InjOn f ↑(D.outNbr v) ∧ ∀ u ∈ D.outNbr v, f u ∈ D.secondOutNbr v ∧ D.adj u (f u)",
+      "value_typed": "fun {V : Type u_1} [Fintype V] [DecidableEq V] (D : SeymourSNC.OrientedGraph V) [DecidableRel D.adj] (v : V) =>\n  ∃ (f : V → V), Set.InjOn f (↑(D.outNbr v) : Set V) ∧ ∀ u ∈ D.outNbr v, f u ∈ D.secondOutNbr v ∧ D.adj u (f u)"
+    },
+    {
+      "kind": "def",
+      "name": "SeymourSNC.OrientedGraph.IsStronglyConnected",
+      "type": "{V : Type u_1} → SeymourSNC.OrientedGraph V → Prop",
+      "value": "fun {V : Type u_1} (D : SeymourSNC.OrientedGraph V) => ∀ (u v : V), Relation.ReflTransGen D.adj u v"
+    },
+    {
+      "kind": "def",
+      "name": "SeymourSNC.OrientedGraph.IsSullivanVertex",
+      "type": "{V : Type u_1} → [Fintype V] → [DecidableEq V] → (D : SeymourSNC.OrientedGraph V) → [DecidableRel D.adj] → V → Prop",
+      "value": "fun {V : Type u_1} [Fintype V] [DecidableEq V] (D : SeymourSNC.OrientedGraph V) [DecidableRel D.adj] (v : V) =>\n  D.inDeg v ≤ D.secondOutDeg v"
+    },
+    {
+      "kind": "def",
+      "name": "SeymourSNC.OrientedGraph.IsTournament",
+      "type": "{V : Type u_1} → SeymourSNC.OrientedGraph V → Prop",
+      "value": "fun {V : Type u_1} (D : SeymourSNC.OrientedGraph V) => ∀ (u v : V), u ≠ v → D.adj u v ∨ D.adj v u"
+    },
+    {
+      "constructors": [
+        {
+          "arguments": [
+            {
+              "binder": "explicit",
+              "name": "toEquiv",
+              "type": "V ≃ W"
+            },
+            {
+              "binder": "explicit",
+              "name": "map_adj'",
+              "type": "∀ (u v : V), D₁.adj u v ↔ D₂.adj (toEquiv u) (toEquiv v)",
+              "type_typed": "∀ (u v : V), D₁.adj u v ↔ D₂.adj ((toEquiv : V → W) u) ((toEquiv : V → W) v)"
+            }
+          ],
+          "name": "SeymourSNC.OrientedGraph.Iso.mk",
+          "type": "{V : Type u_1} →\n  {W : Type u_2} →\n    {D₁ : SeymourSNC.OrientedGraph V} →\n      {D₂ : SeymourSNC.OrientedGraph W} →\n        (toEquiv : V ≃ W) → (∀ (u v : V), D₁.adj u v ↔ D₂.adj (toEquiv u) (toEquiv v)) → D₁.Iso D₂"
+        }
+      ],
+      "fields": [
+        {
+          "binder": "explicit",
+          "name": "toEquiv",
+          "projection": "SeymourSNC.OrientedGraph.Iso.toEquiv",
+          "type": "V ≃ W"
+        },
+        {
+          "binder": "explicit",
+          "name": "map_adj'",
+          "projection": "SeymourSNC.OrientedGraph.Iso.map_adj'",
+          "type": "∀ (u v : V), D₁.adj u v ↔ D₂.adj (toEquiv u) (toEquiv v)",
+          "type_typed": "∀ (u v : V), D₁.adj u v ↔ D₂.adj ((toEquiv : V → W) u) ((toEquiv : V → W) v)"
+        }
+      ],
+      "kind": "structure",
+      "name": "SeymourSNC.OrientedGraph.Iso",
+      "type": "{V : Type u_1} → {W : Type u_2} → SeymourSNC.OrientedGraph V → SeymourSNC.OrientedGraph W → Type (max u_1 u_2)"
+    },
+    {
+      "kind": "def",
+      "name": "SeymourSNC.OrientedGraph.MaxMatchingAtLeast",
+      "type": "{V : Type u_1} → [Fintype V] → [DecidableEq V] → (D : SeymourSNC.OrientedGraph V) → [DecidableRel D.adj] → V → ℕ → Prop",
+      "value": "fun {V : Type u_1} [Fintype V] [DecidableEq V] (D : SeymourSNC.OrientedGraph V) [DecidableRel D.adj] (v : V) (m : ℕ) =>\n  ∃ S ⊆ D.outNbr v, S.card = m ∧ ∃ (f : V → V), Set.InjOn f ↑S ∧ ∀ u ∈ S, f u ∈ D.secondOutNbr v ∧ D.adj u (f u)",
+      "value_typed": "fun {V : Type u_1} [Fintype V] [DecidableEq V] (D : SeymourSNC.OrientedGraph V) [DecidableRel D.adj] (v : V) (m : ℕ) =>\n  ∃ S ⊆ D.outNbr v,\n    S.card = m ∧ ∃ (f : V → V), Set.InjOn f (↑S : Set V) ∧ ∀ u ∈ S, f u ∈ D.secondOutNbr v ∧ D.adj u (f u)"
+    },
+    {
+      "kind": "def",
+      "name": "SeymourSNC.OrientedGraph.MaxMatchingAtMost",
+      "type": "{V : Type u_1} → [Fintype V] → [DecidableEq V] → (D : SeymourSNC.OrientedGraph V) → [DecidableRel D.adj] → V → ℕ → Prop",
+      "value": "fun {V : Type u_1} [Fintype V] [DecidableEq V] (D : SeymourSNC.OrientedGraph V) [DecidableRel D.adj] (v : V) (m : ℕ) =>\n  ∀ S ⊆ D.outNbr v, (∃ (f : V → V), Set.InjOn f ↑S ∧ ∀ u ∈ S, f u ∈ D.secondOutNbr v ∧ D.adj u (f u)) → S.card ≤ m",
+      "value_typed": "fun {V : Type u_1} [Fintype V] [DecidableEq V] (D : SeymourSNC.OrientedGraph V) [DecidableRel D.adj] (v : V) (m : ℕ) =>\n  ∀ S ⊆ D.outNbr v,\n    (∃ (f : V → V), Set.InjOn f (↑S : Set V) ∧ ∀ u ∈ S, f u ∈ D.secondOutNbr v ∧ D.adj u (f u)) → S.card ≤ m"
+    },
+    {
+      "kind": "def",
+      "name": "SeymourSNC.OrientedGraph.arcCount",
+      "type": "{V : Type u_1} → [Fintype V] → (D : SeymourSNC.OrientedGraph V) → [DecidableRel D.adj] → ℕ",
+      "value": "fun {V : Type u_1} [Fintype V] (D : SeymourSNC.OrientedGraph V) [DecidableRel D.adj] => ∑ v : V, D.outDeg v"
+    },
+    {
+      "kind": "def",
+      "name": "SeymourSNC.OrientedGraph.converse",
+      "type": "{V : Type u_1} → SeymourSNC.OrientedGraph V → SeymourSNC.OrientedGraph V",
+      "value": "fun {V : Type u_1} (D : SeymourSNC.OrientedGraph V) => { adj := fun (u v : V) => D.adj v u, loopless := ⋯, asymm := ⋯ }"
+    },
+    {
+      "equations": [
+        {
+          "name": "SeymourSNC.OrientedGraph.converseDecidableRel.eq_1",
+          "statement": "∀ {V : Type u_1} (D : SeymourSNC.OrientedGraph V) [inst : DecidableRel D.adj] (u v : V), D.converseDecidableRel u v = SeymourSNC.OrientedGraph.converseDecidableRel._aux_1 D u v"
+        }
+      ],
+      "kind": "instance",
+      "name": "SeymourSNC.OrientedGraph.converseDecidableRel",
+      "type": "{V : Type u_1} → (D : SeymourSNC.OrientedGraph V) → [DecidableRel D.adj] → DecidableRel D.converse.adj",
+      "value": "fun {V : Type u_1} (D : SeymourSNC.OrientedGraph V) [DecidableRel D.adj] (u v : V) =>\n  SeymourSNC.OrientedGraph.converseDecidableRel._aux_1 D u v"
+    },
+    {
+      "kind": "def",
+      "name": "SeymourSNC.OrientedGraph.inDeg",
+      "type": "{V : Type u_1} → [Fintype V] → (D : SeymourSNC.OrientedGraph V) → [DecidableRel D.adj] → V → ℕ",
+      "value": "fun {V : Type u_1} [Fintype V] (D : SeymourSNC.OrientedGraph V) [DecidableRel D.adj] (v : V) => (D.inNbr v).card"
+    },
+    {
+      "kind": "def",
+      "name": "SeymourSNC.OrientedGraph.inNbr",
+      "type": "{V : Type u_1} → [Fintype V] → (D : SeymourSNC.OrientedGraph V) → [DecidableRel D.adj] → V → Finset V",
+      "value": "fun {V : Type u_1} [Fintype V] (D : SeymourSNC.OrientedGraph V) [DecidableRel D.adj] (v : V) => {u : V | D.adj u v}"
+    },
+    {
+      "kind": "def",
+      "name": "SeymourSNC.OrientedGraph.missedTo",
+      "type": "{V : Type u_1} → [Fintype V] → [DecidableEq V] → (D : SeymourSNC.OrientedGraph V) → [DecidableRel D.adj] → V → Finset V",
+      "value": "fun {V : Type u_1} [Fintype V] [DecidableEq V] (D : SeymourSNC.OrientedGraph V) [DecidableRel D.adj] (w : V) =>\n  Finset.univ \\ insert w (D.inNbr w ∪ D.secondInNbr w)"
+    },
+    {
+      "kind": "def",
+      "name": "SeymourSNC.OrientedGraph.outDeg",
+      "type": "{V : Type u_1} → [Fintype V] → (D : SeymourSNC.OrientedGraph V) → [DecidableRel D.adj] → V → ℕ",
+      "value": "fun {V : Type u_1} [Fintype V] (D : SeymourSNC.OrientedGraph V) [DecidableRel D.adj] (v : V) => (D.outNbr v).card"
+    },
+    {
+      "kind": "def",
+      "name": "SeymourSNC.OrientedGraph.outNbr",
+      "type": "{V : Type u_1} → [Fintype V] → (D : SeymourSNC.OrientedGraph V) → [DecidableRel D.adj] → V → Finset V",
+      "value": "fun {V : Type u_1} [Fintype V] (D : SeymourSNC.OrientedGraph V) [DecidableRel D.adj] (v : V) => {u : V | D.adj v u}"
+    },
+    {
+      "kind": "def",
+      "name": "SeymourSNC.OrientedGraph.secondInDeg",
+      "type": "{V : Type u_1} → [Fintype V] → [DecidableEq V] → (D : SeymourSNC.OrientedGraph V) → [DecidableRel D.adj] → V → ℕ",
+      "value": "fun {V : Type u_1} [Fintype V] [DecidableEq V] (D : SeymourSNC.OrientedGraph V) [DecidableRel D.adj] (v : V) =>\n  (D.secondInNbr v).card"
+    },
+    {
+      "kind": "def",
+      "name": "SeymourSNC.OrientedGraph.secondInNbr",
+      "type": "{V : Type u_1} → [Fintype V] → [DecidableEq V] → (D : SeymourSNC.OrientedGraph V) → [DecidableRel D.adj] → V → Finset V",
+      "value": "fun {V : Type u_1} [Fintype V] [DecidableEq V] (D : SeymourSNC.OrientedGraph V) [DecidableRel D.adj] (v : V) =>\n  {w : V | w ≠ v ∧ ¬D.adj w v ∧ ∃ (u : V), D.adj w u ∧ D.adj u v}"
+    },
+    {
+      "kind": "def",
+      "name": "SeymourSNC.OrientedGraph.secondOutDeg",
+      "type": "{V : Type u_1} → [Fintype V] → [DecidableEq V] → (D : SeymourSNC.OrientedGraph V) → [DecidableRel D.adj] → V → ℕ",
+      "value": "fun {V : Type u_1} [Fintype V] [DecidableEq V] (D : SeymourSNC.OrientedGraph V) [DecidableRel D.adj] (v : V) =>\n  (D.secondOutNbr v).card"
+    },
+    {
+      "kind": "def",
+      "name": "SeymourSNC.OrientedGraph.secondOutNbr",
+      "type": "{V : Type u_1} → [Fintype V] → [DecidableEq V] → (D : SeymourSNC.OrientedGraph V) → [DecidableRel D.adj] → V → Finset V",
+      "value": "fun {V : Type u_1} [Fintype V] [DecidableEq V] (D : SeymourSNC.OrientedGraph V) [DecidableRel D.adj] (v : V) =>\n  {w : V | w ≠ v ∧ ¬D.adj v w ∧ ∃ (u : V), D.adj v u ∧ D.adj u w}"
+    },
+    {
+      "kind": "def",
+      "name": "SeymourSNC.OrientedGraph.trap",
+      "type": "{V : Type u_1} → [Fintype V] → [DecidableEq V] → (D : SeymourSNC.OrientedGraph V) → [DecidableRel D.adj] → V → Finset V",
+      "value": "fun {V : Type u_1} [Fintype V] [DecidableEq V] (D : SeymourSNC.OrientedGraph V) [DecidableRel D.adj] (w : V) =>\n  Finset.univ \\ insert w (D.inNbr w)"
+    },
+    {
+      "kind": "def",
+      "name": "SeymourSNC.OrientedMatrix",
+      "type": "ℕ → Type",
+      "value": "fun (n : ℕ) => { M : Fin n → Fin n → Bool // SeymourSNC.IsOrientedMatrix M }"
+    },
+    {
+      "equations": [
+        {
+          "name": "SeymourSNC.OrientedMatrix.toOrientedGraph.eq_1",
+          "statement": "∀ {n : ℕ} (M : SeymourSNC.OrientedMatrix n), M.toOrientedGraph = { adj := fun (u v : Fin n) => (↑M : Fin n → Fin n → Bool) u v = true, loopless := ⋯, asymm := ⋯ }"
+        }
+      ],
+      "kind": "def",
+      "name": "SeymourSNC.OrientedMatrix.toOrientedGraph",
+      "type": "{n : ℕ} → SeymourSNC.OrientedMatrix n → SeymourSNC.OrientedGraph (Fin n)",
+      "value": "fun {n : ℕ} (M : SeymourSNC.OrientedMatrix n) =>\n  { adj := fun (u v : Fin n) => ↑M u v = true, loopless := ⋯, asymm := ⋯ }",
+      "value_typed": "fun {n : ℕ} (M : SeymourSNC.OrientedMatrix n) =>\n  { adj := fun (u v : Fin n) => (↑M : Fin n → Fin n → Bool) u v = true, loopless := ⋯, asymm := ⋯ }"
+    },
+    {
+      "equations": [
+        {
+          "name": "SeymourSNC.P3_star.eq_1",
+          "statement": "∀ (x : ℝ), SeymourSNC.P3_star x = -22378050 + -24963735 * x + 28639207 * x ^ 2 + 125596310 * x ^ 3 + 42451990 * x ^ 4 + -113347780 * x ^ 5 + -134773912 * x ^ 6 + 30293760 * x ^ 7 + 69148800 * x ^ 8"
+        }
+      ],
+      "kind": "def",
+      "name": "SeymourSNC.P3_star",
+      "type": "ℝ → ℝ",
+      "value": "fun (x : ℝ) =>\n  -22378050 + -24963735 * x + 28639207 * x ^ 2 + 125596310 * x ^ 3 + 42451990 * x ^ 4 + -113347780 * x ^ 5 +\n        -134773912 * x ^ 6 +\n      30293760 * x ^ 7 +\n    69148800 * x ^ 8"
+    },
+    {
+      "equations": [
+        {
+          "name": "SeymourSNC.P4_star.eq_1",
+          "statement": "∀ (x : ℝ), SeymourSNC.P4_star x = -169364196 + -182104902 * x + 216077471 * x ^ 2 + 929837575 * x ^ 3 + 304289900 * x ^ 4 + -831316250 * x ^ 5 + -984860000 * x ^ 6 + 217125000 * x ^ 7 + 506250000 * x ^ 8"
+        }
+      ],
+      "kind": "def",
+      "name": "SeymourSNC.P4_star",
+      "type": "ℝ → ℝ",
+      "value": "fun (x : ℝ) =>\n  -169364196 + -182104902 * x + 216077471 * x ^ 2 + 929837575 * x ^ 3 + 304289900 * x ^ 4 + -831316250 * x ^ 5 +\n        -984860000 * x ^ 6 +\n      217125000 * x ^ 7 +\n    506250000 * x ^ 8"
+    },
+    {
+      "equations": [
+        {
+          "name": "SeymourSNC.P5_star.eq_1",
+          "statement": "∀ (x : ℝ), SeymourSNC.P5_star x = -13743810756 + -14781214422 * x + 17511669431 * x ^ 2 + 75410797375 * x ^ 3 + 24720972650 * x ^ 4 + -67344533750 * x ^ 5 + -79832960000 * x ^ 6 + 17546625000 * x ^ 7 + 41006250000 * x ^ 8"
+        }
+      ],
+      "kind": "def",
+      "name": "SeymourSNC.P5_star",
+      "type": "ℝ → ℝ",
+      "value": "fun (x : ℝ) =>\n  -13743810756 + -14781214422 * x + 17511669431 * x ^ 2 + 75410797375 * x ^ 3 + 24720972650 * x ^ 4 +\n          -67344533750 * x ^ 5 +\n        -79832960000 * x ^ 6 +\n      17546625000 * x ^ 7 +\n    41006250000 * x ^ 8"
+    },
+    {
+      "equations": [
+        {
+          "name": "SeymourSNC.P_HP.eq_1",
+          "statement": "∀ (x : ℝ), SeymourSNC.P_HP x = 8 * x ^ 5 + 4 * x ^ 4 - 12 * x ^ 3 - 7 * x ^ 2 + 2 * x + 4"
+        }
+      ],
+      "kind": "def",
+      "name": "SeymourSNC.P_HP",
+      "type": "ℝ → ℝ",
+      "value": "fun (x : ℝ) => 8 * x ^ 5 + 4 * x ^ 4 - 12 * x ^ 3 - 7 * x ^ 2 + 2 * x + 4"
+    },
+    {
+      "kind": "def",
+      "name": "SeymourSNC.PisaNonTight6",
+      "type": "SeymourSNC.OrientedGraph (Fin 6)",
+      "value": "{ adj := fun (u v : Fin 6) => SeymourSNC.pisaNonTight6AdjBool u v = true, loopless := SeymourSNC.PisaNonTight6_loopless,\n  asymm := ⋯ }"
+    },
+    {
+      "kind": "def",
+      "name": "SeymourSNC.R11Star",
+      "type": "SeymourSNC.OrientedGraph (Fin 11)",
+      "value": "{ adj := fun (u v : Fin 11) => SeymourSNC.r11AdjBool u v = true, loopless := SeymourSNC.R11Star_loopless, asymm := ⋯ }"
+    },
+    {
+      "kind": "def",
+      "name": "SeymourSNC.RegTightMatrix",
+      "type": "ℕ → ℕ → Type",
+      "value": "fun (n k : ℕ) => { M : SeymourSNC.OrientedMatrix n // M.toOrientedGraph.IsRegular k ∧ M.toOrientedGraph.IsSeymourTight }"
+    },
+    {
+      "kind": "def",
+      "name": "SeymourSNC.SinkFreeSecondSeymourVertex",
+      "type": "Prop",
+      "value": "∀ {V : Type} [inst : Fintype V] [inst_1 : DecidableEq V] (D : SeymourSNC.OrientedGraph V) [inst_2 : DecidableRel D.adj],\n  (∀ (v : V), 0 < D.outDeg v) → ∀ (v₀ : V), ∃ (v : V), v ≠ v₀ ∧ D.IsSeymourVertex v"
+    },
+    {
+      "kind": "def",
+      "name": "SeymourSNC.TourMask",
+      "type": "ℕ → Type",
+      "value": "fun (k : ℕ) => { f : Fin k → Fin k → Bool // (∀ (i : Fin k), f i i = false) ∧ ∀ (i j : Fin k), i ≠ j → f i j = !f j i }"
+    },
+    {
+      "equations": [
+        {
+          "name": "SeymourSNC.TourMask.toOrientedGraph.eq_1",
+          "statement": "∀ {k : ℕ} (T : SeymourSNC.TourMask k), T.toOrientedGraph = { adj := fun (u v : Fin k) => (↑T : Fin k → Fin k → Bool) u v = true, loopless := ⋯, asymm := ⋯ }"
+        }
+      ],
+      "kind": "def",
+      "name": "SeymourSNC.TourMask.toOrientedGraph",
+      "type": "{k : ℕ} → SeymourSNC.TourMask k → SeymourSNC.OrientedGraph (Fin k)",
+      "value": "fun {k : ℕ} (T : SeymourSNC.TourMask k) => { adj := fun (u v : Fin k) => ↑T u v = true, loopless := ⋯, asymm := ⋯ }",
+      "value_typed": "fun {k : ℕ} (T : SeymourSNC.TourMask k) =>\n  { adj := fun (u v : Fin k) => (↑T : Fin k → Fin k → Bool) u v = true, loopless := ⋯, asymm := ⋯ }"
+    },
+    {
+      "kind": "def",
+      "name": "SeymourSNC.WeightedSinkFreeSecondSeymourVertex",
+      "type": "Prop",
+      "value": "∀ {V : Type} [inst : Fintype V] [inst_1 : DecidableEq V] (D : SeymourSNC.OrientedGraph V) [inst_2 : DecidableRel D.adj],\n  (∀ (v : V), 0 < D.outDeg v) →\n    (∀ (η : V → ℚ), (∀ (x : V), 0 < η x) → SeymourSNC.HasWeightedSNC D η) →\n      ∀ (v₀ : V), D.IsSeymourVertex v₀ → ∃ (v : V), v ≠ v₀ ∧ D.IsSeymourVertex v"
+    },
+    {
+      "equations": [
+        {
+          "name": "SeymourSNC.circulantConsecDecidableRel.eq_1",
+          "statement": "∀ (n k : ℕ) (h : 2 * k + 1 ≤ n) (i j : Fin n), SeymourSNC.circulantConsecDecidableRel n k h i j = { decide := decide (1 ≤ ((↑j : ℕ) + n - (↑i : ℕ)) % n) && decide (((↑j : ℕ) + n - (↑i : ℕ)) % n ≤ k), reflects_decide := ⋯ }"
+        }
+      ],
+      "kind": "instance",
+      "name": "SeymourSNC.circulantConsecDecidableRel",
+      "type": "(n k : ℕ) → (h : 2 * k + 1 ≤ n) → DecidableRel (SeymourSNC.CirculantConsec n k h).adj",
+      "value": "fun (n k : ℕ) (h : 2 * k + 1 ≤ n) (i j : Fin n) =>\n  { decide := decide (1 ≤ (↑j + n - ↑i) % n) && decide ((↑j + n - ↑i) % n ≤ k), reflects_decide := ⋯ }",
+      "value_typed": "fun (n k : ℕ) (h : 2 * k + 1 ≤ n) (i j : Fin n) =>\n  { decide := decide (1 ≤ ((↑j : ℕ) + n - (↑i : ℕ)) % n) && decide (((↑j : ℕ) + n - (↑i : ℕ)) % n ≤ k),\n    reflects_decide := ⋯ }"
+    },
+    {
+      "equations": [
+        {
+          "name": "SeymourSNC.circulantGraphDecidableRel.eq_1",
+          "statement": "∀ {n : ℕ} [inst : NeZero n] (S : Finset (ZMod n)) (h0 : 0 ∉ S) (hasymm : ∀ s ∈ S, -s ∉ S) (u v : ZMod n), SeymourSNC.circulantGraphDecidableRel S h0 hasymm u v = SeymourSNC.circulantGraphDecidableRel._aux_1 S h0 hasymm u v"
+        }
+      ],
+      "kind": "instance",
+      "name": "SeymourSNC.circulantGraphDecidableRel",
+      "type": "{n : ℕ} →\n  [inst : NeZero n] →\n    (S : Finset (ZMod n)) →\n      (h0 : 0 ∉ S) → (hasymm : ∀ s ∈ S, -s ∉ S) → DecidableRel (SeymourSNC.CirculantGraph S h0 hasymm).adj",
+      "value": "fun {n : ℕ} [NeZero n] (S : Finset (ZMod n)) (h0 : 0 ∉ S) (hasymm : ∀ s ∈ S, -s ∉ S) (u v : ZMod n) =>\n  SeymourSNC.circulantGraphDecidableRel._aux_1 S h0 hasymm u v"
+    },
+    {
+      "equations": [
+        {
+          "name": "SeymourSNC.d6DecidableRel.eq_1",
+          "statement": "∀ (i j : Fin 6), SeymourSNC.d6DecidableRel i j = { decide := decide (((↑j : ℕ) + 6 - (↑i : ℕ)) % 6 = 1) || decide (((↑j : ℕ) + 6 - (↑i : ℕ)) % 6 = 2), reflects_decide := ⋯ }"
+        }
+      ],
+      "kind": "instance",
+      "name": "SeymourSNC.d6DecidableRel",
+      "type": "DecidableRel SeymourSNC.D6.adj",
+      "value": "fun (i j : Fin 6) =>\n  { decide := decide ((↑j + 6 - ↑i) % 6 = 1) || decide ((↑j + 6 - ↑i) % 6 = 2), reflects_decide := ⋯ }",
+      "value_typed": "fun (i j : Fin 6) =>\n  { decide := decide (((↑j : ℕ) + 6 - (↑i : ℕ)) % 6 = 1) || decide (((↑j : ℕ) + 6 - (↑i : ℕ)) % 6 = 2),\n    reflects_decide := ⋯ }"
+    },
+    {
+      "equations": [
+        {
+          "name": "SeymourSNC.delOneArc.eq_1",
+          "statement": "∀ {V : Type u_1} [inst : DecidableEq V] (Q : SeymourSNC.OrientedGraph V) (u v : V), SeymourSNC.delOneArc Q u v = { adj := fun (a b : V) => Q.adj a b ∧ ¬(a = u ∧ b = v), loopless := ⋯, asymm := ⋯ }"
+        }
+      ],
+      "kind": "def",
+      "name": "SeymourSNC.delOneArc",
+      "type": "{V : Type u_1} → [DecidableEq V] → SeymourSNC.OrientedGraph V → V → V → SeymourSNC.OrientedGraph V",
+      "value": "fun {V : Type u_1} [DecidableEq V] (Q : SeymourSNC.OrientedGraph V) (u v : V) =>\n  { adj := fun (a b : V) => Q.adj a b ∧ ¬(a = u ∧ b = v), loopless := ⋯, asymm := ⋯ }"
+    },
+    {
+      "equations": [
+        {
+          "name": "SeymourSNC.delOneArcDecidableRel.eq_1",
+          "statement": "∀ {V : Type u_1} [inst : DecidableEq V] (Q : SeymourSNC.OrientedGraph V) [inst_1 : DecidableRel Q.adj] (u v a b : V), SeymourSNC.delOneArcDecidableRel Q u v a b = { decide := decide (Q.adj a b) && decide ¬(a = u ∧ b = v), reflects_decide := ⋯ }"
+        }
+      ],
+      "kind": "instance",
+      "name": "SeymourSNC.delOneArcDecidableRel",
+      "type": "{V : Type u_1} →\n  [inst : DecidableEq V] →\n    (Q : SeymourSNC.OrientedGraph V) → [DecidableRel Q.adj] → (u v : V) → DecidableRel (SeymourSNC.delOneArc Q u v).adj",
+      "value": "fun {V : Type u_1} [DecidableEq V] (Q : SeymourSNC.OrientedGraph V) [DecidableRel Q.adj] (u v a b : V) =>\n  { decide := decide (Q.adj a b) && decide ¬(a = u ∧ b = v), reflects_decide := ⋯ }"
+    },
+    {
+      "equations": [
+        {
+          "name": "SeymourSNC.delTwoArcs.eq_1",
+          "statement": "∀ {V : Type u_1} [inst : DecidableEq V] (Q : SeymourSNC.OrientedGraph V) (u1 v1 u2 v2 : V), SeymourSNC.delTwoArcs Q u1 v1 u2 v2 = { adj := fun (a b : V) => Q.adj a b ∧ ¬(a = u1 ∧ b = v1) ∧ ¬(a = u2 ∧ b = v2), loopless := ⋯, asymm := ⋯ }"
+        }
+      ],
+      "kind": "def",
+      "name": "SeymourSNC.delTwoArcs",
+      "type": "{V : Type u_1} → [DecidableEq V] → SeymourSNC.OrientedGraph V → V → V → V → V → SeymourSNC.OrientedGraph V",
+      "value": "fun {V : Type u_1} [DecidableEq V] (Q : SeymourSNC.OrientedGraph V) (u1 v1 u2 v2 : V) =>\n  { adj := fun (a b : V) => Q.adj a b ∧ ¬(a = u1 ∧ b = v1) ∧ ¬(a = u2 ∧ b = v2), loopless := ⋯, asymm := ⋯ }"
+    },
+    {
+      "equations": [
+        {
+          "name": "SeymourSNC.delTwoArcsDecidableRel.eq_1",
+          "statement": "∀ {V : Type u_1} [inst : DecidableEq V] (Q : SeymourSNC.OrientedGraph V) [inst_1 : DecidableRel Q.adj] (u1 v1 u2 v2 a b : V), SeymourSNC.delTwoArcsDecidableRel Q u1 v1 u2 v2 a b = { decide := decide (Q.adj a b) && decide (¬(a = u1 ∧ b = v1) ∧ ¬(a = u2 ∧ b = v2)), reflects_decide := ⋯ }"
+        }
+      ],
+      "kind": "instance",
+      "name": "SeymourSNC.delTwoArcsDecidableRel",
+      "type": "{V : Type u_1} →\n  [inst : DecidableEq V] →\n    (Q : SeymourSNC.OrientedGraph V) →\n      [DecidableRel Q.adj] → (u1 v1 u2 v2 : V) → DecidableRel (SeymourSNC.delTwoArcs Q u1 v1 u2 v2).adj",
+      "value": "fun {V : Type u_1} [DecidableEq V] (Q : SeymourSNC.OrientedGraph V) [DecidableRel Q.adj] (u1 v1 u2 v2 a b : V) =>\n  { decide := decide (Q.adj a b) && decide (¬(a = u1 ∧ b = v1) ∧ ¬(a = u2 ∧ b = v2)), reflects_decide := ⋯ }"
+    },
+    {
+      "kind": "def",
+      "name": "SeymourSNC.dzitsoev36Sizes",
+      "type": "Fin 6 → ℕ",
+      "value": "fun (i : Fin 6) =>\n  if ↑i = 0 then 7 else if ↑i = 1 then 3 else if ↑i = 2 then 11 else if ↑i = 3 then 3 else if ↑i = 4 then 9 else 3",
+      "value_typed": "fun (i : Fin 6) =>\n  if (↑i : ℕ) = 0 then 7\n  else\n    if (↑i : ℕ) = 1 then 3 else if (↑i : ℕ) = 2 then 11 else if (↑i : ℕ) = 3 then 3 else if (↑i : ℕ) = 4 then 9 else 3"
+    },
+    {
+      "kind": "def",
+      "name": "SeymourSNC.dzitsoevDel05Sizes",
+      "type": "Fin 6 → ℕ",
+      "value": "fun (i : Fin 6) =>\n  if ↑i = 0 then 8 else if ↑i = 1 then 7 else if ↑i = 2 then 16 else if ↑i = 3 then 3 else if ↑i = 4 then 14 else 3",
+      "value_typed": "fun (i : Fin 6) =>\n  if (↑i : ℕ) = 0 then 8\n  else\n    if (↑i : ℕ) = 1 then 7 else if (↑i : ℕ) = 2 then 16 else if (↑i : ℕ) = 3 then 3 else if (↑i : ℕ) = 4 then 14 else 3"
+    },
+    {
+      "kind": "def",
+      "name": "SeymourSNC.dzitsoevOutMask",
+      "type": "Fin 6 → ℕ",
+      "value": "fun (i : Fin 6) =>\n  if ↑i = 0 then 50 else if ↑i = 1 then 56 else if ↑i = 2 then 11 else if ↑i = 3 then 17 else if ↑i = 4 then 36 else 12",
+      "value_typed": "fun (i : Fin 6) =>\n  if (↑i : ℕ) = 0 then 50\n  else\n    if (↑i : ℕ) = 1 then 56\n    else if (↑i : ℕ) = 2 then 11 else if (↑i : ℕ) = 3 then 17 else if (↑i : ℕ) = 4 then 36 else 12"
+    },
+    {
+      "kind": "instance",
+      "name": "SeymourSNC.dzitsoevQDecidableRel",
+      "type": "DecidableRel SeymourSNC.DzitsoevQ.adj",
+      "value": "SeymourSNC.tourMaskGraphDecidableRel SeymourSNC.dzitsoevTourMask"
+    },
+    {
+      "kind": "def",
+      "name": "SeymourSNC.dzitsoevTourMask",
+      "type": "SeymourSNC.TourMask 6",
+      "value": "SeymourSNC.tourMaskOfOutMasks SeymourSNC.dzitsoevOutMask SeymourSNC.dzitsoevOutMask_loop SeymourSNC.dzitsoevOutMask_tour"
+    },
+    {
+      "equations": [
+        {
+          "name": "SeymourSNC.emptyBlowup.eq_1",
+          "statement": "∀ {I : Type u_1} (Q : SeymourSNC.OrientedGraph I) (n : I → ℕ), SeymourSNC.emptyBlowup Q n = { adj := fun (a b : (i : I) × Fin (n i)) => Q.adj a.fst b.fst, loopless := ⋯, asymm := ⋯ }"
+        }
+      ],
+      "kind": "def",
+      "name": "SeymourSNC.emptyBlowup",
+      "type": "{I : Type u_1} → SeymourSNC.OrientedGraph I → (n : I → ℕ) → SeymourSNC.OrientedGraph ((i : I) × Fin (n i))",
+      "value": "fun {I : Type u_1} (Q : SeymourSNC.OrientedGraph I) (n : I → ℕ) =>\n  { adj := fun (a b : (i : I) × Fin (n i)) => Q.adj a.fst b.fst, loopless := ⋯, asymm := ⋯ }"
+    },
+    {
+      "equations": [
+        {
+          "name": "SeymourSNC.emptyBlowupDecidableRel.eq_1",
+          "statement": "∀ {I : Type u_1} (Q : SeymourSNC.OrientedGraph I) [inst : DecidableRel Q.adj] (n : I → ℕ) (a b : (i : I) × Fin (n i)), SeymourSNC.emptyBlowupDecidableRel Q n a b = SeymourSNC.emptyBlowupDecidableRel._aux_1 Q n a b"
+        }
+      ],
+      "kind": "instance",
+      "name": "SeymourSNC.emptyBlowupDecidableRel",
+      "type": "{I : Type u_1} →\n  (Q : SeymourSNC.OrientedGraph I) → [DecidableRel Q.adj] → (n : I → ℕ) → DecidableRel (SeymourSNC.emptyBlowup Q n).adj",
+      "value": "fun {I : Type u_1} (Q : SeymourSNC.OrientedGraph I) [DecidableRel Q.adj] (n : I → ℕ) (a b : (i : I) × Fin (n i)) =>\n  SeymourSNC.emptyBlowupDecidableRel._aux_1 Q n a b"
+    },
+    {
+      "equations": [
+        {
+          "name": "SeymourSNC.eulerTightSetoid.eq_1",
+          "statement": "∀ (n : ℕ), SeymourSNC.eulerTightSetoid n = { r := fun (M₁ M₂ : SeymourSNC.EulerTightMatrix n) => Nonempty ((↑M₁ : SeymourSNC.OrientedMatrix n).toOrientedGraph.Iso (↑M₂ : SeymourSNC.OrientedMatrix n).toOrientedGraph), iseqv := ⋯ }"
+        }
+      ],
+      "kind": "def",
+      "name": "SeymourSNC.eulerTightSetoid",
+      "type": "(n : ℕ) → Setoid (SeymourSNC.EulerTightMatrix n)",
+      "value": "fun (n : ℕ) =>\n  { r := fun (M₁ M₂ : SeymourSNC.EulerTightMatrix n) => Nonempty ((↑M₁).toOrientedGraph.Iso (↑M₂).toOrientedGraph),\n    iseqv := ⋯ }",
+      "value_typed": "fun (n : ℕ) =>\n  {\n    r := fun (M₁ M₂ : SeymourSNC.EulerTightMatrix n) =>\n      Nonempty\n        ((↑M₁ : SeymourSNC.OrientedMatrix n).toOrientedGraph.Iso (↑M₂ : SeymourSNC.OrientedMatrix n).toOrientedGraph),\n    iseqv := ⋯ }"
+    },
+    {
+      "equations": [
+        {
+          "name": "SeymourSNC.evalLemma22F.eq_1",
+          "statement": "∀ (x : SeymourSNC.Lemma22Vec) (w : ℝ), SeymourSNC.evalLemma22F x w = x.x21 * (x.x32 - x.x11 - x.x13) + x.x22 * (x.x32 + x.x23 + x.x33) + x.x23 * x.x12 - x.x14 * (x.x12 + x.x21 + x.x22) + 1 / 2 * (x.x21 + x.x22) ^ 2 - 1 / 2 * (w * x.x11 ^ 2 + x.x12 ^ 2) + (w - 1) * x.x11 * x.x12"
+        }
+      ],
+      "kind": "def",
+      "name": "SeymourSNC.evalLemma22F",
+      "type": "SeymourSNC.Lemma22Vec → ℝ → ℝ",
+      "value": "fun (x : SeymourSNC.Lemma22Vec) (w : ℝ) =>\n  x.x21 * (x.x32 - x.x11 - x.x13) + x.x22 * (x.x32 + x.x23 + x.x33) + x.x23 * x.x12 - x.x14 * (x.x12 + x.x21 + x.x22) +\n        1 / 2 * (x.x21 + x.x22) ^ 2 -\n      1 / 2 * (w * x.x11 ^ 2 + x.x12 ^ 2) +\n    (w - 1) * x.x11 * x.x12"
+    },
+    {
+      "kind": "def",
+      "name": "SeymourSNC.evalMFreeF",
+      "type": "ℝ → ℝ → SeymourSNC.Lemma22Vec → ℝ → ℝ",
+      "value": "fun (K α : ℝ) (x : SeymourSNC.Lemma22Vec) (w : ℝ) =>\n  SeymourSNC.evalLemma22F x w -\n    (w * K / 2 * (2 * α * x.x11 * (x.x11 - x.x12) - (α * x.x11) ^ 2) - K * α * x.x11 * x.x22)"
+    },
+    {
+      "equations": [
+        {
+          "name": "SeymourSNC.gamma3Star.eq_1",
+          "statement": "SeymourSNC.gamma3Star = Classical.choose SeymourSNC.P3_star_existsUnique_root"
+        }
+      ],
+      "kind": "def",
+      "name": "SeymourSNC.gamma3Star",
+      "type": "ℝ",
+      "value": "Classical.choose SeymourSNC.P3_star_existsUnique_root"
+    },
+    {
+      "kind": "def",
+      "name": "SeymourSNC.gamma4Star",
+      "type": "ℝ",
+      "value": "Classical.choose SeymourSNC.P4_star_existsUnique_root"
+    },
+    {
+      "kind": "def",
+      "name": "SeymourSNC.gamma5Star",
+      "type": "ℝ",
+      "value": "Classical.choose SeymourSNC.P5_star_existsUnique_root"
+    },
+    {
+      "kind": "def",
+      "name": "SeymourSNC.gammaHP",
+      "type": "ℝ",
+      "value": "Classical.choose SeymourSNC.P_HP_existsUnique_root"
+    },
+    {
+      "equations": [
+        {
+          "name": "SeymourSNC.hpInvPoly.eq_1",
+          "statement": "∀ (γ : ℝ), SeymourSNC.hpInvPoly γ = -1 / 2 + 7 / 4 * γ + 3 * γ ^ 2 + -1 * γ ^ 3 + -2 * γ ^ 4"
+        }
+      ],
+      "kind": "def",
+      "name": "SeymourSNC.hpInvPoly",
+      "type": "ℝ → ℝ",
+      "value": "fun (γ : ℝ) => -1 / 2 + 7 / 4 * γ + 3 * γ ^ 2 + -1 * γ ^ 3 + -2 * γ ^ 4"
+    },
+    {
+      "kind": "def",
+      "name": "SeymourSNC.hpReducedVec",
+      "type": "ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → SeymourSNC.Lemma22Vec",
+      "value": "fun (γ gI th y1 y2 y3 y4 : ℝ) =>\n  { x11 := -y1 + (1 + γ) * y2 + y3 + y4, x12 := -γ * y1 + γ * y3,\n    x13 := (1 + γ) * y1 - (1 + γ) * y2 + (th * gI - 1 - γ) * y3, x14 := 0, x21 := -γ * y2 + th * y3,\n    x22 := γ * y2 + γ * y4, x23 := 0, x24 := 0, x32 := γ * th * y3, x33 := γ ^ 2 * y4, x34 := 0 }"
+    },
+    {
+      "equations": [
+        {
+          "name": "SeymourSNC.isEulerianDecidable.eq_1",
+          "statement": "∀ {V : Type u_1} [inst : Fintype V] (D : SeymourSNC.OrientedGraph V) [inst_1 : DecidableRel D.adj], SeymourSNC.isEulerianDecidable D = { decide := decide (∀ a ∈ Finset.univ, (fun (v : V) => D.outDeg v = D.inDeg v) a), reflects_decide := ⋯ }"
+        }
+      ],
+      "kind": "instance",
+      "name": "SeymourSNC.isEulerianDecidable",
+      "type": "{V : Type u_1} →\n  [inst : Fintype V] → (D : SeymourSNC.OrientedGraph V) → [inst_1 : DecidableRel D.adj] → Decidable D.IsEulerian",
+      "value": "fun {V : Type u_1} [Fintype V] (D : SeymourSNC.OrientedGraph V) [DecidableRel D.adj] =>\n  { decide := decide (∀ a ∈ Finset.univ, (fun (v : V) => D.outDeg v = D.inDeg v) a), reflects_decide := ⋯ }"
+    },
+    {
+      "equations": [
+        {
+          "name": "SeymourSNC.isOrientedMatrixDecidable.eq_1",
+          "statement": "∀ {n : ℕ} (M : Fin n → Fin n → Bool), SeymourSNC.isOrientedMatrixDecidable M = { decide := decide (∀ (u : Fin n), M u u = false) && decide (∀ (u v : Fin n), M u v = true → M v u = false), reflects_decide := ⋯ }"
+        }
+      ],
+      "kind": "instance",
+      "name": "SeymourSNC.isOrientedMatrixDecidable",
+      "type": "{n : ℕ} → (M : Fin n → Fin n → Bool) → Decidable (SeymourSNC.IsOrientedMatrix M)",
+      "value": "fun {n : ℕ} (M : Fin n → Fin n → Bool) =>\n  { decide := decide (∀ (u : Fin n), M u u = false) && decide (∀ (u v : Fin n), M u v = true → M v u = false),\n    reflects_decide := ⋯ }"
+    },
+    {
+      "equations": [
+        {
+          "name": "SeymourSNC.isRegularDecidable.eq_1",
+          "statement": "∀ {V : Type u_1} [inst : Fintype V] (D : SeymourSNC.OrientedGraph V) [inst_1 : DecidableRel D.adj] (k : ℕ), SeymourSNC.isRegularDecidable D k = { decide := decide (∀ a ∈ Finset.univ, (fun (v : V) => D.outDeg v = k ∧ D.inDeg v = k) a), reflects_decide := ⋯ }"
+        }
+      ],
+      "kind": "instance",
+      "name": "SeymourSNC.isRegularDecidable",
+      "type": "{V : Type u_1} →\n  [inst : Fintype V] →\n    (D : SeymourSNC.OrientedGraph V) → [inst_1 : DecidableRel D.adj] → (k : ℕ) → Decidable (D.IsRegular k)",
+      "value": "fun {V : Type u_1} [Fintype V] (D : SeymourSNC.OrientedGraph V) [DecidableRel D.adj] (k : ℕ) =>\n  { decide := decide (∀ a ∈ Finset.univ, (fun (v : V) => D.outDeg v = k ∧ D.inDeg v = k) a), reflects_decide := ⋯ }"
+    },
+    {
+      "equations": [
+        {
+          "name": "SeymourSNC.isSeymourTightDecidable.eq_1",
+          "statement": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (D : SeymourSNC.OrientedGraph V) [inst_2 : DecidableRel D.adj], SeymourSNC.isSeymourTightDecidable D = { decide := decide (∀ a ∈ Finset.univ, D.IsSeymourTightVertex a), reflects_decide := ⋯ }"
+        }
+      ],
+      "kind": "instance",
+      "name": "SeymourSNC.isSeymourTightDecidable",
+      "type": "{V : Type u_1} →\n  [inst : Fintype V] →\n    [inst_1 : DecidableEq V] →\n      (D : SeymourSNC.OrientedGraph V) → [inst_2 : DecidableRel D.adj] → Decidable D.IsSeymourTight",
+      "value": "fun {V : Type u_1} [Fintype V] [DecidableEq V] (D : SeymourSNC.OrientedGraph V) [DecidableRel D.adj] =>\n  { decide := decide (∀ a ∈ Finset.univ, D.IsSeymourTightVertex a), reflects_decide := ⋯ }"
+    },
+    {
+      "equations": [
+        {
+          "name": "SeymourSNC.isSeymourTightVertexDecidable.eq_1",
+          "statement": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (D : SeymourSNC.OrientedGraph V) [inst_2 : DecidableRel D.adj] (v : V), SeymourSNC.isSeymourTightVertexDecidable D v = { decide := (D.secondOutDeg v).beq (D.outDeg v), reflects_decide := ⋯ }"
+        }
+      ],
+      "kind": "instance",
+      "name": "SeymourSNC.isSeymourTightVertexDecidable",
+      "type": "{V : Type u_1} →\n  [inst : Fintype V] →\n    [inst_1 : DecidableEq V] →\n      (D : SeymourSNC.OrientedGraph V) → [inst_2 : DecidableRel D.adj] → (v : V) → Decidable (D.IsSeymourTightVertex v)",
+      "value": "fun {V : Type u_1} [Fintype V] [DecidableEq V] (D : SeymourSNC.OrientedGraph V) [DecidableRel D.adj] (v : V) =>\n  { decide := (D.secondOutDeg v).beq (D.outDeg v), reflects_decide := ⋯ }"
+    },
+    {
+      "equations": [
+        {
+          "name": "SeymourSNC.lexProd.eq_1",
+          "statement": "∀ {I : Type u_1} {F : I → Type u_2} (Q : SeymourSNC.OrientedGraph I) (G : (i : I) → SeymourSNC.OrientedGraph (F i)), SeymourSNC.lexProd Q G = { adj := fun (a b : (i : I) × F i) => Q.adj a.fst b.fst ∨ ∃ (h : a.fst = b.fst), (G a.fst).adj a.snd (⋯ ▸ b.snd), loopless := ⋯, asymm := ⋯ }"
+        }
+      ],
+      "kind": "def",
+      "name": "SeymourSNC.lexProd",
+      "type": "{I : Type u_1} →\n  {F : I → Type u_2} →\n    SeymourSNC.OrientedGraph I → ((i : I) → SeymourSNC.OrientedGraph (F i)) → SeymourSNC.OrientedGraph ((i : I) × F i)",
+      "value": "fun {I : Type u_1} {F : I → Type u_2} (Q : SeymourSNC.OrientedGraph I) (G : (i : I) → SeymourSNC.OrientedGraph (F i)) =>\n  { adj := fun (a b : (i : I) × F i) => Q.adj a.fst b.fst ∨ ∃ (h : a.fst = b.fst), (G a.fst).adj a.snd (⋯ ▸ b.snd),\n    loopless := ⋯, asymm := ⋯ }"
+    },
+    {
+      "equations": [
+        {
+          "name": "SeymourSNC.lexProdDecidableRel.eq_1",
+          "statement": "∀ {I : Type u_1} [inst : DecidableEq I] {F : I → Type u_2} (Q : SeymourSNC.OrientedGraph I) [inst_1 : DecidableRel Q.adj] (G : (i : I) → SeymourSNC.OrientedGraph (F i)) [inst_2 : (i : I) → DecidableRel (G i).adj] (a b : (i : I) × F i), SeymourSNC.lexProdDecidableRel Q G a b = if hQ : Q.adj a.fst b.fst then isTrue ⋯ else if heq : a.fst = b.fst then if hG : (G a.fst).adj a.snd (⋯ ▸ b.snd) then isTrue ⋯ else isFalse ⋯ else isFalse ⋯"
+        }
+      ],
+      "kind": "instance",
+      "name": "SeymourSNC.lexProdDecidableRel",
+      "type": "{I : Type u_1} →\n  [DecidableEq I] →\n    {F : I → Type u_2} →\n      (Q : SeymourSNC.OrientedGraph I) →\n        [DecidableRel Q.adj] →\n          (G : (i : I) → SeymourSNC.OrientedGraph (F i)) →\n            [(i : I) → DecidableRel (G i).adj] → DecidableRel (SeymourSNC.lexProd Q G).adj",
+      "value": "fun {I : Type u_1} [DecidableEq I] {F : I → Type u_2} (Q : SeymourSNC.OrientedGraph I) [DecidableRel Q.adj]\n    (G : (i : I) → SeymourSNC.OrientedGraph (F i)) [(i : I) → DecidableRel (G i).adj] (a b : (i : I) × F i) =>\n  if hQ : Q.adj a.fst b.fst then isTrue ⋯\n  else if heq : a.fst = b.fst then if hG : (G a.fst).adj a.snd (⋯ ▸ b.snd) then isTrue ⋯ else isFalse ⋯ else isFalse ⋯"
+    },
+    {
+      "equations": [
+        {
+          "name": "SeymourSNC.m3InvPoly.eq_1",
+          "statement": "∀ (γ : ℝ), SeymourSNC.m3InvPoly γ = -7463 / 6690 + 28639207 / 22378050 * γ + 12559631 / 2237805 * γ ^ 2 + 4245199 / 2237805 * γ ^ 3 + -11334778 / 2237805 * γ ^ 4 + -67386956 / 11189025 * γ ^ 5 + 1009792 / 745935 * γ ^ 6 + 153664 / 49729 * γ ^ 7"
+        }
+      ],
+      "kind": "def",
+      "name": "SeymourSNC.m3InvPoly",
+      "type": "ℝ → ℝ",
+      "value": "fun (γ : ℝ) =>\n  -7463 / 6690 + 28639207 / 22378050 * γ + 12559631 / 2237805 * γ ^ 2 + 4245199 / 2237805 * γ ^ 3 +\n          -11334778 / 2237805 * γ ^ 4 +\n        -67386956 / 11189025 * γ ^ 5 +\n      1009792 / 745935 * γ ^ 6 +\n    153664 / 49729 * γ ^ 7"
+    },
+    {
+      "equations": [
+        {
+          "name": "SeymourSNC.m4InvPoly.eq_1",
+          "statement": "∀ (γ : ℝ), SeymourSNC.m4InvPoly γ = -13993 / 13014 + 216077471 / 169364196 * γ + 929837575 / 169364196 * γ ^ 2 + 76072475 / 42341049 * γ ^ 3 + -415658125 / 84682098 * γ ^ 4 + -246215000 / 42341049 * γ ^ 5 + 6031250 / 4704561 * γ ^ 6 + 1562500 / 522729 * γ ^ 7"
+        }
+      ],
+      "kind": "def",
+      "name": "SeymourSNC.m4InvPoly",
+      "type": "ℝ → ℝ",
+      "value": "fun (γ : ℝ) =>\n  -13993 / 13014 + 216077471 / 169364196 * γ + 929837575 / 169364196 * γ ^ 2 + 76072475 / 42341049 * γ ^ 3 +\n          -415658125 / 84682098 * γ ^ 4 +\n        -246215000 / 42341049 * γ ^ 5 +\n      6031250 / 4704561 * γ ^ 6 +\n    1562500 / 522729 * γ ^ 7"
+    },
+    {
+      "equations": [
+        {
+          "name": "SeymourSNC.m5InvPoly.eq_1",
+          "statement": "∀ (γ : ℝ), SeymourSNC.m5InvPoly γ = -126083 / 117234 + 17511669431 / 13743810756 * γ + 75410797375 / 13743810756 * γ ^ 2 + 12360486325 / 6871905378 * γ ^ 3 + -2590174375 / 528608106 * γ ^ 4 + -19958240000 / 3435952689 * γ ^ 5 + 54156250 / 42419169 * γ ^ 6 + 14062500 / 4713241 * γ ^ 7"
+        }
+      ],
+      "kind": "def",
+      "name": "SeymourSNC.m5InvPoly",
+      "type": "ℝ → ℝ",
+      "value": "fun (γ : ℝ) =>\n  -126083 / 117234 + 17511669431 / 13743810756 * γ + 75410797375 / 13743810756 * γ ^ 2 +\n            12360486325 / 6871905378 * γ ^ 3 +\n          -2590174375 / 528608106 * γ ^ 4 +\n        -19958240000 / 3435952689 * γ ^ 5 +\n      54156250 / 42419169 * γ ^ 6 +\n    14062500 / 4713241 * γ ^ 7"
+    },
+    {
+      "equations": [
+        {
+          "name": "SeymourSNC.orientedMatrixGraphDecidableRel.eq_1",
+          "statement": "∀ {n : ℕ} (M : SeymourSNC.OrientedMatrix n) (u v : Fin n), SeymourSNC.orientedMatrixGraphDecidableRel M u v = SeymourSNC.orientedMatrixGraphDecidableRel._aux_1 M u v"
+        }
+      ],
+      "kind": "instance",
+      "name": "SeymourSNC.orientedMatrixGraphDecidableRel",
+      "type": "{n : ℕ} → (M : SeymourSNC.OrientedMatrix n) → DecidableRel M.toOrientedGraph.adj",
+      "value": "fun {n : ℕ} (M : SeymourSNC.OrientedMatrix n) (u v : Fin n) => SeymourSNC.orientedMatrixGraphDecidableRel._aux_1 M u v"
+    },
+    {
+      "kind": "def",
+      "name": "SeymourSNC.pisaNonTight6AdjBool",
+      "type": "Fin 6 → Fin 6 → Bool",
+      "value": "fun (u v : Fin 6) =>\n  have a := ↑u;\n  have b := ↑v;\n  a == 0 && (b == 4 || b == 5) || a == 1 && (b == 4 || b == 5) || a == 2 && (b == 0 || b == 1) ||\n        a == 3 && (b == 0 || b == 1) ||\n      a == 4 && (b == 2 || b == 3) ||\n    a == 5 && (b == 2 || b == 3 || b == 4)",
+      "value_typed": "fun (u v : Fin 6) =>\n  have a := (↑u : ℕ);\n  have b := (↑v : ℕ);\n  a == 0 && (b == 4 || b == 5) || a == 1 && (b == 4 || b == 5) || a == 2 && (b == 0 || b == 1) ||\n        a == 3 && (b == 0 || b == 1) ||\n      a == 4 && (b == 2 || b == 3) ||\n    a == 5 && (b == 2 || b == 3 || b == 4)"
+    },
+    {
+      "equations": [
+        {
+          "name": "SeymourSNC.pisaNonTight6DecidableRel.eq_1",
+          "statement": "∀ (u v : Fin 6), SeymourSNC.pisaNonTight6DecidableRel u v = SeymourSNC.pisaNonTight6DecidableRel._aux_1 u v"
+        }
+      ],
+      "kind": "instance",
+      "name": "SeymourSNC.pisaNonTight6DecidableRel",
+      "type": "DecidableRel SeymourSNC.PisaNonTight6.adj",
+      "value": "fun (u v : Fin 6) => SeymourSNC.pisaNonTight6DecidableRel._aux_1 u v"
+    },
+    {
+      "kind": "def",
+      "name": "SeymourSNC.r11AdjBool",
+      "type": "Fin 11 → Fin 11 → Bool",
+      "value": "fun (u v : Fin 11) =>\n  have a := ↑u;\n  have b := ↑v;\n  if a = 0 then decide (1 ≤ b ∧ b ≤ 5)\n  else\n    if b = 0 then decide (6 ≤ a ∧ a ≤ 10)\n    else\n      if a = 1 ∧ b = 2 ∨ a = 2 ∧ b = 3 ∨ a = 3 ∧ b = 1 then true\n      else\n        if (1 ≤ a ∧ a ≤ 3) ∧ 4 ≤ b ∧ b ≤ 7 then true\n        else\n          if (8 ≤ a ∧ a ≤ 10) ∧ 1 ≤ b ∧ b ≤ 3 then true\n          else\n            if a = 8 ∧ b = 9 ∨ a = 9 ∧ b = 10 ∨ a = 10 ∧ b = 8 then true\n            else\n              if (4 ≤ a ∧ a ≤ 7) ∧ 8 ≤ b ∧ b ≤ 10 then true\n              else\n                decide (a = 4 ∧ b = 5 ∨ a = 6 ∧ b = 7 ∨ a = 5 ∧ b = 6 ∨ a = 5 ∧ b = 7 ∨ a = 4 ∧ b = 6 ∨ a = 7 ∧ b = 4)",
+      "value_typed": "fun (u v : Fin 11) =>\n  have a := (↑u : ℕ);\n  have b := (↑v : ℕ);\n  if a = 0 then decide (1 ≤ b ∧ b ≤ 5)\n  else\n    if b = 0 then decide (6 ≤ a ∧ a ≤ 10)\n    else\n      if a = 1 ∧ b = 2 ∨ a = 2 ∧ b = 3 ∨ a = 3 ∧ b = 1 then true\n      else\n        if (1 ≤ a ∧ a ≤ 3) ∧ 4 ≤ b ∧ b ≤ 7 then true\n        else\n          if (8 ≤ a ∧ a ≤ 10) ∧ 1 ≤ b ∧ b ≤ 3 then true\n          else\n            if a = 8 ∧ b = 9 ∨ a = 9 ∧ b = 10 ∨ a = 10 ∧ b = 8 then true\n            else\n              if (4 ≤ a ∧ a ≤ 7) ∧ 8 ≤ b ∧ b ≤ 10 then true\n              else\n                decide (a = 4 ∧ b = 5 ∨ a = 6 ∧ b = 7 ∨ a = 5 ∧ b = 6 ∨ a = 5 ∧ b = 7 ∨ a = 4 ∧ b = 6 ∨ a = 7 ∧ b = 4)"
+    },
+    {
+      "equations": [
+        {
+          "name": "SeymourSNC.r11StarDecidableRel.eq_1",
+          "statement": "∀ (u v : Fin 11), SeymourSNC.r11StarDecidableRel u v = SeymourSNC.r11StarDecidableRel._aux_1 u v"
+        }
+      ],
+      "kind": "instance",
+      "name": "SeymourSNC.r11StarDecidableRel",
+      "type": "DecidableRel SeymourSNC.R11Star.adj",
+      "value": "fun (u v : Fin 11) => SeymourSNC.r11StarDecidableRel._aux_1 u v"
+    },
+    {
+      "kind": "def",
+      "name": "SeymourSNC.thetaParam",
+      "type": "ℝ → ℝ → ℝ → ℝ",
+      "value": "fun (K α γ : ℝ) => 2 + 2 * K * α + 2 * γ + 2 * γ ^ 2 - 2 * (1 + K * α) * SeymourSNC.wParam K α γ"
+    },
+    {
+      "equations": [
+        {
+          "name": "SeymourSNC.tourMaskGraphDecidableRel.eq_1",
+          "statement": "∀ {k : ℕ} (T : SeymourSNC.TourMask k) (u v : Fin k), SeymourSNC.tourMaskGraphDecidableRel T u v = SeymourSNC.tourMaskGraphDecidableRel._aux_1 T u v"
+        }
+      ],
+      "kind": "instance",
+      "name": "SeymourSNC.tourMaskGraphDecidableRel",
+      "type": "{k : ℕ} → (T : SeymourSNC.TourMask k) → DecidableRel T.toOrientedGraph.adj",
+      "value": "fun {k : ℕ} (T : SeymourSNC.TourMask k) (u v : Fin k) => SeymourSNC.tourMaskGraphDecidableRel._aux_1 T u v"
+    },
+    {
+      "equations": [
+        {
+          "name": "SeymourSNC.tourMaskOfOutMasks.eq_1",
+          "statement": "∀ {k : ℕ} (om : Fin k → ℕ) (hloop : ∀ (i : Fin k), (om i).testBit (↑i : ℕ) = false) (htour : ∀ (i j : Fin k), i ≠ j → (om i).testBit (↑j : ℕ) = !(om j).testBit (↑i : ℕ)), SeymourSNC.tourMaskOfOutMasks om hloop htour = ⟨fun (i j : Fin k) => (om i).testBit (↑j : ℕ), ⋯⟩"
+        }
+      ],
+      "kind": "def",
+      "name": "SeymourSNC.tourMaskOfOutMasks",
+      "type": "{k : ℕ} →\n  (om : Fin k → ℕ) →\n    (∀ (i : Fin k), (om i).testBit ↑i = false) →\n      (∀ (i j : Fin k), i ≠ j → (om i).testBit ↑j = !(om j).testBit ↑i) → SeymourSNC.TourMask k",
+      "type_typed": "{k : ℕ} →\n  (om : Fin k → ℕ) →\n    (∀ (i : Fin k), (om i).testBit (↑i : ℕ) = false) →\n      (∀ (i j : Fin k), i ≠ j → (om i).testBit (↑j : ℕ) = !(om j).testBit (↑i : ℕ)) → SeymourSNC.TourMask k",
+      "value": "fun {k : ℕ} (om : Fin k → ℕ) (hloop : ∀ (i : Fin k), (om i).testBit ↑i = false)\n    (htour : ∀ (i j : Fin k), i ≠ j → (om i).testBit ↑j = !(om j).testBit ↑i) =>\n  ⟨fun (i j : Fin k) => (om i).testBit ↑j, ⋯⟩",
+      "value_typed": "fun {k : ℕ} (om : Fin k → ℕ) (hloop : ∀ (i : Fin k), (om i).testBit (↑i : ℕ) = false)\n    (htour : ∀ (i j : Fin k), i ≠ j → (om i).testBit (↑j : ℕ) = !(om j).testBit (↑i : ℕ)) =>\n  ⟨fun (i j : Fin k) => (om i).testBit (↑j : ℕ), ⋯⟩"
+    },
+    {
+      "equations": [
+        {
+          "name": "SeymourSNC.ttBlowup.eq_1",
+          "statement": "∀ {I : Type u_1} (Q : SeymourSNC.OrientedGraph I) (n : I → ℕ), SeymourSNC.ttBlowup Q n = { adj := fun (a b : (i : I) × Fin (n i)) => Q.adj a.fst b.fst ∨ ∃ (h : a.fst = b.fst), (↑a.snd : ℕ) < (↑(⋯ ▸ b.snd) : ℕ), loopless := ⋯, asymm := ⋯ }"
+        }
+      ],
+      "kind": "def",
+      "name": "SeymourSNC.ttBlowup",
+      "type": "{I : Type u_1} → SeymourSNC.OrientedGraph I → (n : I → ℕ) → SeymourSNC.OrientedGraph ((i : I) × Fin (n i))",
+      "value": "fun {I : Type u_1} (Q : SeymourSNC.OrientedGraph I) (n : I → ℕ) =>\n  { adj := fun (a b : (i : I) × Fin (n i)) => Q.adj a.fst b.fst ∨ ∃ (h : a.fst = b.fst), ↑a.snd < ↑(⋯ ▸ b.snd),\n    loopless := ⋯, asymm := ⋯ }",
+      "value_typed": "fun {I : Type u_1} (Q : SeymourSNC.OrientedGraph I) (n : I → ℕ) =>\n  {\n    adj := fun (a b : (i : I) × Fin (n i)) =>\n      Q.adj a.fst b.fst ∨ ∃ (h : a.fst = b.fst), (↑a.snd : ℕ) < (↑(⋯ ▸ b.snd) : ℕ),\n    loopless := ⋯, asymm := ⋯ }"
+    },
+    {
+      "equations": [
+        {
+          "name": "SeymourSNC.ttBlowupDecidableRel.eq_1",
+          "statement": "∀ {I : Type u_1} [inst : DecidableEq I] (Q : SeymourSNC.OrientedGraph I) [inst_1 : DecidableRel Q.adj] (n : I → ℕ) (a b : (i : I) × Fin (n i)), SeymourSNC.ttBlowupDecidableRel Q n a b = if hQ : Q.adj a.fst b.fst then isTrue ⋯ else if heq : a.fst = b.fst then if hlt : (↑a.snd : ℕ) < (↑(⋯ ▸ b.snd) : ℕ) then isTrue ⋯ else isFalse ⋯ else isFalse ⋯"
+        }
+      ],
+      "kind": "instance",
+      "name": "SeymourSNC.ttBlowupDecidableRel",
+      "type": "{I : Type u_1} →\n  [DecidableEq I] →\n    (Q : SeymourSNC.OrientedGraph I) → [DecidableRel Q.adj] → (n : I → ℕ) → DecidableRel (SeymourSNC.ttBlowup Q n).adj",
+      "value": "fun {I : Type u_1} [DecidableEq I] (Q : SeymourSNC.OrientedGraph I) [DecidableRel Q.adj] (n : I → ℕ)\n    (a b : (i : I) × Fin (n i)) =>\n  if hQ : Q.adj a.fst b.fst then isTrue ⋯\n  else if heq : a.fst = b.fst then if hlt : ↑a.snd < ↑(⋯ ▸ b.snd) then isTrue ⋯ else isFalse ⋯ else isFalse ⋯",
+      "value_typed": "fun {I : Type u_1} [DecidableEq I] (Q : SeymourSNC.OrientedGraph I) [DecidableRel Q.adj] (n : I → ℕ)\n    (a b : (i : I) × Fin (n i)) =>\n  if hQ : Q.adj a.fst b.fst then isTrue ⋯\n  else\n    if heq : a.fst = b.fst then if hlt : (↑a.snd : ℕ) < (↑(⋯ ▸ b.snd) : ℕ) then isTrue ⋯ else isFalse ⋯ else isFalse ⋯"
+    },
+    {
+      "kind": "def",
+      "name": "SeymourSNC.unitPerturbWeight",
+      "type": "{V : Type u_1} → [DecidableEq V] → V → V → ℚ",
+      "value": "fun {V : Type u_1} [DecidableEq V] (u₀ x : V) => if x = u₀ then 3 / 2 else 1"
+    },
+    {
+      "kind": "def",
+      "name": "SeymourSNC.wParam",
+      "type": "ℝ → ℝ → ℝ → ℝ",
+      "value": "fun (K α γ : ℝ) => (2 * γ ^ 3 + γ ^ 2 + 2 * K * α * γ) / (1 + K * α * (2 - α))"
+    }
+  ],
+  "footguns": [
+    {
+      "declaration": "SeymourSNC.CirculantConsec",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "SeymourSNC.CirculantConsec",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "SeymourSNC.CirculantConsec_asymm",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "SeymourSNC.CirculantConsec_asymm",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "SeymourSNC.CirculantConsec_loopless",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "SeymourSNC.CirculantConsec_loopless",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "SeymourSNC.D6",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "SeymourSNC.D6",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "SeymourSNC.D6_asymm",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "SeymourSNC.D6_asymm",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "SeymourSNC.D6_loopless",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "SeymourSNC.D6_loopless",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "SeymourSNC.OrientedGraph.IsRegular",
+      "details": [
+        "IsRegular"
+      ],
+      "kind": "shadows_library_name"
+    },
+    {
+      "declaration": "SeymourSNC.P3_star_existsUnique_root",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SeymourSNC.P4_star_existsUnique_root",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SeymourSNC.P5_star_existsUnique_root",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SeymourSNC.circulantConsecDecidableRel",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "SeymourSNC.circulantConsecDecidableRel",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "SeymourSNC.circulant_consec_blowup_period_gcd_iff",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "SeymourSNC.d6DecidableRel",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "SeymourSNC.d6DecidableRel",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "SeymourSNC.dual_perturbations_of_unique_seymour",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SeymourSNC.dual_perturbations_of_unique_seymour",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "SeymourSNC.evalLemma22F",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SeymourSNC.evalMFreeF",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SeymourSNC.gamma3Star",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SeymourSNC.gamma3Star",
+      "details": [
+        "Classical.choose"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SeymourSNC.gamma4Star",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SeymourSNC.gamma4Star",
+      "details": [
+        "Classical.choose"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SeymourSNC.gamma5Star",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SeymourSNC.gamma5Star",
+      "details": [
+        "Classical.choose"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SeymourSNC.gammaHP",
+      "details": [
+        "Classical.choose"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SeymourSNC.hpInvPoly",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SeymourSNC.m3InvPoly",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SeymourSNC.m3_sos_nonpos",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SeymourSNC.m4InvPoly",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SeymourSNC.m4_sos_nonpos",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SeymourSNC.m5InvPoly",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SeymourSNC.m5_sos_nonpos",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SeymourSNC.paper_thm_mfree",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SeymourSNC.regular_tournament_matching_lower_bound",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SeymourSNC.unitPerturbWeight",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SeymourSNC.wParam",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    }
+  ],
+  "kind": "fidelity-packet",
+  "schema_version": 1,
+  "spec_module": "Challenge",
+  "theorems": [
+    {
+      "name": "SeymourSNC.CirculantConsec_asymm",
+      "statement": "∀ (n k : ℕ),\n  2 * k + 1 ≤ n →\n    ∀ {i j : Fin n},\n      (have d := (↑j + n - ↑i) % n;\n        1 ≤ d ∧ d ≤ k) →\n        (have d := (↑i + n - ↑j) % n;\n          1 ≤ d ∧ d ≤ k) →\n          False",
+      "statement_sha256": "e1239400df36e2546e166d9622965913cb2dbe7ed0d0062efcf578da72e6257f",
+      "statement_typed": "∀ (n k : ℕ),\n  2 * k + 1 ≤ n →\n    ∀ {i j : Fin n},\n      (have d := ((↑j : ℕ) + n - (↑i : ℕ)) % n;\n        1 ≤ d ∧ d ≤ k) →\n        (have d := ((↑i : ℕ) + n - (↑j : ℕ)) % n;\n          1 ≤ d ∧ d ≤ k) →\n          False"
+    },
+    {
+      "name": "SeymourSNC.CirculantConsec_loopless",
+      "statement": "∀ (n k : ℕ) (i : Fin n),\n  ¬have d := (↑i + n - ↑i) % n;\n    1 ≤ d ∧ d ≤ k",
+      "statement_sha256": "7f856c248a9cb3f9b05156bd66af5babdb441b291c9f810e95142c708e64d348",
+      "statement_typed": "∀ (n k : ℕ) (i : Fin n),\n  ¬have d := ((↑i : ℕ) + n - (↑i : ℕ)) % n;\n    1 ≤ d ∧ d ≤ k"
+    },
+    {
+      "name": "SeymourSNC.D6_asymm",
+      "statement": "∀ {i j : Fin 6},\n  (have d := (↑j + 6 - ↑i) % 6;\n    d = 1 ∨ d = 2) →\n    (have d := (↑i + 6 - ↑j) % 6;\n      d = 1 ∨ d = 2) →\n      False",
+      "statement_sha256": "5a1dd72d3eec22027c98a2446dcfe0f8582fe343a7c64dade7df6d2d49bc9661",
+      "statement_typed": "∀ {i j : Fin 6},\n  (have d := ((↑j : ℕ) + 6 - (↑i : ℕ)) % 6;\n    d = 1 ∨ d = 2) →\n    (have d := ((↑i : ℕ) + 6 - (↑j : ℕ)) % 6;\n      d = 1 ∨ d = 2) →\n      False"
+    },
+    {
+      "name": "SeymourSNC.D6_loopless",
+      "statement": "∀ (i : Fin 6),\n  ¬have d := (↑i + 6 - ↑i) % 6;\n    d = 1 ∨ d = 2",
+      "statement_sha256": "569f43cc755a9c04b637611b79946409b1e37a787f411cb00dc8810c4a397339",
+      "statement_typed": "∀ (i : Fin 6),\n  ¬have d := ((↑i : ℕ) + 6 - (↑i : ℕ)) % 6;\n    d = 1 ∨ d = 2"
+    },
+    {
+      "name": "SeymourSNC.OrientedGraph.converse_seymourTight_iff_le",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (D : SeymourSNC.OrientedGraph V) [inst_2 : DecidableRel D.adj], D.IsEulerian → D.IsSeymourTight → (D.converse.IsSeymourTight ↔ ∀ (v : V), D.secondInDeg v ≤ D.inDeg v)",
+      "statement_sha256": "f3fdd66dbae478ae814e2624a30aad5562a60e1ed6a8d99cb709b4a03f91392d"
+    },
+    {
+      "name": "SeymourSNC.OrientedGraph.dense_regular_converse_seymourTight",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (D : SeymourSNC.OrientedGraph V) [inst_2 : DecidableRel D.adj] {k : ℕ}, Fintype.card V ≤ 2 * k + 2 → D.IsRegular k → D.IsSeymourTight → D.converse.IsSeymourTight",
+      "statement_sha256": "9985c4766fcb4932df8fa6eb52628d842d98cdc4460a2f74e8d0aa7b5b69d121"
+    },
+    {
+      "name": "SeymourSNC.OrientedGraph.regular_three_order_nine_converse_seymourTight",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (D : SeymourSNC.OrientedGraph V) [inst_2 : DecidableRel D.adj], Fintype.card V = 9 → D.IsRegular 3 → D.IsSeymourTight → D.converse.IsSeymourTight",
+      "statement_sha256": "457a50d3d8f1433e4986a77eff02631937a09dd221b0d2b8d2f5e4aa120a7a86"
+    },
+    {
+      "name": "SeymourSNC.OrientedGraph.sum_secondInDeg_eq_sum_secondOutDeg",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (D : SeymourSNC.OrientedGraph V) [inst_2 : DecidableRel D.adj], ∑ v : V, D.secondInDeg v = ∑ v : V, D.secondOutDeg v",
+      "statement_sha256": "452c6c42489406aa1497e38e5714f6ab4614475df6efe35f4961b6796003847d"
+    },
+    {
+      "name": "SeymourSNC.P3_star_existsUnique_root",
+      "statement": "∃! γ : ℝ, γ ∈ Set.Icc (715 / 1000) (720 / 1000) ∧ SeymourSNC.P3_star γ = 0",
+      "statement_sha256": "3612d84b58daf444cee98c48794f3f8e489cb92d3a6f774264788379b4560e0c"
+    },
+    {
+      "name": "SeymourSNC.P4_star_existsUnique_root",
+      "statement": "∃! γ : ℝ, γ ∈ Set.Icc (715 / 1000) (720 / 1000) ∧ SeymourSNC.P4_star γ = 0",
+      "statement_sha256": "333430cc19ca14402848953c5a471f5d9063829438c85a84fcd66476d0810a26"
+    },
+    {
+      "name": "SeymourSNC.P5_star_existsUnique_root",
+      "statement": "∃! γ : ℝ, γ ∈ Set.Icc (715 / 1000) (720 / 1000) ∧ SeymourSNC.P5_star γ = 0",
+      "statement_sha256": "b30aba8344c924447e22fb2d44d842fbcacb5489ba2a759f30c2ffe70a50a2a1"
+    },
+    {
+      "name": "SeymourSNC.P_HP_existsUnique_root",
+      "statement": "∃! γ : ℝ, γ ∈ Set.Icc 0 1 ∧ SeymourSNC.P_HP γ = 0",
+      "statement_sha256": "8f861e8840a8776941eb1cfffb3f37fcff0aab897233c7f3b93ea037924cdbd0"
+    },
+    {
+      "name": "SeymourSNC.PisaNonTight6_asymm",
+      "statement": "∀ {u v : Fin 6}, SeymourSNC.pisaNonTight6AdjBool u v = true → SeymourSNC.pisaNonTight6AdjBool v u = true → False",
+      "statement_sha256": "7a6b1dc2e14845018eb43698186cfdfba3c28ebc6e543affbade1ab03915413b"
+    },
+    {
+      "name": "SeymourSNC.PisaNonTight6_loopless",
+      "statement": "∀ (v : Fin 6), ¬SeymourSNC.pisaNonTight6AdjBool v v = true",
+      "statement_sha256": "92de56468b0b58f7261b9d831eff40d5da014234c0314a7b5f7a3b13262ec3d0"
+    },
+    {
+      "name": "SeymourSNC.R11Star_asymm",
+      "statement": "∀ {u v : Fin 11}, SeymourSNC.r11AdjBool u v = true → SeymourSNC.r11AdjBool v u = true → False",
+      "statement_sha256": "c3f839f5c73219536ba4d77142496d090a511a2b8a980bca295a35a21bdff59b"
+    },
+    {
+      "name": "SeymourSNC.R11Star_loopless",
+      "statement": "∀ (v : Fin 11), ¬SeymourSNC.r11AdjBool v v = true",
+      "statement_sha256": "c276ec2b527f7533dd02087a36d9a985fa95df52531c0e0e7e076ed513a1d944"
+    },
+    {
+      "name": "SeymourSNC.R11Star_other_vertices_strong",
+      "statement": "∀ (v : Fin 11), v ≠ 0 → SeymourSNC.R11Star.IsStrongSeymourVertex v",
+      "statement_sha256": "4c26e4195393bca2f5fb8686fe586a0035dc3065784b3110d86246d5886c296a"
+    },
+    {
+      "name": "SeymourSNC.R11Star_vertex0_exact_matching",
+      "statement": "SeymourSNC.R11Star.HasExactMaxMatching 0 4",
+      "statement_sha256": "b105f399f0f25f307c20fc60371c78e1d50072161545ccbf2dbaad99e874757d"
+    },
+    {
+      "name": "SeymourSNC.circulant_consec_blowup_period_gcd_iff",
+      "statement": "∀ {n k : ℕ},\n  1 ≤ k →\n    ∀ (hnk : 2 * k + 1 ≤ n) {F : Fin n → Type u_1} [inst : (i : Fin n) → Fintype (F i)] [inst_1 : (i : Fin n) → DecidableEq (F i)] [∀ (i : Fin n), Nonempty (F i)] (G : (i : Fin n) → SeymourSNC.OrientedGraph (F i)) [inst_3 : (i : Fin n) → DecidableRel (G i).adj],\n      let Q := SeymourSNC.CirculantConsec n k hnk;\n      let O := SeymourSNC.lexProd Q G;\n      have d := n.gcd k;\n      have hn := ⋯;\n      have s := fun (i : Fin n) => Fintype.card (F i);\n      have hasPeriod := ∀ (i : Fin n), s ⟨(↑i + d) % n, ⋯⟩ = s i;\n      (hasPeriod → (O.IsSeymourTight ↔ ∀ (i : Fin n), (G i).IsSeymourTight) ∧ (O.IsEulerian ↔ ∀ (i : Fin n), (G i).IsEulerian) ∧ (O.converse.IsSeymourTight ↔ ∀ (i : Fin n), (G i).converse.IsSeymourTight)) ∧ ((∀ (i : Fin n), ∃ (x : F i), (G i).IsSeymourVertex x) → O.IsSeymourTight → hasPeriod)",
+      "statement_sha256": "f193a87a2f5b7c83f48479050e33543122bd245b2df9e6241435688ecd31d76d",
+      "statement_typed": "∀ {n k : ℕ},\n  1 ≤ k →\n    ∀ (hnk : 2 * k + 1 ≤ n) {F : Fin n → Type u_1} [inst : (i : Fin n) → Fintype (F i)] [inst_1 : (i : Fin n) → DecidableEq (F i)] [∀ (i : Fin n), Nonempty (F i)] (G : (i : Fin n) → SeymourSNC.OrientedGraph (F i)) [inst_3 : (i : Fin n) → DecidableRel (G i).adj],\n      let Q := SeymourSNC.CirculantConsec n k hnk;\n      let O := SeymourSNC.lexProd Q G;\n      have d := n.gcd k;\n      have hn := ⋯;\n      have s := fun (i : Fin n) => Fintype.card (F i);\n      have hasPeriod := ∀ (i : Fin n), s ⟨((↑i : ℕ) + d) % n, ⋯⟩ = s i;\n      (hasPeriod → (O.IsSeymourTight ↔ ∀ (i : Fin n), (G i).IsSeymourTight) ∧ (O.IsEulerian ↔ ∀ (i : Fin n), (G i).IsEulerian) ∧ (O.converse.IsSeymourTight ↔ ∀ (i : Fin n), (G i).converse.IsSeymourTight)) ∧ ((∀ (i : Fin n), ∃ (x : F i), (G i).IsSeymourVertex x) → O.IsSeymourTight → hasPeriod)"
+    },
+    {
+      "name": "SeymourSNC.circulant_tournament_all_strong",
+      "statement": "∀ {n : ℕ} [inst : NeZero n] (S : Finset (ZMod n)) (h0 : 0 ∉ S) (hasymm : ∀ s ∈ S, -s ∉ S), (SeymourSNC.CirculantGraph S h0 hasymm).IsTournament → ∀ (v : ZMod n), (SeymourSNC.CirculantGraph S h0 hasymm).IsStrongSeymourVertex v",
+      "statement_sha256": "5b98067ae1dff718f81efb651d37d0fac5af88819b80c2e6c82345536f23723b"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℚ",
+        "Nat.cast : ℕ → ℤ"
+      ],
+      "name": "SeymourSNC.dual_perturbations_of_unique_seymour",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (D : SeymourSNC.OrientedGraph V) [inst_2 : DecidableRel D.adj],\n  (∀ (v : V), 0 < D.outDeg v) →\n    ∀ {v₀ : V},\n      D.IsSeymourVertex v₀ →\n        (∀ (v : V), D.IsSeymourVertex v → v = v₀) →\n          (∀ (η : V → ℚ), (∀ (x : V), 0 < η x) → SeymourSNC.HasWeightedSNC D η) →\n            have s := D.secondOutDeg v₀ - D.outDeg v₀;\n            1 ≤ s ∧ (∃ (v₁ : V), v₁ ≠ v₀ ∧ ⌈↑(D.outDeg v₀) * (↑(D.outDeg v₁) - ↑(D.secondOutDeg v₁)) / ↑s⌉ ≤ ↑(D.secondOutNbr v₁ ∩ D.outNbr v₀).card - ↑(D.outNbr v₁ ∩ D.outNbr v₀).card) ∧ ∃ (v₂ : V), v₂ ≠ v₀ ∧ ⌈↑(D.secondOutDeg v₀) * (↑(D.outDeg v₂) - ↑(D.secondOutDeg v₂)) / ↑s⌉ ≤ ↑(D.outNbr v₂ ∩ D.secondOutNbr v₀).card - ↑(D.secondOutNbr v₂ ∩ D.secondOutNbr v₀).card",
+      "statement_sha256": "bbeedf893b681c64d8b5c6cc8319b44a689ba701f878324954a147da6fd1ae91",
+      "statement_typed": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (D : SeymourSNC.OrientedGraph V) [inst_2 : DecidableRel D.adj],\n  (∀ (v : V), 0 < D.outDeg v) →\n    ∀ {v₀ : V},\n      D.IsSeymourVertex v₀ →\n        (∀ (v : V), D.IsSeymourVertex v → v = v₀) →\n          (∀ (η : V → ℚ), (∀ (x : V), 0 < η x) → SeymourSNC.HasWeightedSNC D η) →\n            have s := D.secondOutDeg v₀ - D.outDeg v₀;\n            1 ≤ s ∧ (∃ (v₁ : V), v₁ ≠ v₀ ∧ ⌈(↑(D.outDeg v₀) : ℚ) * ((↑(D.outDeg v₁) : ℚ) - (↑(D.secondOutDeg v₁) : ℚ)) / (↑s : ℚ)⌉ ≤ (↑(D.secondOutNbr v₁ ∩ D.outNbr v₀).card : ℤ) - (↑(D.outNbr v₁ ∩ D.outNbr v₀).card : ℤ)) ∧ ∃ (v₂ : V), v₂ ≠ v₀ ∧ ⌈(↑(D.secondOutDeg v₀) : ℚ) * ((↑(D.outDeg v₂) : ℚ) - (↑(D.secondOutDeg v₂) : ℚ)) / (↑s : ℚ)⌉ ≤ (↑(D.outNbr v₂ ∩ D.secondOutNbr v₀).card : ℤ) - (↑(D.secondOutNbr v₂ ∩ D.secondOutNbr v₀).card : ℤ)"
+    },
+    {
+      "name": "SeymourSNC.dzitsoevOutMask_loop",
+      "statement": "∀ (i : Fin 6), (SeymourSNC.dzitsoevOutMask i).testBit ↑i = false",
+      "statement_sha256": "6b972ebb27ba2d142aa221a3afcc1f2349e2c459dfd7184dcc87d86e5ce7ca27",
+      "statement_typed": "∀ (i : Fin 6), (SeymourSNC.dzitsoevOutMask i).testBit (↑i : ℕ) = false"
+    },
+    {
+      "name": "SeymourSNC.dzitsoevOutMask_tour",
+      "statement": "∀ (i j : Fin 6), i ≠ j → (SeymourSNC.dzitsoevOutMask i).testBit ↑j = !(SeymourSNC.dzitsoevOutMask j).testBit ↑i",
+      "statement_sha256": "21eec8fe74ff34b7a23ead62e1620d1e8187b2d5d85cc69696809fd88b489dc8",
+      "statement_typed": "∀ (i j : Fin 6), i ≠ j → (SeymourSNC.dzitsoevOutMask i).testBit (↑j : ℕ) = !(SeymourSNC.dzitsoevOutMask j).testBit (↑i : ℕ)"
+    },
+    {
+      "name": "SeymourSNC.dzitsoev_36_witness",
+      "statement": "∑ i : Fin 6, SeymourSNC.dzitsoev36Sizes i = 36 ∧ (SeymourSNC.emptyBlowup SeymourSNC.DzitsoevQ SeymourSNC.dzitsoev36Sizes).arcCount = 509 ∧ (SeymourSNC.ttBlowup SeymourSNC.DzitsoevQ SeymourSNC.dzitsoev36Sizes).arcCount = 630 ∧ (¬∃ (v : (i : Fin 6) × Fin (SeymourSNC.dzitsoev36Sizes i)), (SeymourSNC.emptyBlowup SeymourSNC.DzitsoevQ SeymourSNC.dzitsoev36Sizes).IsStrongSeymourVertex v) ∧ ¬∃ (v : (i : Fin 6) × Fin (SeymourSNC.dzitsoev36Sizes i)), (SeymourSNC.ttBlowup SeymourSNC.DzitsoevQ SeymourSNC.dzitsoev36Sizes).IsStrongSeymourVertex v",
+      "statement_sha256": "0281999ceddfa4d8c9fe03b38d65a16738a4067e91e125caa4b1786daa0d5568"
+    },
+    {
+      "name": "SeymourSNC.dzitsoev_del05_51_witness",
+      "statement": "∑ i : Fin 6, SeymourSNC.dzitsoevDel05Sizes i = 51 ∧ (SeymourSNC.emptyBlowup (SeymourSNC.delOneArc SeymourSNC.DzitsoevQ 0 5) SeymourSNC.dzitsoevDel05Sizes).arcCount = 985 ∧ (¬∃ (v : (i : Fin 6) × Fin (SeymourSNC.dzitsoevDel05Sizes i)), (SeymourSNC.emptyBlowup (SeymourSNC.delOneArc SeymourSNC.DzitsoevQ 0 5) SeymourSNC.dzitsoevDel05Sizes).IsStrongSeymourVertex v) ∧ ¬∃ (v : (i : Fin 6) × Fin (SeymourSNC.dzitsoevDel05Sizes i)), (SeymourSNC.ttBlowup (SeymourSNC.delOneArc SeymourSNC.DzitsoevQ 0 5) SeymourSNC.dzitsoevDel05Sizes).IsStrongSeymourVertex v",
+      "statement_sha256": "eac5f8830d0bb9d9bf1e6a1a6ed32e05329581616406bf31316c3f62c9d99199"
+    },
+    {
+      "name": "SeymourSNC.emptyBlowup_exists_strong_iff",
+      "statement": "∀ {I : Type u_1} [inst : Fintype I] [inst_1 : DecidableEq I] (Q : SeymourSNC.OrientedGraph I) [inst_2 : DecidableRel Q.adj] (n : I → ℕ), (∀ (j : I), 1 ≤ n j) → ((∃ (v : (i : I) × Fin (n i)), (SeymourSNC.emptyBlowup Q n).IsStrongSeymourVertex v) ↔ ∃ (i : I), ¬SeymourSNC.HasBlowupHallViolation Q n i)",
+      "statement_sha256": "5c3510880a56d4b74539c22cc54b5fd9846c9fbdf9f72382792f24d1ec10605a"
+    },
+    {
+      "name": "SeymourSNC.forcing_outDeg_ge_three_of_unique_seymour",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (D : SeymourSNC.OrientedGraph V) [inst_2 : DecidableRel D.adj], (∀ (v : V), 0 < D.outDeg v) → ∀ {v₀ : V}, (∀ (v : V), D.IsSeymourVertex v → v = v₀) → (∀ (v : V), v ≠ v₀ → 3 ≤ D.outDeg v) ∧ ∀ (u : V), D.outDeg v₀ = 1 → D.adj v₀ u → D.secondOutNbr v₀ = D.outNbr u ∧ 3 ≤ D.outDeg u",
+      "statement_sha256": "0e5f2f2de2f2b696a69533e21463407713e8d66e15505820ddd67b0336335c11"
+    },
+    {
+      "name": "SeymourSNC.halkiewicz_pisa_ne_sc_seymourTight_at_six",
+      "statement": "(SeymourSNC.D6.IsPisaGraph ∧ SeymourSNC.D6.IsSeymourTight) ∧ SeymourSNC.PisaNonTight6.IsPisaGraph ∧ ¬SeymourSNC.PisaNonTight6.IsSeymourTight",
+      "statement_sha256": "d6d31de580b869e1c2e055ad52155aedd15bf4104eca84bc2acd0d21f9221a5f"
+    },
+    {
+      "cast_targets": [
+        "Rat.cast : ℚ → ℝ"
+      ],
+      "name": "SeymourSNC.hp_primal_barrier_rational",
+      "statement": "∀ {μ w : ℚ}, SeymourSNC.gammaHP < ↑μ → μ ≤ 1 → 1 ≤ w → ∃ (x : SeymourSNC.Lemma22VecQ), SeymourSNC.IsLemma22Feasible x.toReal ↑μ ↑w",
+      "statement_sha256": "2f60e403226ea826010de0183e8ca0f28b532db3167eb70202593a3b87cd2156",
+      "statement_typed": "∀ {μ w : ℚ}, SeymourSNC.gammaHP < (↑μ : ℝ) → μ ≤ 1 → 1 ≤ w → ∃ (x : SeymourSNC.Lemma22VecQ), SeymourSNC.IsLemma22Feasible x.toReal (↑μ : ℝ) (↑w : ℝ)"
+    },
+    {
+      "name": "SeymourSNC.hp_sos_nonpos",
+      "statement": "∀ (y1 y2 y3 y4 : ℝ), 0 ≤ (SeymourSNC.hpReducedVec SeymourSNC.gammaHP (SeymourSNC.hpInvPoly SeymourSNC.gammaHP) (SeymourSNC.thetaParam 0 0 SeymourSNC.gammaHP) y1 y2 y3 y4).x21 - (SeymourSNC.hpReducedVec SeymourSNC.gammaHP (SeymourSNC.hpInvPoly SeymourSNC.gammaHP) (SeymourSNC.thetaParam 0 0 SeymourSNC.gammaHP) y1 y2 y3 y4).x12 - (SeymourSNC.hpReducedVec SeymourSNC.gammaHP (SeymourSNC.hpInvPoly SeymourSNC.gammaHP) (SeymourSNC.thetaParam 0 0 SeymourSNC.gammaHP) y1 y2 y3 y4).x13 → 0 ≤ (SeymourSNC.hpReducedVec SeymourSNC.gammaHP (SeymourSNC.hpInvPoly SeymourSNC.gammaHP) (SeymourSNC.thetaParam 0 0 SeymourSNC.gammaHP) y1 y2 y3 y4).x21 → 0 ≤ (SeymourSNC.hpReducedVec SeymourSNC.gammaHP (SeymourSNC.hpInvPoly SeymourSNC.gammaHP) (SeymourSNC.thetaParam 0 0 SeymourSNC.gammaHP) y1 y2 y3 y4).x22 → 0 ≤ (SeymourSNC.hpReducedVec SeymourSNC.gammaHP (SeymourSNC.hpInvPoly SeymourSNC.gammaHP) (SeymourSNC.thetaParam 0 0 SeymourSNC.gammaHP) y1 y2 y3 y4).x32 → 0 ≤ (SeymourSNC.hpReducedVec SeymourSNC.gammaHP (SeymourSNC.hpInvPoly SeymourSNC.gammaHP) (SeymourSNC.thetaParam 0 0 SeymourSNC.gammaHP) y1 y2 y3 y4).x33 → SeymourSNC.evalMFreeF 0 0 (SeymourSNC.hpReducedVec SeymourSNC.gammaHP (SeymourSNC.hpInvPoly SeymourSNC.gammaHP) (SeymourSNC.thetaParam 0 0 SeymourSNC.gammaHP) y1 y2 y3 y4) (SeymourSNC.wParam 0 0 SeymourSNC.gammaHP) ≤ 0",
+      "statement_sha256": "25a8d654f91033f20ac9dd693336b87f8043f48a415d5efe6baa4d80f1bd3795"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "SeymourSNC.internal_outDeg_concentration_X11",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (D : SeymourSNC.OrientedGraph V) [inst_2 : DecidableRel D.adj] (u v : V) {w : ℝ},\n  0 < w →\n    (∀ y ∈ D.outNbr u, w * ↑(D.outNbr v ∩ D.outNbr u).card + ↑(D.outNbr v ∩ D.secondOutNbr u).card ≤ w * ↑(D.outNbr y ∩ D.outNbr u).card + ↑(D.outNbr y ∩ D.secondOutNbr u).card) →\n      have X1 := D.outNbr u;\n      have X2 := D.secondOutNbr u;\n      have X11 := X1 ∩ D.outNbr v;\n      have X12 := X1 ∩ D.secondOutNbr v;\n      have X22 := X2 ∩ D.secondOutNbr v;\n      ∀ y ∈ X11, w * (↑X11.card - ↑X12.card) - ↑X22.card ≤ w * ↑(D.outNbr y ∩ X11).card",
+      "statement_sha256": "f0dcdbefd9823b06cafcdf51d071485c07a292713fe04f520a079d71e9f01f85",
+      "statement_typed": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (D : SeymourSNC.OrientedGraph V) [inst_2 : DecidableRel D.adj] (u v : V) {w : ℝ},\n  0 < w →\n    (∀ y ∈ D.outNbr u, w * (↑(D.outNbr v ∩ D.outNbr u).card : ℝ) + (↑(D.outNbr v ∩ D.secondOutNbr u).card : ℝ) ≤ w * (↑(D.outNbr y ∩ D.outNbr u).card : ℝ) + (↑(D.outNbr y ∩ D.secondOutNbr u).card : ℝ)) →\n      have X1 := D.outNbr u;\n      have X2 := D.secondOutNbr u;\n      have X11 := X1 ∩ D.outNbr v;\n      have X12 := X1 ∩ D.secondOutNbr v;\n      have X22 := X2 ∩ D.secondOutNbr v;\n      ∀ y ∈ X11, w * ((↑X11.card : ℝ) - (↑X12.card : ℝ)) - (↑X22.card : ℝ) ≤ w * (↑(D.outNbr y ∩ X11).card : ℝ)"
+    },
+    {
+      "name": "SeymourSNC.lexProd_D6_period3_rigidity",
+      "statement": "∀ {F : Fin 6 → Type u_1} [inst : (i : Fin 6) → Fintype (F i)] [inst_1 : (i : Fin 6) → DecidableEq (F i)] [∀ (i : Fin 6), Nonempty (F i)] (G : (i : Fin 6) → SeymourSNC.OrientedGraph (F i)) [inst_3 : (i : Fin 6) → DecidableRel (G i).adj], (∀ (i : Fin 6), Fintype.card (F (i + 3)) = Fintype.card (F i)) → ((∃ (x : F 0), (G 0).IsSeymourVertex x) ∨ ∃ (x : F 3), (G 3).IsSeymourVertex x) → ((∃ (x : F 1), (G 1).IsSeymourVertex x) ∨ ∃ (x : F 4), (G 4).IsSeymourVertex x) → ((∃ (x : F 2), (G 2).IsSeymourVertex x) ∨ ∃ (x : F 5), (G 5).IsSeymourVertex x) → ((SeymourSNC.lexProd SeymourSNC.D6 G).IsEulerian ∧ (SeymourSNC.lexProd SeymourSNC.D6 G).IsSeymourTight ↔ (∀ (i j : Fin 6), Fintype.card (F i) = Fintype.card (F j)) ∧ ∀ (i : Fin 6), (G i).IsEulerian ∧ (G i).IsSeymourTight) ∧ ((∀ (i j : Fin 6), Fintype.card (F i) = Fintype.card (F j)) → ((SeymourSNC.lexProd SeymourSNC.D6 G).converse.IsSeymourTight ↔ ∀ (i : Fin 6), (G i).converse.IsSeymourTight))",
+      "statement_sha256": "015c768a756d2c42a3e23a6e946726c6b2d602eb607a57c3529e81ca83f56707"
+    },
+    {
+      "name": "SeymourSNC.lexProd_asymm",
+      "statement": "∀ {I : Type u_1} {F : I → Type u_2} (Q : SeymourSNC.OrientedGraph I) (G : (i : I) → SeymourSNC.OrientedGraph (F i)) {a b : (i : I) × F i}, (Q.adj a.fst b.fst ∨ ∃ (h : a.fst = b.fst), (G a.fst).adj a.snd (⋯ ▸ b.snd)) → (Q.adj b.fst a.fst ∨ ∃ (h : b.fst = a.fst), (G b.fst).adj b.snd (⋯ ▸ a.snd)) → False",
+      "statement_sha256": "6a45a35e0751a12f552cafe6616ae1ce7f58f380e0e247dd32eb44806fe4b1f5"
+    },
+    {
+      "name": "SeymourSNC.m3_sos_nonpos",
+      "statement": "∀ (y1 y2 y3 y4 : ℝ), 0 ≤ (SeymourSNC.hpReducedVec SeymourSNC.gamma3Star (SeymourSNC.m3InvPoly SeymourSNC.gamma3Star) (SeymourSNC.thetaParam 1 (1 / 14) SeymourSNC.gamma3Star) y1 y2 y3 y4).x21 - (SeymourSNC.hpReducedVec SeymourSNC.gamma3Star (SeymourSNC.m3InvPoly SeymourSNC.gamma3Star) (SeymourSNC.thetaParam 1 (1 / 14) SeymourSNC.gamma3Star) y1 y2 y3 y4).x12 - (SeymourSNC.hpReducedVec SeymourSNC.gamma3Star (SeymourSNC.m3InvPoly SeymourSNC.gamma3Star) (SeymourSNC.thetaParam 1 (1 / 14) SeymourSNC.gamma3Star) y1 y2 y3 y4).x13 → 0 ≤ (SeymourSNC.hpReducedVec SeymourSNC.gamma3Star (SeymourSNC.m3InvPoly SeymourSNC.gamma3Star) (SeymourSNC.thetaParam 1 (1 / 14) SeymourSNC.gamma3Star) y1 y2 y3 y4).x21 → 0 ≤ (SeymourSNC.hpReducedVec SeymourSNC.gamma3Star (SeymourSNC.m3InvPoly SeymourSNC.gamma3Star) (SeymourSNC.thetaParam 1 (1 / 14) SeymourSNC.gamma3Star) y1 y2 y3 y4).x22 → 0 ≤ (SeymourSNC.hpReducedVec SeymourSNC.gamma3Star (SeymourSNC.m3InvPoly SeymourSNC.gamma3Star) (SeymourSNC.thetaParam 1 (1 / 14) SeymourSNC.gamma3Star) y1 y2 y3 y4).x32 → 0 ≤ (SeymourSNC.hpReducedVec SeymourSNC.gamma3Star (SeymourSNC.m3InvPoly SeymourSNC.gamma3Star) (SeymourSNC.thetaParam 1 (1 / 14) SeymourSNC.gamma3Star) y1 y2 y3 y4).x33 → SeymourSNC.evalMFreeF 1 (1 / 14) (SeymourSNC.hpReducedVec SeymourSNC.gamma3Star (SeymourSNC.m3InvPoly SeymourSNC.gamma3Star) (SeymourSNC.thetaParam 1 (1 / 14) SeymourSNC.gamma3Star) y1 y2 y3 y4) (SeymourSNC.wParam 1 (1 / 14) SeymourSNC.gamma3Star) ≤ 0",
+      "statement_sha256": "7ae5471f6f8f497b2db70ddcf6dcea227d2eb7aa8c1d1289c957e8e6292855bb"
+    },
+    {
+      "name": "SeymourSNC.m4_sos_nonpos",
+      "statement": "∀ (y1 y2 y3 y4 : ℝ), 0 ≤ (SeymourSNC.hpReducedVec SeymourSNC.gamma4Star (SeymourSNC.m4InvPoly SeymourSNC.gamma4Star) (SeymourSNC.thetaParam 2 (1 / 25) SeymourSNC.gamma4Star) y1 y2 y3 y4).x21 - (SeymourSNC.hpReducedVec SeymourSNC.gamma4Star (SeymourSNC.m4InvPoly SeymourSNC.gamma4Star) (SeymourSNC.thetaParam 2 (1 / 25) SeymourSNC.gamma4Star) y1 y2 y3 y4).x12 - (SeymourSNC.hpReducedVec SeymourSNC.gamma4Star (SeymourSNC.m4InvPoly SeymourSNC.gamma4Star) (SeymourSNC.thetaParam 2 (1 / 25) SeymourSNC.gamma4Star) y1 y2 y3 y4).x13 → 0 ≤ (SeymourSNC.hpReducedVec SeymourSNC.gamma4Star (SeymourSNC.m4InvPoly SeymourSNC.gamma4Star) (SeymourSNC.thetaParam 2 (1 / 25) SeymourSNC.gamma4Star) y1 y2 y3 y4).x21 → 0 ≤ (SeymourSNC.hpReducedVec SeymourSNC.gamma4Star (SeymourSNC.m4InvPoly SeymourSNC.gamma4Star) (SeymourSNC.thetaParam 2 (1 / 25) SeymourSNC.gamma4Star) y1 y2 y3 y4).x22 → 0 ≤ (SeymourSNC.hpReducedVec SeymourSNC.gamma4Star (SeymourSNC.m4InvPoly SeymourSNC.gamma4Star) (SeymourSNC.thetaParam 2 (1 / 25) SeymourSNC.gamma4Star) y1 y2 y3 y4).x32 → 0 ≤ (SeymourSNC.hpReducedVec SeymourSNC.gamma4Star (SeymourSNC.m4InvPoly SeymourSNC.gamma4Star) (SeymourSNC.thetaParam 2 (1 / 25) SeymourSNC.gamma4Star) y1 y2 y3 y4).x33 → SeymourSNC.evalMFreeF 2 (1 / 25) (SeymourSNC.hpReducedVec SeymourSNC.gamma4Star (SeymourSNC.m4InvPoly SeymourSNC.gamma4Star) (SeymourSNC.thetaParam 2 (1 / 25) SeymourSNC.gamma4Star) y1 y2 y3 y4) (SeymourSNC.wParam 2 (1 / 25) SeymourSNC.gamma4Star) ≤ 0",
+      "statement_sha256": "a4ef69ed5411987b0450e1f094aaca3526cb26746777c40d691f05dc0a068363"
+    },
+    {
+      "name": "SeymourSNC.m5_sos_nonpos",
+      "statement": "∀ (y1 y2 y3 y4 : ℝ), 0 ≤ (SeymourSNC.hpReducedVec SeymourSNC.gamma5Star (SeymourSNC.m5InvPoly SeymourSNC.gamma5Star) (SeymourSNC.thetaParam 3 (2 / 75) SeymourSNC.gamma5Star) y1 y2 y3 y4).x21 - (SeymourSNC.hpReducedVec SeymourSNC.gamma5Star (SeymourSNC.m5InvPoly SeymourSNC.gamma5Star) (SeymourSNC.thetaParam 3 (2 / 75) SeymourSNC.gamma5Star) y1 y2 y3 y4).x12 - (SeymourSNC.hpReducedVec SeymourSNC.gamma5Star (SeymourSNC.m5InvPoly SeymourSNC.gamma5Star) (SeymourSNC.thetaParam 3 (2 / 75) SeymourSNC.gamma5Star) y1 y2 y3 y4).x13 → 0 ≤ (SeymourSNC.hpReducedVec SeymourSNC.gamma5Star (SeymourSNC.m5InvPoly SeymourSNC.gamma5Star) (SeymourSNC.thetaParam 3 (2 / 75) SeymourSNC.gamma5Star) y1 y2 y3 y4).x21 → 0 ≤ (SeymourSNC.hpReducedVec SeymourSNC.gamma5Star (SeymourSNC.m5InvPoly SeymourSNC.gamma5Star) (SeymourSNC.thetaParam 3 (2 / 75) SeymourSNC.gamma5Star) y1 y2 y3 y4).x22 → 0 ≤ (SeymourSNC.hpReducedVec SeymourSNC.gamma5Star (SeymourSNC.m5InvPoly SeymourSNC.gamma5Star) (SeymourSNC.thetaParam 3 (2 / 75) SeymourSNC.gamma5Star) y1 y2 y3 y4).x32 → 0 ≤ (SeymourSNC.hpReducedVec SeymourSNC.gamma5Star (SeymourSNC.m5InvPoly SeymourSNC.gamma5Star) (SeymourSNC.thetaParam 3 (2 / 75) SeymourSNC.gamma5Star) y1 y2 y3 y4).x33 → SeymourSNC.evalMFreeF 3 (2 / 75) (SeymourSNC.hpReducedVec SeymourSNC.gamma5Star (SeymourSNC.m5InvPoly SeymourSNC.gamma5Star) (SeymourSNC.thetaParam 3 (2 / 75) SeymourSNC.gamma5Star) y1 y2 y3 y4) (SeymourSNC.wParam 3 (2 / 75) SeymourSNC.gamma5Star) ≤ 0",
+      "statement_sha256": "00b34b06985bca036f6753df7837f5539cf7e867f7c930bb068a3a84aadeeba4"
+    },
+    {
+      "name": "SeymourSNC.max_sq_ge_tangent",
+      "statement": "∀ {α x11 L : ℝ}, 0 ≤ α → 0 < x11 → 2 * (α * x11) * L - (α * x11) ^ 2 ≤ max 0 L ^ 2",
+      "statement_sha256": "1974b36a628d43cfbf5fddaf2b312781b4d876e33cb7cd1cae39800876ea460e"
+    },
+    {
+      "name": "SeymourSNC.paper_prop_circcensus",
+      "statement": "∑ k ∈ Finset.Icc 1 10, Fintype.card (SeymourSNC.CirculantTournamentConnSet (2 * k + 1)) = 2046 ∧ ∀ (k : ℕ), 1 ≤ k → k ≤ 10 → ∀ (S : SeymourSNC.CirculantTournamentConnSet (2 * k + 1)), (SeymourSNC.CirculantGraph ↑S ⋯ ⋯).IsTournament ∧ (SeymourSNC.CirculantGraph ↑S ⋯ ⋯).IsStrongSeymourVertex 0",
+      "statement_sha256": "e84b8db877cb47e79df0fd55a9221f615a1586d3537208f39362f59c58e6d829",
+      "statement_typed": "∑ k ∈ Finset.Icc 1 10, Fintype.card (SeymourSNC.CirculantTournamentConnSet (2 * k + 1)) = 2046 ∧ ∀ (k : ℕ), 1 ≤ k → k ≤ 10 → ∀ (S : SeymourSNC.CirculantTournamentConnSet (2 * k + 1)), (SeymourSNC.CirculantGraph (↑S : Finset (ZMod (2 * k + 1))) ⋯ ⋯).IsTournament ∧ (SeymourSNC.CirculantGraph (↑S : Finset (ZMod (2 * k + 1))) ⋯ ⋯).IsStrongSeymourVertex 0"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "SeymourSNC.paper_thm_mfree",
+      "statement": "(∀ {V : Type} [inst : Fintype V] [inst_1 : DecidableEq V] (D : SeymourSNC.OrientedGraph V) [inst_2 : DecidableRel D.adj], Nonempty V → D.IsMFree 3 → ∃ (v : V), 7203 / 10000 * ↑(D.outDeg v) ≤ ↑(D.secondOutDeg v)) ∧ (∀ {V : Type} [inst : Fintype V] [inst_1 : DecidableEq V] (D : SeymourSNC.OrientedGraph V) [inst_2 : DecidableRel D.adj], Nonempty V → D.IsMFree 4 → ∃ (v : V), 361 / 500 * ↑(D.outDeg v) ≤ ↑(D.secondOutDeg v)) ∧ (∀ {V : Type} [inst : Fintype V] [inst_1 : DecidableEq V] (D : SeymourSNC.OrientedGraph V) [inst_2 : DecidableRel D.adj], Nonempty V → D.IsMFree 5 → ∃ (v : V), 1807 / 2500 * ↑(D.outDeg v) ≤ ↑(D.secondOutDeg v)) ∧ ∀ {V : Type} [inst : Fintype V] [inst_1 : DecidableEq V] (D : SeymourSNC.OrientedGraph V) [inst_2 : DecidableRel D.adj], Nonempty V → D.IsMFree 6 → ∃ (v : V), 3617 / 5000 * ↑(D.outDeg v) ≤ ↑(D.secondOutDeg v)",
+      "statement_sha256": "d887aad3f57d44db8e39fbac9de88a5de32a3f5b9f135de798987e5aea9ea3cd",
+      "statement_typed": "(∀ {V : Type} [inst : Fintype V] [inst_1 : DecidableEq V] (D : SeymourSNC.OrientedGraph V) [inst_2 : DecidableRel D.adj], Nonempty V → D.IsMFree 3 → ∃ (v : V), 7203 / 10000 * (↑(D.outDeg v) : ℝ) ≤ (↑(D.secondOutDeg v) : ℝ)) ∧ (∀ {V : Type} [inst : Fintype V] [inst_1 : DecidableEq V] (D : SeymourSNC.OrientedGraph V) [inst_2 : DecidableRel D.adj], Nonempty V → D.IsMFree 4 → ∃ (v : V), 361 / 500 * (↑(D.outDeg v) : ℝ) ≤ (↑(D.secondOutDeg v) : ℝ)) ∧ (∀ {V : Type} [inst : Fintype V] [inst_1 : DecidableEq V] (D : SeymourSNC.OrientedGraph V) [inst_2 : DecidableRel D.adj], Nonempty V → D.IsMFree 5 → ∃ (v : V), 1807 / 2500 * (↑(D.outDeg v) : ℝ) ≤ (↑(D.secondOutDeg v) : ℝ)) ∧ ∀ {V : Type} [inst : Fintype V] [inst_1 : DecidableEq V] (D : SeymourSNC.OrientedGraph V) [inst_2 : DecidableRel D.adj], Nonempty V → D.IsMFree 6 → ∃ (v : V), 3617 / 5000 * (↑(D.outDeg v) : ℝ) ≤ (↑(D.secondOutDeg v) : ℝ)"
+    },
+    {
+      "name": "SeymourSNC.prop_census_universal",
+      "statement": "(∀ {V : Type} [inst : Fintype V] [inst_1 : DecidableEq V] (D : SeymourSNC.OrientedGraph V) [inst_2 : DecidableRel D.adj], Nonempty V → Fintype.card V ≤ 6 → (∃ (v : V), D.IsStrongSeymourVertex v) ∧ (∃ (v : V), D.IsSullivanVertex v) ∧ ((∀ (v : V), 0 < D.outDeg v) → ∃ (v₁ : V) (v₂ : V), v₁ ≠ v₂ ∧ D.IsSeymourVertex v₁ ∧ D.IsSeymourVertex v₂)) ∧ ∀ {V : Type} [inst : Fintype V] [inst_1 : DecidableEq V] (T : SeymourSNC.OrientedGraph V) [inst_2 : DecidableRel T.adj], Nonempty V → T.IsTournament → Fintype.card V ≤ 8 → (∃ (v : V), T.IsStrongSeymourVertex v) ∧ ∃ (v : V), T.IsSullivanVertex v",
+      "statement_sha256": "34a83f2814196e42a7e185893515372c36e842dd973ab4480e0ea082015ca16a"
+    },
+    {
+      "name": "SeymourSNC.prop_convcensus",
+      "statement": "(∀ {V : Type} [inst : Fintype V] [inst_1 : DecidableEq V] (D : SeymourSNC.OrientedGraph V) [inst_2 : DecidableRel D.adj], 1 ≤ Fintype.card V → Fintype.card V ≤ 6 → D.IsEulerian → D.IsSeymourTight → D.converse.IsSeymourTight) ∧ (Nonempty (SeymourSNC.EulerTightClasses 1 ≃ Fin 1) ∧ Nonempty (SeymourSNC.EulerTightClasses 2 ≃ Fin 1) ∧ Nonempty (SeymourSNC.EulerTightClasses 3 ≃ Fin 2) ∧ Nonempty (SeymourSNC.EulerTightClasses 4 ≃ Fin 3) ∧ Nonempty (SeymourSNC.EulerTightClasses 5 ≃ Fin 5) ∧ Nonempty (SeymourSNC.EulerTightClasses 6 ≃ Fin 9) ∧ 1 + 1 + 2 + 3 + 5 + 9 = 21) ∧ (∀ {V : Type} [inst : Fintype V] [inst_1 : DecidableEq V] (D : SeymourSNC.OrientedGraph V) [inst_2 : DecidableRel D.adj], Fintype.card V = 7 → D.IsEulerian → D.IsSeymourTight → D.converse.IsSeymourTight) ∧ Fintype.card (SeymourSNC.EulerTightMatrix 7) = 7959 ∧ (∀ {V : Type} [inst : Fintype V] [inst_1 : DecidableEq V] (D : SeymourSNC.OrientedGraph V) [inst_2 : DecidableRel D.adj], Fintype.card V = 8 → D.IsRegular 3 → D.IsSeymourTight → D.converse.IsSeymourTight) ∧ Fintype.card (SeymourSNC.RegTightMatrix 8 3) = 5040",
+      "statement_sha256": "677245aab4cab6204081477e8d423316289117eecac62520a6bcec7735155cc0"
+    },
+    {
+      "name": "SeymourSNC.regular_tournament_all_strong_of_le_four",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (T : SeymourSNC.OrientedGraph V) [inst_2 : DecidableRel T.adj] {k : ℕ}, 1 ≤ k → k ≤ 4 → T.IsTournament → T.IsRegular k → ∀ (v : V), T.IsStrongSeymourVertex v",
+      "statement_sha256": "3b5b40877d8b27496b02bf1023e6f5b0f6f73892fbb37f172d472bdf876c5dff"
+    },
+    {
+      "name": "SeymourSNC.regular_tournament_matching_lower_bound",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (T : SeymourSNC.OrientedGraph V) [inst_2 : DecidableRel T.adj] {k : ℕ}, 1 ≤ k → T.IsTournament → T.IsRegular k → ∀ (v : V), T.MaxMatchingAtLeast v (min k ((2 * k + 4) / 3))",
+      "statement_sha256": "01d2b8f496e460784c2ee1dc87156e43c58e15aba77fe80239fa764c2db612d4"
+    },
+    {
+      "name": "SeymourSNC.regular_trap_bound_order_two_mul_add_three",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (D : SeymourSNC.OrientedGraph V) [inst_2 : DecidableRel D.adj] {k : ℕ}, 1 ≤ k → Fintype.card V = 2 * k + 3 → D.IsRegular k → ∀ (w : V), (D.missedTo w).card ≤ 3 ∧ ((D.missedTo w).card = 3 → (∃ (a : V) (b : V) (c : V), D.missedTo w = {a, b, c} ∧ a ≠ b ∧ b ≠ c ∧ c ≠ a ∧ D.adj a b ∧ D.adj b c ∧ D.adj c a) ∧ ∀ v ∈ D.missedTo w, ∀ r ∈ D.trap w \\ D.missedTo w, D.adj v r)",
+      "statement_sha256": "3c1e3193715666df0d43af484f45078263aa2ca0fa0fb7376e89204505807c07"
+    },
+    {
+      "name": "SeymourSNC.theorem25_dzitsoev_del1_rigidity",
+      "statement": "∀ (u v : Fin 6), SeymourSNC.DzitsoevQ.adj u v → ∀ (n : Fin 6 → ℕ), (∀ (i : Fin 6), 1 ≤ n i) → (u ≠ 0 ∨ v ≠ 5 → (∃ (x : (i : Fin 6) × Fin (n i)), (SeymourSNC.emptyBlowup (SeymourSNC.delOneArc SeymourSNC.DzitsoevQ u v) n).IsStrongSeymourVertex x) ∧ ∃ (x : (i : Fin 6) × Fin (n i)), (SeymourSNC.ttBlowup (SeymourSNC.delOneArc SeymourSNC.DzitsoevQ u v) n).IsStrongSeymourVertex x) ∧ (u = 0 ∧ v = 5 → ((¬∃ (x : (i : Fin 6) × Fin (n i)), (SeymourSNC.emptyBlowup (SeymourSNC.delOneArc SeymourSNC.DzitsoevQ u v) n).IsStrongSeymourVertex x) ∨ ¬∃ (x : (i : Fin 6) × Fin (n i)), (SeymourSNC.ttBlowup (SeymourSNC.delOneArc SeymourSNC.DzitsoevQ u v) n).IsStrongSeymourVertex x) → 51 ≤ ∑ i : Fin 6, n i)",
+      "statement_sha256": "7b56f35b1f5de185a158c2d71effe017c8164976e28831e6c586222ffbf7e6ac"
+    },
+    {
+      "name": "SeymourSNC.theorem25_dzitsoev_del2_rigidity",
+      "statement": "∀ (u1 v1 u2 v2 : Fin 6), SeymourSNC.DzitsoevQ.adj u1 v1 → SeymourSNC.DzitsoevQ.adj u2 v2 → (u1, v1) ≠ (u2, v2) → ∀ (n : Fin 6 → ℕ), (∀ (i : Fin 6), 1 ≤ n i) → (∃ (x : (i : Fin 6) × Fin (n i)), (SeymourSNC.emptyBlowup (SeymourSNC.delTwoArcs SeymourSNC.DzitsoevQ u1 v1 u2 v2) n).IsStrongSeymourVertex x) ∧ ∃ (x : (i : Fin 6) × Fin (n i)), (SeymourSNC.ttBlowup (SeymourSNC.delTwoArcs SeymourSNC.DzitsoevQ u1 v1 u2 v2) n).IsStrongSeymourVertex x",
+      "statement_sha256": "c56fdbb8710c37b99549372a2f3719de233220578ca19ccb6dc8dc028801ab83"
+    },
+    {
+      "name": "SeymourSNC.theorem25_k6_dzitsoev_uniqueness_and_min36",
+      "statement": "∀ (Q : SeymourSNC.OrientedGraph (Fin 6)) [inst : DecidableRel Q.adj], Q.IsTournament → ∀ (n : Fin 6 → ℕ), (∀ (i : Fin 6), 1 ≤ n i) → ((¬∃ (v : (i : Fin 6) × Fin (n i)), (SeymourSNC.emptyBlowup Q n).IsStrongSeymourVertex v) ∨ ¬∃ (v : (i : Fin 6) × Fin (n i)), (SeymourSNC.ttBlowup Q n).IsStrongSeymourVertex v) → Nonempty (Q.Iso SeymourSNC.DzitsoevQ) ∧ 36 ≤ ∑ i : Fin 6, n i",
+      "statement_sha256": "cf68bffff5a91024a1bccaf7715fccea50e1361b0e240434d6c581c2bc227d28"
+    },
+    {
+      "name": "SeymourSNC.theorem25_k_le_five_impossibility",
+      "statement": "(∀ (Q : SeymourSNC.OrientedGraph (Fin 1)) [inst : DecidableRel Q.adj], Q.IsTournament → ∀ (n : Fin 1 → ℕ), (∀ (i : Fin 1), 1 ≤ n i) → (∃ (v : (i : Fin 1) × Fin (n i)), (SeymourSNC.emptyBlowup Q n).IsStrongSeymourVertex v) ∧ ∃ (v : (i : Fin 1) × Fin (n i)), (SeymourSNC.ttBlowup Q n).IsStrongSeymourVertex v) ∧ (∀ (Q : SeymourSNC.OrientedGraph (Fin 2)) [inst : DecidableRel Q.adj], Q.IsTournament → ∀ (n : Fin 2 → ℕ), (∀ (i : Fin 2), 1 ≤ n i) → (∃ (v : (i : Fin 2) × Fin (n i)), (SeymourSNC.emptyBlowup Q n).IsStrongSeymourVertex v) ∧ ∃ (v : (i : Fin 2) × Fin (n i)), (SeymourSNC.ttBlowup Q n).IsStrongSeymourVertex v) ∧ (∀ (Q : SeymourSNC.OrientedGraph (Fin 3)) [inst : DecidableRel Q.adj], Q.IsTournament → ∀ (n : Fin 3 → ℕ), (∀ (i : Fin 3), 1 ≤ n i) → (∃ (v : (i : Fin 3) × Fin (n i)), (SeymourSNC.emptyBlowup Q n).IsStrongSeymourVertex v) ∧ ∃ (v : (i : Fin 3) × Fin (n i)), (SeymourSNC.ttBlowup Q n).IsStrongSeymourVertex v) ∧ (∀ (Q : SeymourSNC.OrientedGraph (Fin 4)) [inst : DecidableRel Q.adj], Q.IsTournament → ∀ (n : Fin 4 → ℕ), (∀ (i : Fin 4), 1 ≤ n i) → (∃ (v : (i : Fin 4) × Fin (n i)), (SeymourSNC.emptyBlowup Q n).IsStrongSeymourVertex v) ∧ ∃ (v : (i : Fin 4) × Fin (n i)), (SeymourSNC.ttBlowup Q n).IsStrongSeymourVertex v) ∧ ∀ (Q : SeymourSNC.OrientedGraph (Fin 5)) [inst : DecidableRel Q.adj], Q.IsTournament → ∀ (n : Fin 5 → ℕ), (∀ (i : Fin 5), 1 ≤ n i) → (∃ (v : (i : Fin 5) × Fin (n i)), (SeymourSNC.emptyBlowup Q n).IsStrongSeymourVertex v) ∧ ∃ (v : (i : Fin 5) × Fin (n i)), (SeymourSNC.ttBlowup Q n).IsStrongSeymourVertex v",
+      "statement_sha256": "3c9e9b9776e64440d59a99d26d847c86a269e2f2f71751d9cb171c84d98ebed5"
+    },
+    {
+      "name": "SeymourSNC.thm_oriented6_classification",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (Q : SeymourSNC.OrientedGraph V) [inst_2 : DecidableRel Q.adj], 1 ≤ Fintype.card V → Fintype.card V ≤ 6 → ((∃ (n : V → ℕ), (∀ (i : V), 1 ≤ n i) ∧ ¬∃ (v : (i : V) × Fin (n i)), (SeymourSNC.emptyBlowup Q n).IsStrongSeymourVertex v) ↔ Nonempty (Q.Iso SeymourSNC.DzitsoevQ) ∨ Nonempty (Q.Iso (SeymourSNC.delOneArc SeymourSNC.DzitsoevQ 0 5))) ∧ ((∃ (n : V → ℕ), (∀ (i : V), 1 ≤ n i) ∧ ¬∃ (v : (i : V) × Fin (n i)), (SeymourSNC.ttBlowup Q n).IsStrongSeymourVertex v) ↔ Nonempty (Q.Iso SeymourSNC.DzitsoevQ) ∨ Nonempty (Q.Iso (SeymourSNC.delOneArc SeymourSNC.DzitsoevQ 0 5)))",
+      "statement_sha256": "8cc716b9cd4983439cc32b406dc2cc52fa8e68ccfbf9e287340cae609387d114"
+    },
+    {
+      "name": "SeymourSNC.ttBlowup_asymm",
+      "statement": "∀ {I : Type u_1} (Q : SeymourSNC.OrientedGraph I) (n : I → ℕ) {a b : (i : I) × Fin (n i)}, (Q.adj a.fst b.fst ∨ ∃ (h : a.fst = b.fst), ↑a.snd < ↑(⋯ ▸ b.snd)) → (Q.adj b.fst a.fst ∨ ∃ (h : b.fst = a.fst), ↑b.snd < ↑(⋯ ▸ a.snd)) → False",
+      "statement_sha256": "00bb2d63621667b10b0367a3eaaac96945995ae290fb3687a429e380c8b4eb5b",
+      "statement_typed": "∀ {I : Type u_1} (Q : SeymourSNC.OrientedGraph I) (n : I → ℕ) {a b : (i : I) × Fin (n i)}, (Q.adj a.fst b.fst ∨ ∃ (h : a.fst = b.fst), (↑a.snd : ℕ) < (↑(⋯ ▸ b.snd) : ℕ)) → (Q.adj b.fst a.fst ∨ ∃ (h : b.fst = a.fst), (↑b.snd : ℕ) < (↑(⋯ ▸ a.snd) : ℕ)) → False"
+    },
+    {
+      "name": "SeymourSNC.ttBlowup_exists_strong_iff",
+      "statement": "∀ {I : Type u_1} [inst : Fintype I] [inst_1 : DecidableEq I] (Q : SeymourSNC.OrientedGraph I) [inst_2 : DecidableRel Q.adj] (n : I → ℕ), (∀ (j : I), 1 ≤ n j) → ((∃ (v : (i : I) × Fin (n i)), (SeymourSNC.ttBlowup Q n).IsStrongSeymourVertex v) ↔ ∃ (i : I), ¬SeymourSNC.HasBlowupHallViolation Q n i)",
+      "statement_sha256": "7902701677c78d186dbcb6667e7f9b2eb69c61b08f66ac73271fa3ccf01df5ad"
+    },
+    {
+      "name": "SeymourSNC.two_seymour_vertices_card_le_seven",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (D : SeymourSNC.OrientedGraph V) [inst_2 : DecidableRel D.adj], Nonempty V → Fintype.card V ≤ 7 → (∀ (v : V), 0 < D.outDeg v) → ∃ (v₁ : V) (v₂ : V), v₁ ≠ v₂ ∧ D.IsSeymourVertex v₁ ∧ D.IsSeymourVertex v₂",
+      "statement_sha256": "7444c42957796ea7ba554df76698e70f8555368ee0226205bb1b3ad31734b725"
+    },
+    {
+      "name": "SeymourSNC.unique_seymourVertex_sink_or_strict_slack",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (D : SeymourSNC.OrientedGraph V) [inst_2 : DecidableRel D.adj] {v₀ : V}, (∀ (u : V), SeymourSNC.HasWeightedSNC D (SeymourSNC.unitPerturbWeight u)) → D.IsSeymourVertex v₀ → (∀ (v : V), D.IsSeymourVertex v → v = v₀) → D.outDeg v₀ = 0 ∨ D.outDeg v₀ < D.secondOutDeg v₀",
+      "statement_sha256": "cd0fb802aacc71b1f7564da14de6c3ab687432bec10441ad5a364097d1ec77b6"
+    },
+    {
+      "name": "SeymourSNC.zero_slack_multiplicity_lemma",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (D : SeymourSNC.OrientedGraph V) [inst_2 : DecidableRel D.adj] {v₀ u₀ : V}, u₀ ∈ D.outNbr v₀ → D.secondOutDeg v₀ = D.outDeg v₀ → SeymourSNC.HasWeightedSNC D (SeymourSNC.unitPerturbWeight u₀) → ∃ (v₁ : V), v₁ ≠ v₀ ∧ D.IsSeymourVertex v₁",
+      "statement_sha256": "d0c20b443b6220d6fcbd70e0ffcac4358800993a8a393ce54242cd0b31deb9c6"
+    }
+  ]
+}

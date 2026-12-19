@@ -11,7 +11,6 @@ public import Mathlib.Data.Rat.Floor
 public import Mathlib.Data.Fintype.Perm
 
 import Mathlib.Tactic
-import SeymourSNC.MaxLeanMFree
 
 /-!
 # Max Lean Hardening (Part 2): Forcing Lemma, Dual Perturbations, and Two Seymour Vertices (`n ≤ 7`)
@@ -20,13 +19,16 @@ Formalizes ALL remaining multiplicity claims of `papers/seymour-second-neighborh
 (Section 3.4) in 100% pure-kernel Lean 4 (`0 sorry`, `0 native_decide`, standard axioms only):
 
 1. **Lemma `lem:forcing` (`forcing_outDeg_ge_three_of_unique_seymour`):**
-   If $D$ is a finite sink-free oriented graph in which $v_0$ is the unique Seymour vertex, then
+   If $D$ is a finite sink-free oriented graph in which every Seymour vertex equals $v_0$
+   (at-most-one formulation, without assuming $v_0$ itself is Seymour), then
    every $v \ne v_0$ satisfies $d^+(v) \ge 3$, and if $d^+(v_0) = 1$ with $v_0 \to u$, then
    $N^{++}(v_0) = N^+(u)$ and $d^+(u) \ge 3$.
 2. **Proposition `prop:dual` (`dual_perturbations_of_unique_seymour`):**
-   Under positive rational weighted SNC, any sink-free oriented graph with unique Seymour vertex
-   $v_0$ has positive slack $s = \sigma(v_0) \ge 1$ and witnesses $v_1, v_2 \ne v_0$ achieving the
-   exact dual ceiling perturbation inequalities.
+   Under positive rational weighted SNC (see also Bourneuf et al., `arXiv:2611.32872`, for the
+   weighted SNC literature context), any sink-free oriented graph in which $v_0$ is a Seymour
+   vertex and every Seymour vertex equals $v_0$ (existence + uniqueness premise) has positive
+   slack $s = \sigma(v_0) \ge 1$ and witnesses $v_1, v_2 \ne v_0$ achieving the exact dual ceiling
+   perturbation inequalities.
 3. **Theorem `thm:seven` (`two_seymour_vertices_card_le_seven`):**
    Every nonempty sink-free oriented graph on at most $7$ vertices has at least two distinct
    Seymour vertices.
@@ -102,7 +104,8 @@ private theorem exists_outNbr_outDeg_one_of_outDeg_two_not_seymour
   exact ⟨a, b, hEq', hab, hnba, by omega, fun z hz => hsub hz⟩
 
 /-- **Lemma `lem:forcing` (Forcing Lemma):**
-Let $D$ be a finite sink-free oriented graph in which $v_0$ is the unique Seymour vertex.
+Let $D$ be a finite sink-free oriented graph in which every Seymour vertex equals $v_0$
+(at-most-one formulation, without assuming $v_0$ itself is Seymour).
 Then:
 1. every vertex $v \ne v_0$ satisfies $d^+(v) \ge 3$;
 2. if $d^+(v_0) = 1$ with $v_0 \to u$, then $N^{++}(v_0) = N^+(u)$ and $d^+(u) \ge 3$. -/
@@ -570,67 +573,10 @@ def reach2_7 (m o0 o1 o2 o3 o4 o5 o6 : ℕ) : ℕ :=
   (if (m / 32) % 2 = 1 then o5 else 0) |||
   (if (m / 64) % 2 = 1 then o6 else 0)
 
-/-- Direct bit-`d` (`d = 2^k`) reachability test for `reach2_7` (pure `Nat.div`/`Nat.mod`, zero `Nat.bitwise`). -/
-def reach2Bit7 (m o0 o1 o2 o3 o4 o5 o6 d : ℕ) : Bool :=
-  ((m % 2 == 1) && ((o0 / d) % 2 == 1)) ||
-  (((m / 2) % 2 == 1) && ((o1 / d) % 2 == 1)) ||
-  (((m / 4) % 2 == 1) && ((o2 / d) % 2 == 1)) ||
-  (((m / 8) % 2 == 1) && ((o3 / d) % 2 == 1)) ||
-  (((m / 16) % 2 == 1) && ((o4 / d) % 2 == 1)) ||
-  (((m / 32) % 2 == 1) && ((o5 / d) % 2 == 1)) ||
-  (((m / 64) % 2 == 1) && ((o6 / d) % 2 == 1))
-
-/-- Direct 7-bit popcount of `reach2_7 mv o0..o6 &&& c` (zero `Nat.bitwise`). -/
-def secPop7 (c mv o0 o1 o2 o3 o4 o5 o6 : ℕ) : ℕ :=
-  (if (c % 2 == 1) && reach2Bit7 mv o0 o1 o2 o3 o4 o5 o6 1 then 1 else 0) +
-  (if ((c / 2) % 2 == 1) && reach2Bit7 mv o0 o1 o2 o3 o4 o5 o6 2 then 1 else 0) +
-  (if ((c / 4) % 2 == 1) && reach2Bit7 mv o0 o1 o2 o3 o4 o5 o6 4 then 1 else 0) +
-  (if ((c / 8) % 2 == 1) && reach2Bit7 mv o0 o1 o2 o3 o4 o5 o6 8 then 1 else 0) +
-  (if ((c / 16) % 2 == 1) && reach2Bit7 mv o0 o1 o2 o3 o4 o5 o6 16 then 1 else 0) +
-  (if ((c / 32) % 2 == 1) && reach2Bit7 mv o0 o1 o2 o3 o4 o5 o6 32 then 1 else 0) +
-  (if ((c / 64) % 2 == 1) && reach2Bit7 mv o0 o1 o2 o3 o4 o5 o6 64 then 1 else 0)
-
-private theorem reach2Bit7_eq_testBit (m o0 o1 o2 o3 o4 o5 o6 k : ℕ) :
-    reach2Bit7 m o0 o1 o2 o3 o4 o5 o6 (2 ^ k) = (reach2_7 m o0 o1 o2 o3 o4 o5 o6).testBit k := by
-  have hite : ∀ (a b : ℕ), ((a % 2 == 1) && ((b / 2 ^ k) % 2 == 1)) = (if a % 2 = 1 then b else 0).testBit k := by
-    intro a b
-    by_cases ha : a % 2 = 1
-    · simp only [ha, beq_self_eq_true, Bool.true_and, ↓reduceIte, Nat.testBit_eq_decide_div_mod_eq]
-      cases h : (b / 2 ^ k) % 2 == 1 <;> simp_all
-    · have hne : (a % 2 == 1) = false := beq_false_of_ne ha
-      simp [ha, hne]
-  unfold reach2Bit7 reach2_7
-  simp only [Nat.testBit_or, hite]
-
-private theorem secPop7_eq_pop7_and (c mv o0 o1 o2 o3 o4 o5 o6 : ℕ) :
-    secPop7 c mv o0 o1 o2 o3 o4 o5 o6 = pop7 (reach2_7 mv o0 o1 o2 o3 o4 o5 o6 &&& c) := by
-  have hbit : ∀ k : ℕ,
-      (if ((c / 2 ^ k) % 2 == 1) && reach2Bit7 mv o0 o1 o2 o3 o4 o5 o6 (2 ^ k) then 1 else 0) =
-      ((reach2_7 mv o0 o1 o2 o3 o4 o5 o6 &&& c) / 2 ^ k) % 2 := by
-    intro k
-    rw [reach2Bit7_eq_testBit]
-    have h1 : ((c / 2 ^ k) % 2 == 1) = c.testBit k := by
-      rw [Nat.testBit_eq_decide_div_mod_eq]; cases h : (c / 2 ^ k) % 2 == 1 <;> simp_all
-    have h2 : (((reach2_7 mv o0 o1 o2 o3 o4 o5 o6 &&& c) / 2 ^ k) % 2) =
-        if (reach2_7 mv o0 o1 o2 o3 o4 o5 o6 &&& c).testBit k then 1 else 0 := by
-      rw [Nat.testBit_eq_decide_div_mod_eq]
-      have hlt : ((reach2_7 mv o0 o1 o2 o3 o4 o5 o6 &&& c) / 2 ^ k) % 2 < 2 := Nat.mod_lt _ (by omega)
-      by_cases h : ((reach2_7 mv o0 o1 o2 o3 o4 o5 o6 &&& c) / 2 ^ k) % 2 = 1
-      · simp [h]
-      · have h0 : ((reach2_7 mv o0 o1 o2 o3 o4 o5 o6 &&& c) / 2 ^ k) % 2 = 0 := by omega
-        simp [h0]
-    rw [h1, h2, Nat.testBit_and, Bool.and_comm]
-  have s0 := hbit 0; have s1 := hbit 1; have s2 := hbit 2; have s3 := hbit 3
-  have s4 := hbit 4; have s5 := hbit 5; have s6 := hbit 6
-  simp only [Nat.pow_zero, Nat.div_one, show (2 : ℕ) ^ 1 = 2 by rfl, show (2 : ℕ) ^ 2 = 4 by rfl,
-    show (2 : ℕ) ^ 3 = 8 by rfl, show (2 : ℕ) ^ 4 = 16 by rfl, show (2 : ℕ) ^ 5 = 32 by rfl,
-    show (2 : ℕ) ^ 6 = 64 by rfl] at s0 s1 s2 s3 s4 s5 s6
-  unfold secPop7 pop7
-  omega
-
 /-- Check if vertex `v` (`1..6`, bit `b = 2^v`) with out-mask `mv` is a Seymour vertex (`d++ ≥ d+`). -/
 def isSey7 (b mv o0 o1 o2 o3 o4 o5 o6 : ℕ) : Bool :=
-  decide (pop7 mv ≤ secPop7 (127 - mv - b) mv o0 o1 o2 o3 o4 o5 o6)
+  let sec := reach2_7 mv o0 o1 o2 o3 o4 o5 o6 &&& (127 - mv - b)
+  decide (pop7 mv ≤ pop7 sec)
 
 /-- Check that at least one vertex in `{1..6}` is a Seymour vertex. -/
 def hasSeyNonzero7 (o0 o1 o2 o3 o4 o5 o6 : ℕ) : Bool :=
@@ -843,7 +789,7 @@ private theorem hasSeyNonzero7_sound (D : OrientedGraph (Fin 7)) [DecidableRel D
       D.IsSeymourVertex v := by
     intro v hv
     unfold isSey7 at hv
-    simp only [decide_eq_true_eq, secPop7_eq_pop7_and] at hv
+    simp only [decide_eq_true_eq] at hv
     have hsec_eq : reach2_7 (finsetMask (D.outNbr v))
         (finsetMask (D.outNbr 0)) (finsetMask (D.outNbr 1)) (finsetMask (D.outNbr 2))
         (finsetMask (D.outNbr 3)) (finsetMask (D.outNbr 4)) (finsetMask (D.outNbr 5))

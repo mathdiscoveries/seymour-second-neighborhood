@@ -16,7 +16,7 @@ import SeymourSNC.HuangPengBarrier
 # Regular Tournament Matching Lower Bound, $R_{11}^*$, Zero-Slack Multiplicity, and Pisa Separation
 
 Formalizes Theorem 2.4 (Prong 2) and Theorem 3.1 + Concrete §3 Witnesses (Prong 3) of
-Pod 29 (`seymour-second-neighborhood`):
+the companion paper (`seymour-second-neighborhood`):
 
 - **Theorem 2.4(1) (`regular_tournament_matching_lower_bound`):**
   Unconditional elementary unweighted Hall-complement proof that every vertex $v$ of every
@@ -115,7 +115,7 @@ theorem regular_tournament_matching_bound_arith {k : ℕ} (hk : 1 ≤ k) :
 /-- **Theorem 2.4(1) (Regular Tournament Matching Lower Bound):**
 Every vertex $v$ of every $k$-regular tournament ($k \ge 1$) admits an arc-matching from
 $N^+(v)$ into $N^{++}(v)$ of size at least
-$k - \lfloor (k - 2) / 3 \rfloor = \min(k, \lceil (2k + 2) / 3 \rceil)$. -/
+$k - \max(0, \lfloor (k - 2) / 3 \rfloor) = \min(k, \lceil (2k + 2) / 3 \rceil)$. -/
 theorem regular_tournament_matching_lower_bound
     (T : OrientedGraph V) [DecidableRel T.adj] {k : ℕ} (hk : 1 ≤ k)
     (hT : T.IsTournament) (hreg : T.IsRegular k) (v : V) :

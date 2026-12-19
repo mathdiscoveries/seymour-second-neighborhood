@@ -12,14 +12,18 @@ public import SeymourSNC.MaxLeanMultiplicity
 public import SeymourSNC.MaxLeanOriented6Cert
 
 import Mathlib.Tactic
-import SeymourSNC.MaxLeanConvCensus
 
 /-!
 # Max Lean Hardening (Part 4): Universal Structural Theorems of `prop:census`
 
-Proves ALL FIVE universal mathematical statements of Proposition `prop:census` completely
-analytically in pure-kernel Lean 4 (`0 sorry`, `0 native_decide`, standard 3 axioms only,
-zero exhaustive search):
+Proves ALL FIVE universal mathematical statements of Proposition `prop:census` in pure-kernel
+Lean 4 (`0 sorry`, `0 native_decide`, standard 3 axioms only). Items 2, 3 and 4, and the
+two-Seymour-vertex clause bundled in item 5, are proved analytically. Item 1 is not: it rests on `thm_oriented6_classification`
+(`MaxLeanOriented6Cert`), whose proof checks finite Farkas/LP-dual certificates in the kernel
+across the oriented graphs on at most $6$ vertices, and on the Dzitsoev minimum-order (for
+`emptyBlowup`/`ttBlowup` fibers) and deletion-rigidity theorems (`FarkasDzitsoev`, `FarkasDeletions`), which are likewise proved by
+kernel-checked certificates over finite case lists. `prop_census_universal` inherits these
+computational dependencies through item 1:
 
 1. **`oriented_card_le_six_has_strong`:** Every nonempty oriented graph on at most $6$ vertices
    has a strong Seymour vertex (direct corollary of `thm_oriented6_classification` +
@@ -31,7 +35,10 @@ zero exhaustive search):
    particular $|V| \le 8$) has a king / Sullivan vertex ($N^{++}(v) = N^-(v)$, Landau 1953).
 4. **`tournament_minOutDeg_le_three_has_strong` & `tournament_card_le_nine_has_strong`:**
    Every nonempty finite tournament with minimum out-degree $\le 3$ — hence every nonempty
-   tournament on at most $8$ (and in fact at most $9$) vertices — has a strong Seymour vertex.
+   tournament on at most $8$ vertices (where the compared `prop_census_universal` clause
+   stops) — has a strong Seymour vertex; `tournament_card_le_nine_has_strong` extends this
+   to order $9$ by handling the regular order-$9$ (`min-out-degree = 4`) case separately
+   via `regular_tournament_all_strong_of_le_four` (lines 669–705).
 5. **`prop_census_universal`:** Bundles all five universal claims of Proposition `prop:census`
    (together with `two_seymour_vertices_card_le_six` from `MaxLeanMultiplicity`).
 -/

@@ -16,7 +16,7 @@ public import SeymourSNC.MaxLeanConvCensus
 /-!
 # Max-Lean Pure-Kernel Axiom Audit (`VerifyMaxLean.lean`)
 
-Prints `#print axioms` for 100% of all 212 public theorems added in the Max-Lean hardening of
+Prints `#print axioms` for the 212 public theorems explicitly listed below from the Max-Lean hardening of
 `seymour-second-neighborhood` (upgrading main-theorem coverage from `4/9` to `9/9`, abstract
 coverage from `5/10` to `10/10`, and overall numbered-claim coverage from `27/38` to `37/38`
 plus all 5 universal mathematical theorems of `prop:census` and Remark `rem:mfreegraph`),
@@ -28,11 +28,15 @@ spanning:
 4. `SeymourSNC.MaxLeanOriented6` (38 theorems: out-closed reduction, `k ≤ 3`, antitone `d`-coords, `checkCert6_sound`)
 5. `SeymourSNC.MaxLeanOriented6Part0`..`7` (38 sharded `k = 6` certificate verification theorems)
 6. `SeymourSNC.MaxLeanOriented6Cert` (6 theorems: `k = 4, 5, 6` certificates and `thm:oriented6`)
-7. `SeymourSNC.MaxLeanCensus` (7 theorems: all 5 universal analytical theorems of `prop:census`)
+7. `SeymourSNC.MaxLeanCensus` (7 theorems: all 5 universal mathematical statements of `prop:census`)
 8. `SeymourSNC.MaxLeanConvCensusCore` (49 theorems: `Masks8`, `card_evenMatrix`, Orbit-Stabilizer partition, `evenSig8`/`dirSig8`, `countSymAut8`, `eulerCheck8`, `eulerCovers8`)
 9. `SeymourSNC.MaxLeanConvCensus` (18 theorems: complete `prop:convcensus` — `n = 1..6` [21 classes], `n = 7` [7959 labeled], `n = 8` 3-regular [5040 labeled])
 
-Every theorem must depend solely on subsets of the three standard Lean 4 axioms
+Five further Max-Lean public theorems (`paper_prop_circcensus`, `CirculantConsec_loopless`,
+`CirculantConsec_asymm`, `paper_thm_mfree`, `card_circulantTournamentConnSet`) are listed in
+`SeymourSNC/Verify.lean` instead.
+
+Every listed theorem must depend solely on subsets of the three standard Lean 4 axioms
 `{propext, Classical.choice, Quot.sound}` (zero `sorryAx`, zero `Lean.ofReduceBool`,
 zero `Lean.trustCompiler`, zero custom axioms).
 -/

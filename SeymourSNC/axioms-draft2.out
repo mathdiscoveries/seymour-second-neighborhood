@@ -56,15 +56,27 @@
 'SeymourSNC.OrientedGraph.isSeymourVertex_converse_iff_in' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SeymourSNC.OrientedGraph.isSeymourTight_converse_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SeymourSNC.OrientedGraph.two_mul_sum_outDeg_in_subset_le' depends on axioms: [propext, Classical.choice, Quot.sound]
-'SeymourSNC.OrientedGraph.two_mul_sum_outDeg_in_subset_eq_of_isTournament' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SeymourSNC.OrientedGraph.two_mul_sum_outDeg_in_subset_eq_of_isTournament' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'SeymourSNC.OrientedGraph.outNbr_union_inNbr_of_isTournament' depends on axioms: [propext, Classical.choice, Quot.sound]
-'SeymourSNC.OrientedGraph.card_eq_one_add_outDeg_add_inDeg_of_isTournament' depends on axioms: [propext, Classical.choice, Quot.sound]
-'SeymourSNC.OrientedGraph.isStrongSeymourVertex_of_outDeg_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
-'SeymourSNC.OrientedGraph.isSeymourVertex_of_isStrongSeymourVertex' depends on axioms: [propext, Classical.choice, Quot.sound]
-'SeymourSNC.OrientedGraph.isStrongSeymourVertex_iff_maxMatchingAtLeast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SeymourSNC.OrientedGraph.card_eq_one_add_outDeg_add_inDeg_of_isTournament' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SeymourSNC.OrientedGraph.isStrongSeymourVertex_of_outDeg_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SeymourSNC.OrientedGraph.isSeymourVertex_of_isStrongSeymourVertex' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SeymourSNC.OrientedGraph.isStrongSeymourVertex_iff_maxMatchingAtLeast' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'SeymourSNC.OrientedGraph.isStrongSeymourVertex_iff_hall' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SeymourSNC.OrientedGraph.maxMatchingAtMost_of_hall_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
-'SeymourSNC.OrientedGraph.maxMatchingAtLeast_of_hall_deficiency' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SeymourSNC.OrientedGraph.maxMatchingAtLeast_of_hall_deficiency' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'SeymourSNC.OrientedGraph.Iso.map_outNbr' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SeymourSNC.OrientedGraph.Iso.map_secondOutNbr' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SeymourSNC.OrientedGraph.Iso.isStrongSeymourVertex_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -226,8 +238,12 @@
 'SeymourSNC.theorem12_m4_ordering' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SeymourSNC.theorem12_m5_ordering' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SeymourSNC.theorem12_m6_crossover' depends on axioms: [propext, Classical.choice, Quot.sound]
-'SeymourSNC.OrientedGraph.mem_secondOutNbr_iff_mem_secondInNbr' depends on axioms: [propext, Classical.choice, Quot.sound]
-'SeymourSNC.OrientedGraph.sum_secondInDeg_eq_sum_secondOutDeg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SeymourSNC.OrientedGraph.mem_secondOutNbr_iff_mem_secondInNbr' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SeymourSNC.OrientedGraph.sum_secondInDeg_eq_sum_secondOutDeg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'SeymourSNC.OrientedGraph.sum_converse_deficit_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SeymourSNC.OrientedGraph.converse_seymourTight_iff_le' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SeymourSNC.OrientedGraph.converse_seymourTight_iff_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -238,12 +254,24 @@
 'SeymourSNC.OrientedGraph.card_missedFrom_add' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SeymourSNC.OrientedGraph.card_missedTo_add' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SeymourSNC.OrientedGraph.card_trap_add' depends on axioms: [propext, Classical.choice, Quot.sound]
-'SeymourSNC.OrientedGraph.outNbr_subset_trap_erase_of_mem_missedTo' depends on axioms: [propext, Classical.choice, Quot.sound]
-'SeymourSNC.OrientedGraph.two_mul_add_one_le_card_of_regular_seymourTight' depends on axioms: [propext, Classical.choice, Quot.sound]
-'SeymourSNC.OrientedGraph.regular_seymourTight_converse_of_card_eq_two_mul_add_one' depends on axioms: [propext, Classical.choice, Quot.sound]
-'SeymourSNC.OrientedGraph.regular_seymourTight_converse_of_card_eq_two_mul_add_two' depends on axioms: [propext, Classical.choice, Quot.sound]
-'SeymourSNC.OrientedGraph.dense_regular_converse_seymourTight' depends on axioms: [propext, Classical.choice, Quot.sound]
-'SeymourSNC.OrientedGraph.regular_three_order_nine_converse_seymourTight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SeymourSNC.OrientedGraph.outNbr_subset_trap_erase_of_mem_missedTo' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SeymourSNC.OrientedGraph.two_mul_add_one_le_card_of_regular_seymourTight' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SeymourSNC.OrientedGraph.regular_seymourTight_converse_of_card_eq_two_mul_add_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SeymourSNC.OrientedGraph.regular_seymourTight_converse_of_card_eq_two_mul_add_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SeymourSNC.OrientedGraph.dense_regular_converse_seymourTight' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SeymourSNC.OrientedGraph.regular_three_order_nine_converse_seymourTight' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'SeymourSNC.Circ9_123' depends on axioms: [propext, Quot.sound]
 'SeymourSNC.circ9_123DecidableRel' depends on axioms: [propext, Quot.sound]
 'SeymourSNC.circ9_123_regular_tight_converse' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -251,11 +279,14 @@
 'SeymourSNC.c3BlowupE3DecidableRel' depends on axioms: [propext, Quot.sound]
 'SeymourSNC.c3BlowupE3_regular_tight_converse' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SeymourSNC.D6' depends on axioms: [propext, Quot.sound]
+'SeymourSNC.D6_loopless' depends on axioms: [propext, Quot.sound]
+'SeymourSNC.D6_asymm' depends on axioms: [propext, Quot.sound]
 'SeymourSNC.d6DecidableRel' depends on axioms: [propext, Quot.sound]
 'SeymourSNC.D6_isRegular_two' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SeymourSNC.D6_isSeymourTight' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SeymourSNC.D6_converse_isSeymourTight' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SeymourSNC.lexProd' does not depend on any axioms
+'SeymourSNC.lexProd_asymm' does not depend on any axioms
 'SeymourSNC.lexProdDecidableRel' does not depend on any axioms
 'SeymourSNC.outDeg_lexProd_D6' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SeymourSNC.inDeg_lexProd_D6' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -271,6 +302,8 @@
 'SeymourSNC.regular_tournament_all_strong_of_le_four' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SeymourSNC.r11AdjBool' does not depend on any axioms
 'SeymourSNC.R11Star' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SeymourSNC.R11Star_loopless' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SeymourSNC.R11Star_asymm' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SeymourSNC.r11StarDecidableRel' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SeymourSNC.R11Star_isTournament' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SeymourSNC.R11Star_isRegular_five' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -292,6 +325,8 @@
 'SeymourSNC.C3Graph_zero_slack_perturb_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SeymourSNC.pisaNonTight6AdjBool' does not depend on any axioms
 'SeymourSNC.PisaNonTight6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SeymourSNC.PisaNonTight6_loopless' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SeymourSNC.PisaNonTight6_asymm' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SeymourSNC.pisaNonTight6DecidableRel' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SeymourSNC.PisaNonTight6_arcCount' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SeymourSNC.PisaNonTight6_isStronglyConnected' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -303,6 +338,7 @@
 'SeymourSNC.emptyBlowup' does not depend on any axioms
 'SeymourSNC.emptyBlowupDecidableRel' does not depend on any axioms
 'SeymourSNC.ttBlowup' does not depend on any axioms
+'SeymourSNC.ttBlowup_asymm' does not depend on any axioms
 'SeymourSNC.ttBlowupDecidableRel' does not depend on any axioms
 'SeymourSNC.HasBlowupHallViolation' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SeymourSNC.emptyBlowup_isStrongSeymourVertex_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -325,14 +361,13 @@
 'SeymourSNC.checkFarkasLeaf' depends on axioms: [propext]
 'SeymourSNC.checkLPBoundLeaf' depends on axioms: [propext]
 'SeymourSNC.checkTree' depends on axioms: [propext, Classical.choice, Quot.sound]
-'SeymourSNC.checkTree.checkChildren' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SeymourSNC.checkTree_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SeymourSNC.checkTree_infeas_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SeymourSNC.checkTree_bound_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SeymourSNC.TourMask' does not depend on any axioms
 'SeymourSNC.tourMaskOfOutMasks' depends on axioms: [propext]
-'SeymourSNC.TourMask.toOrientedGraph' depends on axioms: [propext]
-'SeymourSNC.tourMaskGraphDecidableRel' depends on axioms: [propext]
+'SeymourSNC.TourMask.toOrientedGraph' does not depend on any axioms
+'SeymourSNC.tourMaskGraphDecidableRel' does not depend on any axioms
 'SeymourSNC.TourMask.toOrientedGraph_isTournament' depends on axioms: [propext]
 'SeymourSNC.tourMaskOfGraph' depends on axioms: [propext]
 'SeymourSNC.tourMaskOfGraph_toOrientedGraph' depends on axioms: [propext, Quot.sound]
@@ -354,7 +389,9 @@
 'SeymourSNC.isIsoList' depends on axioms: [propext]
 'SeymourSNC.isIsoList_perm' depends on axioms: [propext, Quot.sound]
 'SeymourSNC.tour_orbit_completeness' depends on axioms: [propext, Classical.choice, Quot.sound]
-'SeymourSNC.dzitsoevOutMask' depends on axioms: [propext]
+'SeymourSNC.dzitsoevOutMask' does not depend on any axioms
+'SeymourSNC.dzitsoevOutMask_loop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SeymourSNC.dzitsoevOutMask_tour' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SeymourSNC.dzitsoevTourMask' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SeymourSNC.DzitsoevQ' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SeymourSNC.dzitsoevQDecidableRel' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -393,10 +430,10 @@
 'SeymourSNC.reps6' depends on axioms: [propext]
 'SeymourSNC.tour6_orbit_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SeymourSNC.theorem25_k6_dzitsoev_uniqueness_and_min36' depends on axioms: [propext, Classical.choice, Quot.sound]
-'SeymourSNC.dzitsoev36Sizes' depends on axioms: [propext]
+'SeymourSNC.dzitsoev36Sizes' does not depend on any axioms
 'SeymourSNC.dzitsoev_36_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SeymourSNC.theorem25_dzitsoev_del1_rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
-'SeymourSNC.dzitsoevDel05Sizes' depends on axioms: [propext]
+'SeymourSNC.dzitsoevDel05Sizes' does not depend on any axioms
 'SeymourSNC.dzitsoev_del05_51_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SeymourSNC.theorem25_dzitsoev_del2_rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SeymourSNC.regular_trap_bound_order_two_mul_add_three' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -405,6 +442,8 @@
 'SeymourSNC.secondOutDeg_lexProd' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SeymourSNC.lexProd_converse' depends on axioms: [propext, Quot.sound]
 'SeymourSNC.secondInDeg_lexProd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SeymourSNC.CirculantConsec_loopless' depends on axioms: [propext, Quot.sound]
+'SeymourSNC.CirculantConsec_asymm' depends on axioms: [propext, Quot.sound]
 'SeymourSNC.circulant_consec_blowup_period_gcd_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SeymourSNC.dyson_transform_card_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SeymourSNC.circulant_tournament_all_strong' depends on axioms: [propext, Classical.choice, Quot.sound]

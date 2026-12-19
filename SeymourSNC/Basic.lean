@@ -16,7 +16,7 @@ import Mathlib.Tactic
 /-!
 # Oriented Graphs, Second Neighborhoods, Converse Symmetry, and Hall Matching Bounds
 
-Foundational definitions and structural lemmas for `SeymourSNC` (Pod 29,
+Foundational definitions and structural lemmas for `SeymourSNC` (the companion paper,
 `seymour-second-neighborhood`):
 
 - `OrientedGraph V`: loopless, asymmetric directed graphs on a vertex type `V`.

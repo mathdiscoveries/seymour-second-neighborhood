@@ -18,3 +18,4 @@ public import SeymourSNC.MaxLeanOriented6Cert
 public import SeymourSNC.MaxLeanCensus
 public import SeymourSNC.MaxLeanConvCensusCore
 public import SeymourSNC.MaxLeanConvCensus
+public import SeymourSNC.OpenProblems

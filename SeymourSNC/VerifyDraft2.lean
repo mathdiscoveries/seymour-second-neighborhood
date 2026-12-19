@@ -9,10 +9,10 @@ public import SeymourSNC
 /-!
 # Unified Draft 2 Pure-Kernel Axiom Audit (`VerifyDraft2.lean`)
 
-Prints `#print axioms` for all 616 public declarations across the entire
-`SeymourSNC` library (all 7 Draft 1 modules + all 17 Max-Lean modules +
+Prints `#print axioms` for the 627 declarations explicitly queried for axioms in the
+`SeymourSNC` library below (from the 7 Draft 1 modules, the 16 Max-Lean modules, and the
 unified wrappers `paper_thm_mfree` and `paper_prop_circcensus`).
-Every declaration must depend solely on subsets of
+Every listed declaration must depend solely on subsets of
 `{propext, Classical.choice, Quot.sound}`.
 -/
 
@@ -269,11 +269,14 @@ Every declaration must depend solely on subsets of
 #print axioms SeymourSNC.c3BlowupE3DecidableRel
 #print axioms SeymourSNC.c3BlowupE3_regular_tight_converse
 #print axioms SeymourSNC.D6
+#print axioms SeymourSNC.D6_loopless
+#print axioms SeymourSNC.D6_asymm
 #print axioms SeymourSNC.d6DecidableRel
 #print axioms SeymourSNC.D6_isRegular_two
 #print axioms SeymourSNC.D6_isSeymourTight
 #print axioms SeymourSNC.D6_converse_isSeymourTight
 #print axioms SeymourSNC.lexProd
+#print axioms SeymourSNC.lexProd_asymm
 #print axioms SeymourSNC.lexProdDecidableRel
 #print axioms SeymourSNC.outDeg_lexProd_D6
 #print axioms SeymourSNC.inDeg_lexProd_D6
@@ -289,6 +292,8 @@ Every declaration must depend solely on subsets of
 #print axioms SeymourSNC.regular_tournament_all_strong_of_le_four
 #print axioms SeymourSNC.r11AdjBool
 #print axioms SeymourSNC.R11Star
+#print axioms SeymourSNC.R11Star_loopless
+#print axioms SeymourSNC.R11Star_asymm
 #print axioms SeymourSNC.r11StarDecidableRel
 #print axioms SeymourSNC.R11Star_isTournament
 #print axioms SeymourSNC.R11Star_isRegular_five
@@ -310,6 +315,8 @@ Every declaration must depend solely on subsets of
 #print axioms SeymourSNC.C3Graph_zero_slack_perturb_witness
 #print axioms SeymourSNC.pisaNonTight6AdjBool
 #print axioms SeymourSNC.PisaNonTight6
+#print axioms SeymourSNC.PisaNonTight6_loopless
+#print axioms SeymourSNC.PisaNonTight6_asymm
 #print axioms SeymourSNC.pisaNonTight6DecidableRel
 #print axioms SeymourSNC.PisaNonTight6_arcCount
 #print axioms SeymourSNC.PisaNonTight6_isStronglyConnected
@@ -321,6 +328,7 @@ Every declaration must depend solely on subsets of
 #print axioms SeymourSNC.emptyBlowup
 #print axioms SeymourSNC.emptyBlowupDecidableRel
 #print axioms SeymourSNC.ttBlowup
+#print axioms SeymourSNC.ttBlowup_asymm
 #print axioms SeymourSNC.ttBlowupDecidableRel
 #print axioms SeymourSNC.HasBlowupHallViolation
 #print axioms SeymourSNC.emptyBlowup_isStrongSeymourVertex_iff
@@ -343,7 +351,6 @@ Every declaration must depend solely on subsets of
 #print axioms SeymourSNC.checkFarkasLeaf
 #print axioms SeymourSNC.checkLPBoundLeaf
 #print axioms SeymourSNC.checkTree
-#print axioms SeymourSNC.checkTree.checkChildren
 #print axioms SeymourSNC.checkTree_sound
 #print axioms SeymourSNC.checkTree_infeas_sound
 #print axioms SeymourSNC.checkTree_bound_sound
@@ -373,6 +380,8 @@ Every declaration must depend solely on subsets of
 #print axioms SeymourSNC.isIsoList_perm
 #print axioms SeymourSNC.tour_orbit_completeness
 #print axioms SeymourSNC.dzitsoevOutMask
+#print axioms SeymourSNC.dzitsoevOutMask_loop
+#print axioms SeymourSNC.dzitsoevOutMask_tour
 #print axioms SeymourSNC.dzitsoevTourMask
 #print axioms SeymourSNC.DzitsoevQ
 #print axioms SeymourSNC.dzitsoevQDecidableRel
@@ -423,6 +432,8 @@ Every declaration must depend solely on subsets of
 #print axioms SeymourSNC.secondOutDeg_lexProd
 #print axioms SeymourSNC.lexProd_converse
 #print axioms SeymourSNC.secondInDeg_lexProd
+#print axioms SeymourSNC.CirculantConsec_loopless
+#print axioms SeymourSNC.CirculantConsec_asymm
 #print axioms SeymourSNC.circulant_consec_blowup_period_gcd_iff
 #print axioms SeymourSNC.dyson_transform_card_bound
 #print axioms SeymourSNC.circulant_tournament_all_strong

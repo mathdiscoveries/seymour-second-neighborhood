@@ -184,6 +184,14 @@ def HasWeightedSNC {V : Type*} [Fintype V] [DecidableEq V]
   ∃ v : V, ∑ u ∈ D.outNbr v, η u ≤ ∑ w ∈ D.secondOutNbr v, η w
 def unitPerturbWeight {V : Type*} [DecidableEq V] (u₀ : V) (x : V) : ℚ :=
   if x = u₀ then (3 / 2 : ℚ) else 1
+def SinkFreeSecondSeymourVertex : Prop :=
+  ∀ {V : Type} [Fintype V] [DecidableEq V] (D : OrientedGraph V) [DecidableRel D.adj],
+    (∀ v : V, 0 < D.outDeg v) → ∀ v₀ : V, ∃ v : V, v ≠ v₀ ∧ D.IsSeymourVertex v
+def WeightedSinkFreeSecondSeymourVertex : Prop :=
+  ∀ {V : Type} [Fintype V] [DecidableEq V] (D : OrientedGraph V) [DecidableRel D.adj],
+    (∀ v : V, 0 < D.outDeg v) →
+    (∀ η : V → ℚ, (∀ x : V, 0 < η x) → HasWeightedSNC D η) →
+    ∀ v₀ : V, D.IsSeymourVertex v₀ → ∃ v : V, v ≠ v₀ ∧ D.IsSeymourVertex v
 def pisaNonTight6AdjBool (u v : Fin 6) : Bool :=
   let a := u.val
   let b := v.val

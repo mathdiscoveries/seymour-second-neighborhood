@@ -5,7 +5,6 @@ Authors: Tyler B. Hughes
 module
 
 public import SeymourSNC.MaxLeanOriented6
-import SeymourSNC.MaxLeanOriented6Part6
 
 /-!
 # Max Lean Hardening (`thm:oriented6`): $k = 6$ Certificate Shard 8 / 8

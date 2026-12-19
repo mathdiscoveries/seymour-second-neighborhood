@@ -8,7 +8,6 @@ public import SeymourSNC.Basic
 public import SeymourSNC.HuangPengBarrier
 
 import Mathlib.Tactic
-import SeymourSNC.MaxLeanCirculants
 
 /-!
 # Unconditional Pure-Kernel $m$-Free Second-Neighborhood Bounds (`thm:mfree`)
@@ -2803,8 +2802,9 @@ theorem mfree6_seymour_bound {V : Type*} [Fintype V] [DecidableEq V]
 
 /-- **Remark `rem:mfreegraph` ($m = 3$, Unconditional Pure-Kernel):**
 Connecting `HuangPengBarrier.m3_sos_nonpos` to `mfree_seymour_bound_of_certificate` yields the
-exact degree-8 threshold $\gamma_3^* = 0.717933012571\ldots$ unconditionally for every nonempty
-finite $3$-free oriented graph. -/
+exact algebraic lower bound $\gamma_3^* = 0.717933012571\ldots$ from the specified fixed-ansatz
+degree-8 certificate unconditionally for every nonempty finite $3$-free oriented graph (strictly
+larger numerical lower bounds are also proved in this module with different parameter choices). -/
 theorem mfree3_gamma3Star_bound {V : Type*} [Fintype V] [DecidableEq V]
     (D : OrientedGraph V) [DecidableRel D.adj] (hne : Nonempty V) (hm : D.IsMFree 3) :
     ∃ v : V, gamma3Star * (D.outDeg v : ℝ) ≤ (D.secondOutDeg v : ℝ) := by
@@ -2820,8 +2820,9 @@ theorem mfree3_gamma3Star_bound {V : Type*} [Fintype V] [DecidableEq V]
   simpa using m3_sos_nonpos y1 y2 y3 y4 hi4 hx21 hx22 hx32 hx33
 
 /-- **Remark `rem:mfreegraph` ($m = 4$, Unconditional Pure-Kernel):**
-Exact degree-8 threshold $\gamma_4^* = 0.718322495443\ldots$ unconditionally for every nonempty
-finite $4$-free oriented graph. -/
+Exact algebraic lower bound $\gamma_4^* = 0.718322495443\ldots$ from the specified fixed-ansatz
+degree-8 certificate unconditionally for every nonempty finite $4$-free oriented graph (strictly
+larger numerical lower bounds are also proved in this module with different parameter choices). -/
 theorem mfree4_gamma4Star_bound {V : Type*} [Fintype V] [DecidableEq V]
     (D : OrientedGraph V) [DecidableRel D.adj] (hne : Nonempty V) (hm : D.IsMFree 4) :
     ∃ v : V, gamma4Star * (D.outDeg v : ℝ) ≤ (D.secondOutDeg v : ℝ) := by
@@ -2837,8 +2838,9 @@ theorem mfree4_gamma4Star_bound {V : Type*} [Fintype V] [DecidableEq V]
   simpa using m4_sos_nonpos y1 y2 y3 y4 hi4 hx21 hx22 hx32 hx33
 
 /-- **Remark `rem:mfreegraph` ($m = 5$, Unconditional Pure-Kernel):**
-Exact degree-8 threshold $\gamma_5^* = 0.718379069817\ldots$ unconditionally for every nonempty
-finite $5$-free oriented graph. -/
+Exact algebraic lower bound $\gamma_5^* = 0.718379069817\ldots$ from the specified fixed-ansatz
+degree-8 certificate unconditionally for every nonempty finite $5$-free oriented graph (strictly
+larger numerical lower bounds are also proved in this module with different parameter choices). -/
 theorem mfree5_gamma5Star_bound {V : Type*} [Fintype V] [DecidableEq V]
     (D : OrientedGraph V) [DecidableRel D.adj] (hne : Nonempty V) (hm : D.IsMFree 5) :
     ∃ v : V, gamma5Star * (D.outDeg v : ℝ) ≤ (D.secondOutDeg v : ℝ) := by
